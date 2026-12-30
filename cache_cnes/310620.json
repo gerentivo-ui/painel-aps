@@ -1,6 +1,6 @@
 {
  "ibge6": "310620",
- "coletado_em": "2026-12-30T14:20:00-03:00",
+ "coletado_em": "2026-12-30T13:35:00-03:00",
  "origem": "apidadosabertos.saude.gov.br/cnes/estabelecimentos (codigo_tipo_unidade=2, status=1), coletado pelo navegador no Brasil",
  "estabelecimentos": [
   {
