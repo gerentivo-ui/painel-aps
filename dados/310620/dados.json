@@ -1,0 +1,7542 @@
+{
+ "schema_versao": "1.0",
+ "municipio": {
+  "ibge6": "310620",
+  "ibge7": null,
+  "nome": "BELO HORIZONTE",
+  "uf": "MG",
+  "coUf": "31",
+  "regiao": "SUDESTE"
+ },
+ "metadados": {
+  "gerado_em": "2026-12-30T13:52:58-03:00",
+  "fontes": {
+   "cnes": {
+    "status": "cache",
+    "coletado_em": "2026-12-30T13:35:00-03:00",
+    "urls": [
+     "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=310620&codigo_tipo_unidade=2&status=1&limit=20&offset=..."
+    ],
+    "avisos": [
+     "API do CNES indisponível nesta execução (ConnectionError: HTTPSConnectionPool(host='apidadosabertos.saude.gov.br', port=443): Max retries exceeded with url: /cnes/estabelecimentos?codigo_municipio=310620&codi em https://apidadosabertos.saude.gov.br/cnes/estabelecimentos); usada a cópia coletada em 2026-12-30T13:35:00-03:00."
+    ]
+   },
+   "siaps": {
+    "status": "ok",
+    "coletado_em": "2026-12-30T13:52:19-03:00",
+    "urls": [
+     "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
+     "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
+     "https://apisiaps.saude.gov.br/api/public/filtros/equipes?municipioIbge=310620",
+     "https://apisiaps.saude.gov.br/api/public/filtros/estabelecimentos?municipioIbge=310620",
+     "https://apisiaps.saude.gov.br/api/public/paineis-analiticos/distribuicao-equipes (POST)",
+     "https://apisiaps.saude.gov.br/api/public/paineis-analiticos/equipes-otimas (POST)",
+     "https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro (POST, UF MG, 2026Q2)"
+    ],
+    "avisos": []
+   },
+   "relatorio_aps": {
+    "status": "ok",
+    "coletado_em": "2026-12-30T13:52:41-03:00",
+    "urls": [
+     "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
+     "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
+     "https://relatorioaps-prd.saude.gov.br/cobertura/acs",
+     "https://relatorioaps-prd.saude.gov.br/financiamento/pagamento?tipoRelatorio=AGRUPADO"
+    ],
+    "avisos": []
+   },
+   "fns": {
+    "status": "ok",
+    "coletado_em": "2026-12-30T13:52:55-03:00",
+    "urls": [
+     "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
+     "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",
+     "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-pagamento (mes=01..12)"
+    ],
+    "avisos": [
+     "Soma das ações (0.0) difere do totalBloco 1012 (377085670.52).",
+     "Pagamentos mensais somam 377085670.52 e o detalhe por ação soma 0.0 (diferença 377085670.52). Total principal = detalhe por ação."
+    ]
+   }
+  },
+  "descartes": [
+   {
+    "fonte": "relatorio_aps",
+    "conjunto": "cobertura_aps",
+    "competencia": "202610",
+    "motivo": "Inconsistência identificada na fonte",
+    "valores_descartados": {
+     "cobertura_pct": 184.99,
+     "esf": 1276
+    }
+   },
+   {
+    "fonte": "relatorio_aps",
+    "conjunto": "saude_bucal",
+    "competencia": "202610",
+    "motivo": "Inconsistência identificada na fonte"
+   }
+  ],
+  "responsavel": "Gilmar Sousa — Gerentivo Tecnologia",
+  "aviso": "Painel de demonstração com dados públicos. Não é publicação oficial da prefeitura."
+ },
+ "cnes": {
+  "criterio": "Tipo 2 (Centro de Saúde/Unidade Básica), ativo, esfera administrativa MUNICIPAL e atendimento ambulatorial SUS",
+  "total_tipo2_ativos": 165,
+  "total_centros_saude": 154,
+  "unidades_sem_coordenadas": 0,
+  "unidades": [
+   {
+    "cnes": "0023221",
+    "nome": "CENTRO DE SAUDE AARAO REIS",
+    "logradouro": "AVENIDA WALDOMIRO LOBO",
+    "numero": "177",
+    "bairro": "AARAO REIS",
+    "cep": "31814620",
+    "latitude": -19.8459163,
+    "longitude": -43.9209177,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "9166793",
+    "nome": "CENTRO DE SAUDE ALAMEDA DOS IPES",
+    "logradouro": "RUA BERNARDINO OLIVEIRA PENA",
+    "numero": "85",
+    "bairro": "SAO JOAO BATISTA",
+    "cep": "31520400",
+    "latitude": -19.819024241368755,
+    "longitude": -43.96780607476011,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2026-01-22"
+   },
+   {
+    "cnes": "2695731",
+    "nome": "CENTRO DE SAUDE ALCIDES LINS",
+    "logradouro": "RUA PANEMA",
+    "numero": "275",
+    "bairro": "RENASCENCA",
+    "cep": "31130620",
+    "latitude": -19.892909,
+    "longitude": -43.9372235,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022950",
+    "nome": "CENTRO DE SAUDE ALTO VERA CRUZ",
+    "logradouro": "RUA GENERAL OZORIO",
+    "numero": "959",
+    "bairro": "ALTO VERA CRUZ",
+    "cep": "30285320",
+    "latitude": -19.910282780665025,
+    "longitude": -43.889443103682176,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023434",
+    "nome": "CENTRO DE SAUDE AMILCAR VIANNA MARTINS",
+    "logradouro": "RUA NELSON DE SENNA",
+    "numero": "90",
+    "bairro": "CINQUENTENARIO",
+    "cep": "30570060",
+    "latitude": -19.95745886000825,
+    "longitude": -43.98434546135249,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023590",
+    "nome": "CENTRO DE SAUDE ANDRADAS",
+    "logradouro": "RUA MARIANA AMELIA DE AZEVEDO",
+    "numero": "21",
+    "bairro": "SAO JOAO BATISTA",
+    "cep": "31510470",
+    "latitude": -19.8202061,
+    "longitude": -43.9631735474125,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022578",
+    "nome": "CENTRO DE SAUDE BARREIRO DE CIMA",
+    "logradouro": "PRACA MODESTINO SALES BARBOSA",
+    "numero": "100",
+    "bairro": "FLAVIO MARQUES LISBO",
+    "cep": "30624010",
+    "latitude": -19.995346093142615,
+    "longitude": -44.00484267484444,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023760",
+    "nome": "CENTRO DE SAUDE BETANIA",
+    "logradouro": "RUA DAS CANOAS",
+    "numero": "678",
+    "bairro": "BETANIA",
+    "cep": "30580040",
+    "latitude": -19.96181455959037,
+    "longitude": -43.98867177484526,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023000",
+    "nome": "CENTRO DE SAUDE BOA VISTA",
+    "logradouro": "RUA GURUA",
+    "numero": "833",
+    "bairro": "BOA VISTA",
+    "cep": "31060560",
+    "latitude": -19.891966118742037,
+    "longitude": -43.897168303682605,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023825",
+    "nome": "CENTRO DE SAUDE BOM JESUS",
+    "logradouro": "RUA BERNARDO CISNEIROS",
+    "numero": "559",
+    "bairro": "BOM JESUS",
+    "cep": "31235110",
+    "latitude": -19.89458655666376,
+    "longitude": -43.95560806135382,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3015998",
+    "nome": "CENTRO DE SAUDE BONSUCESSO",
+    "logradouro": "RUA DOUTOR CRISTIANO REZENDE",
+    "numero": "1875",
+    "bairro": "BONSUCESSO",
+    "cep": "30622020",
+    "latitude": -19.987767551332276,
+    "longitude": -43.989644050598145,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023329",
+    "nome": "CENTRO DE SAUDE CABANA",
+    "logradouro": "RUA CENTRO SOCIAL",
+    "numero": "536",
+    "bairro": "CABANA",
+    "cep": "30510670",
+    "latitude": -19.9417989,
+    "longitude": -44.0000019,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023183",
+    "nome": "CENTRO DE SAUDE CACHOEIRINHA",
+    "logradouro": "RUA BORBOREMA",
+    "numero": "1325",
+    "bairro": "CACHOEIRINHA",
+    "cep": "31130380",
+    "latitude": -19.8936534,
+    "longitude": -43.9429063,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024171",
+    "nome": "CENTRO DE SAUDE CAFEZAL",
+    "logradouro": "RUA BELA VISTA",
+    "numero": "30",
+    "bairro": "SANTANA DO CAFEZAL",
+    "cep": "30250010",
+    "latitude": -19.918777,
+    "longitude": -43.9825546,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695758",
+    "nome": "CENTRO DE SAUDE CALIFORNIA",
+    "logradouro": "AVENIDA DAS CASTANHOLAS",
+    "numero": "277",
+    "bairro": "CONJUNTO CALIFORNIA",
+    "cep": "30850760",
+    "latitude": -19.9231347,
+    "longitude": -44.008252,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "9077324",
+    "nome": "CENTRO DE SAUDE CAMARGOS",
+    "logradouro": "RUA LUIZA EFIGENIA SILVA",
+    "numero": "159",
+    "bairro": "CAMARGOS",
+    "cep": "30520460",
+    "latitude": -19.9372274,
+    "longitude": -44.0196366,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023817",
+    "nome": "CENTRO DE SAUDE CAMPO ALEGRE",
+    "logradouro": "RUA BEIJA FLOR",
+    "numero": "370",
+    "bairro": "PLANALTO",
+    "cep": "31720228",
+    "latitude": -19.8288031,
+    "longitude": -43.9499607,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2708302",
+    "nome": "CENTRO DE SAUDE CAPITAO EDUARDO",
+    "logradouro": "RUA ANGELA BENAREGES",
+    "numero": "10",
+    "bairro": "CAPITAO EDUARDO",
+    "cep": "31998360",
+    "latitude": -19.83066252948439,
+    "longitude": -43.86920783251976,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695766",
+    "nome": "CENTRO DE SAUDE CARLOS CHAGAS",
+    "logradouro": "AVENIDA FRANCISCO SALES",
+    "numero": "1715",
+    "bairro": "SANTA EFIGENIA",
+    "cep": "30150225",
+    "latitude": -19.9288654,
+    "longitude": -43.92353215880503,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3451658",
+    "nome": "CENTRO DE SAUDE CARLOS PRATES",
+    "logradouro": "RUA RIACHUELO",
+    "numero": "35",
+    "bairro": "CARLOS PRATES",
+    "cep": "30710610",
+    "latitude": -19.914510823160455,
+    "longitude": -43.96402157387211,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022659",
+    "nome": "CENTRO DE SAUDE CARLOS RENATO DIAS",
+    "logradouro": "RUA JOSE GONCALVES",
+    "numero": "375",
+    "bairro": "BARREIRO",
+    "cep": "30640495",
+    "latitude": -19.9742648,
+    "longitude": -44.0229865,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023604",
+    "nome": "CENTRO DE SAUDE CEU AZUL",
+    "logradouro": "RUA RADIALISTA ROMEU BARBOSA",
+    "numero": "123",
+    "bairro": "CEU AZUL",
+    "cep": "31580510",
+    "latitude": -19.826210438068994,
+    "longitude": -44.002267774759645,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023396",
+    "nome": "CENTRO DE SAUDE CICERO ILDEFONSO",
+    "logradouro": "RUA AGUANIL",
+    "numero": "238",
+    "bairro": "VISTA ALEGRE",
+    "cep": "30518000",
+    "latitude": -19.9549289,
+    "longitude": -43.998415,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023167",
+    "nome": "CENTRO DE SAUDE CIDADE OZANAN",
+    "logradouro": "RUA DOUTOR FURTADO DE MENEZES",
+    "numero": "610",
+    "bairro": "IPIRANGA",
+    "cep": "31160170",
+    "latitude": -19.8844707,
+    "longitude": -43.93208739825762,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023485",
+    "nome": "CENTRO DE SAUDE CONFISCO",
+    "logradouro": "RUA POLYCARPO DE MAGALHAES VIOTTI",
+    "numero": "261",
+    "bairro": "BANDEIRANTES",
+    "cep": "31365300",
+    "latitude": -19.865386,
+    "longitude": -44.0020812,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023426",
+    "nome": "CENTRO DE SAUDE CONJUNTO BETANIA",
+    "logradouro": "RUA ONA",
+    "numero": "105",
+    "bairro": "BETANIA",
+    "cep": "30590370",
+    "latitude": -19.964174263209127,
+    "longitude": -43.99594147484521,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023035",
+    "nome": "CENTRO DE SAUDE CONJUNTO PAULO VI",
+    "logradouro": "RUA DAS ALMAS",
+    "numero": "122",
+    "bairro": "CONJUNTO PAULO VI",
+    "cep": "31998020",
+    "latitude": -19.8305716,
+    "longitude": -43.8870716,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024163",
+    "nome": "CENTRO DE SAUDE CONJUNTO SANTA MARIA",
+    "logradouro": "RUA GENTIOS",
+    "numero": "821",
+    "bairro": "SAO BENTO",
+    "cep": "30380490",
+    "latitude": -19.95188349897909,
+    "longitude": -43.954379217174015,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3411451",
+    "nome": "CENTRO DE SAUDE COPACABANA",
+    "logradouro": "RUA INGLATERRA",
+    "numero": "940",
+    "bairro": "COPACABANA",
+    "cep": "31540360",
+    "latitude": -19.8337468,
+    "longitude": -43.9860544,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0555142",
+    "nome": "CENTRO DE SAUDE COQUEIROS",
+    "logradouro": "RUA ENEIDA",
+    "numero": "1583",
+    "bairro": "COQUEIROS",
+    "cep": "30881120",
+    "latitude": -19.89759263793023,
+    "longitude": -44.02231134601101,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022616",
+    "nome": "CENTRO DE SAUDE DIAMANTE TEIXEIRA DIAS",
+    "logradouro": "RUA RUBIA MARA BARBOSA",
+    "numero": "113",
+    "bairro": "OLARIA",
+    "cep": "30660298",
+    "latitude": -19.9905509,
+    "longitude": -44.0224837,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023841",
+    "nome": "CENTRO DE SAUDE DOM BOSCO",
+    "logradouro": "RUA OLINTO MAGALHAES",
+    "numero": "1939",
+    "bairro": "DOM BOSCO",
+    "cep": "30830050",
+    "latitude": -19.911993145535085,
+    "longitude": -43.999651603682196,
+    "turno": "ATENDIMENTO SOMENTE A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023868",
+    "nome": "CENTRO DE SAUDE DOM CABRAL",
+    "logradouro": "PRACA DA COMUNIDADE",
+    "numero": "50",
+    "bairro": "DOM CABRAL",
+    "cep": "30360650",
+    "latitude": -19.9232508,
+    "longitude": -43.9987808765071,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023191",
+    "nome": "CENTRO DE SAUDE DOM JOAQUIM",
+    "logradouro": "AVENIDA JOAQUIM JOSE DINIZ",
+    "numero": "855",
+    "bairro": "FERNAO DIAS",
+    "cep": "31910520",
+    "latitude": -19.8723166,
+    "longitude": -43.9236771,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023477",
+    "nome": "CENTRO DE SAUDE DOM ORIONE",
+    "logradouro": "RUA EXPEDICIONARIO CELSO RACIOPPI",
+    "numero": "610",
+    "bairro": "OURO PRETO",
+    "cep": "31310490",
+    "latitude": -19.8678283,
+    "longitude": -43.984178,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022640",
+    "nome": "CENTRO DE SAUDE DR JOSE DOMINGOS",
+    "logradouro": "RUA MARIA DE LOURDES MANSO",
+    "numero": "80",
+    "bairro": "DAS INDUSTRIAS",
+    "cep": "30610320",
+    "latitude": -19.9634213,
+    "longitude": -44.0030417,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022632",
+    "nome": "CENTRO DE SAUDE EDUARDO MAURO DE ARAUJO MIRAMAR",
+    "logradouro": "RUA ERIDANO",
+    "numero": "540",
+    "bairro": "MIRAMAR",
+    "cep": "30644100",
+    "latitude": -19.997749000385134,
+    "longitude": -44.01193857192993,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023132",
+    "nome": "CENTRO DE SAUDE EFIGENIA MURTA DE FIGUEIREDO",
+    "logradouro": "RUA SERRA DO CIPO",
+    "numero": "170",
+    "bairro": "CONJUNTO RIBEIRO DE",
+    "cep": "31872280",
+    "latitude": -19.8247148,
+    "longitude": -43.9000005,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695774",
+    "nome": "CENTRO DE SAUDE ERMELINDA",
+    "logradouro": "RUA PAES DE ABREU",
+    "numero": "114",
+    "bairro": "ERMELINDA",
+    "cep": "31250180",
+    "latitude": -19.89006264974964,
+    "longitude": -43.95826090368247,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023779",
+    "nome": "CENTRO DE SAUDE ETELVINA CARNEIRO",
+    "logradouro": "LARISSA RODRIGUES DE ASSIS",
+    "numero": "2417",
+    "bairro": "ETELVINA CARNEIRO",
+    "cep": "31746160",
+    "latitude": -19.812035036017182,
+    "longitude": -43.93180615785709,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2026-03-11"
+   },
+   {
+    "cnes": "0023116",
+    "nome": "CENTRO DE SAUDE FABIO CORREA LIMA",
+    "logradouro": "RUA ILHA DE MALTA",
+    "numero": "353",
+    "bairro": "SAO GABRIEL",
+    "cep": "31980390",
+    "latitude": -19.8568092,
+    "longitude": -43.9138926,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "5219175",
+    "nome": "CENTRO DE SAUDE FELICIDADE II",
+    "logradouro": "RUA SONIA BRAZ XAVIER",
+    "numero": "60",
+    "bairro": "JARDIM FELICIDADE",
+    "cep": "31742417",
+    "latitude": -19.824702315689166,
+    "longitude": -43.93086016037904,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695421",
+    "nome": "CENTRO DE SAUDE FLORAMAR",
+    "logradouro": "RUA IGARAUNAS",
+    "numero": "15",
+    "bairro": "FLORAMAR",
+    "cep": "31840330",
+    "latitude": -19.8395616,
+    "longitude": -43.9346123,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022594",
+    "nome": "CENTRO DE SAUDE FRANCISCO GOMES BARBOSA TIROL",
+    "logradouro": "RUA HUGO CAMPOS MARTINS",
+    "numero": "15",
+    "bairro": "TIROL",
+    "cep": "30662051",
+    "latitude": -19.994974,
+    "longitude": -44.0466719,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023175",
+    "nome": "CENTRO DE SAUDE GENTIL GOMES",
+    "logradouro": "RUA MANOEL PASSOS",
+    "numero": "580",
+    "bairro": "SANTA CRUZ",
+    "cep": "31150470",
+    "latitude": -19.8774725,
+    "longitude": -43.9454127,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023884",
+    "nome": "CENTRO DE SAUDE GLORIA",
+    "logradouro": "RUA ENEIDA",
+    "numero": "955",
+    "bairro": "NOVO GLORIA",
+    "cep": "30880020",
+    "latitude": -19.90141121946881,
+    "longitude": -44.01678314601087,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023078",
+    "nome": "CENTRO DE SAUDE GOIANIA",
+    "logradouro": "RUA POMBA",
+    "numero": "677",
+    "bairro": "GOIANIA",
+    "cep": "31950490",
+    "latitude": -19.86359135,
+    "longitude": -43.89782847494131,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3557472",
+    "nome": "CENTRO DE SAUDE GRANJA DE FREITAS",
+    "logradouro": "RUA SAO VICENTE",
+    "numero": "735",
+    "bairro": "GRANJA DE FREITAS",
+    "cep": "30286070",
+    "latitude": -19.9907658,
+    "longitude": -43.9604713,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023256",
+    "nome": "CENTRO DE SAUDE GUARANI",
+    "logradouro": "RUA PACAEMBU",
+    "numero": "160",
+    "bairro": "GUARANI",
+    "cep": "31840100",
+    "latitude": -19.841919,
+    "longitude": -43.923719,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023345",
+    "nome": "CENTRO DE SAUDE HAVAI",
+    "logradouro": "RUA PAULO DINIZ CARNEIRO",
+    "numero": "742",
+    "bairro": "HAVAI",
+    "cep": "30575820",
+    "latitude": -19.9665957,
+    "longitude": -43.9713376,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023264",
+    "nome": "CENTRO DE SAUDE HELIOPOLIS",
+    "logradouro": "RUA ADEMAR DIAS DUARTE",
+    "numero": "240",
+    "bairro": "HELIOPOLIS",
+    "cep": "31741298",
+    "latitude": -19.84272857749677,
+    "longitude": -43.94115820368361,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022926",
+    "nome": "CENTRO DE SAUDE HORTO",
+    "logradouro": "RUA POUSO ALEGRE",
+    "numero": "2042",
+    "bairro": "SANTA TEREZA",
+    "cep": "31015104",
+    "latitude": -19.9076189,
+    "longitude": -43.9314694,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022713",
+    "nome": "CENTRO DE SAUDE INDEPENDENCIA",
+    "logradouro": "RUA ALTERNADOR",
+    "numero": "105",
+    "bairro": "INDEPENDENCIA",
+    "cep": "30672155",
+    "latitude": -20.021284450910382,
+    "longitude": -44.03126657475487,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022551",
+    "nome": "CENTRO DE SAUDE ITAIPU JATOBA",
+    "logradouro": "RUA WANDERLEY DE SALES BARBOSA",
+    "numero": "350",
+    "bairro": "MARILANDIA",
+    "cep": "30692640",
+    "latitude": -19.996067340341742,
+    "longitude": -44.04887360368003,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023493",
+    "nome": "CENTRO DE SAUDE ITAMARATI",
+    "logradouro": "AVENIDA PRESIDENTE TANCREDO NEVES",
+    "numero": "4210",
+    "bairro": "PAQUETA",
+    "cep": "31330472",
+    "latitude": -19.870995364194886,
+    "longitude": -43.99557772208937,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-11-07"
+   },
+   {
+    "cnes": "0023701",
+    "nome": "CENTRO DE SAUDE JAQUELINE",
+    "logradouro": "RUA AGENOR DE PAULA ESTRELA",
+    "numero": "200",
+    "bairro": "JAQUELINE",
+    "cep": "31748190",
+    "latitude": -19.80617662472302,
+    "longitude": -43.940677642822266,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "5424534",
+    "nome": "CENTRO DE SAUDE JAQUELINE II",
+    "logradouro": "RUA JOAO PEREIRA LIMA",
+    "numero": "50",
+    "bairro": "JAQUELINE",
+    "cep": "31748147",
+    "latitude": -19.8057862,
+    "longitude": -43.9421817,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023892",
+    "nome": "CENTRO DE SAUDE JARDIM ALVORADA",
+    "logradouro": "RUA ENGENHO DO SOL",
+    "numero": "580",
+    "bairro": "ENGENHO NOGUEIRA",
+    "cep": "31320610",
+    "latitude": -19.8940466,
+    "longitude": -43.983709,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "5471532",
+    "nome": "CENTRO DE SAUDE JARDIM COMERCIARIOS",
+    "logradouro": "RUA MARIA DA PAZ MAIA",
+    "numero": "168",
+    "bairro": "JARDIM DOS COMERCIAR",
+    "cep": "31652160",
+    "latitude": -19.7883197,
+    "longitude": -43.9766068,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023663",
+    "nome": "CENTRO DE SAUDE JARDIM EUROPA",
+    "logradouro": "RUA EDIMBURGO",
+    "numero": "140",
+    "bairro": "JARDIM EUROPA",
+    "cep": "31620530",
+    "latitude": -19.8004568,
+    "longitude": -43.9673414,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023248",
+    "nome": "CENTRO DE SAUDE JARDIM FELICIDADE",
+    "logradouro": "RUA CECILIA TRINDADE SILVA",
+    "numero": "201",
+    "bairro": "JARDIM FELICIDADE",
+    "cep": "31742529",
+    "latitude": -19.82976084195503,
+    "longitude": -43.9277340274529,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2026-04-07"
+   },
+   {
+    "cnes": "0023906",
+    "nome": "CENTRO DE SAUDE JARDIM FILADELFIA",
+    "logradouro": "RUA CAITITE",
+    "numero": "319",
+    "bairro": "CONJUNTO JARDIM FILA",
+    "cep": "30860320",
+    "latitude": -19.9097897,
+    "longitude": -44.0058647,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023787",
+    "nome": "CENTRO DE SAUDE JARDIM GUANABARA",
+    "logradouro": "RUA FANNY MARTINS DE BARROS",
+    "numero": "71",
+    "bairro": "JARDIM GUANABARA",
+    "cep": "31742218",
+    "latitude": -19.8280872,
+    "longitude": -43.9328038,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023612",
+    "nome": "CENTRO DE SAUDE JARDIM LEBLON",
+    "logradouro": "RUA CORONEL ANTONIO LOPES COELHO",
+    "numero": "269",
+    "bairro": "JARDIM LEBLON",
+    "cep": "31540380",
+    "latitude": -19.8254968,
+    "longitude": -43.9863408,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023914",
+    "nome": "CENTRO DE SAUDE JARDIM MONTANHES",
+    "logradouro": "RUA SAUDE",
+    "numero": "455",
+    "bairro": "PADRE EUSTAQUIO",
+    "cep": "30730470",
+    "latitude": -19.911503144872533,
+    "longitude": -43.99140890359243,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-04"
+   },
+   {
+    "cnes": "2695448",
+    "nome": "CENTRO DE SAUDE JOAO PINHEIRO",
+    "logradouro": "RUA BARAO DE AIRUOCA",
+    "numero": "621",
+    "bairro": "JOAO PINHEIRO",
+    "cep": "30530090",
+    "latitude": -19.927537812210858,
+    "longitude": -44.00378625983115,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023019",
+    "nome": "CENTRO DE SAUDE JOAO VITAL",
+    "logradouro": "RUA DOIS MIL QUATROCENTOS E SESSENTA E SEIS",
+    "numero": "30",
+    "bairro": "JARDIM VITORIA",
+    "cep": "31975340",
+    "latitude": -19.817259630311668,
+    "longitude": -43.95548343658447,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023930",
+    "nome": "CENTRO DE SAUDE JOAO XXIII",
+    "logradouro": "RUA TOLEDO",
+    "numero": "481",
+    "bairro": "VILA OESTE",
+    "cep": "30532090",
+    "latitude": -19.9391601,
+    "longitude": -44.0061504,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023698",
+    "nome": "CENTRO DE SAUDE LAGOA",
+    "logradouro": "RUA JOSE SABINO MACIEL",
+    "numero": "176",
+    "bairro": "LAGOA",
+    "cep": "31578060",
+    "latitude": -19.8120578,
+    "longitude": -43.9991813,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695456",
+    "nome": "CENTRO DE SAUDE LAJEDO",
+    "logradouro": "RUA JULIO RIBEIRO",
+    "numero": "681",
+    "bairro": "TUPI",
+    "cep": "31846000",
+    "latitude": -19.83355856351822,
+    "longitude": -43.91213340368383,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023205",
+    "nome": "CENTRO DE SAUDE LEOPOLDO CHRISOSTOMO DE CASTRO",
+    "logradouro": "RUA LEONCIO CHAGAS",
+    "numero": "157",
+    "bairro": "UNIAO",
+    "cep": "31170590",
+    "latitude": -19.884058250000002,
+    "longitude": -43.92087304092627,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022608",
+    "nome": "CENTRO DE SAUDE LISANDRA ANGELICA DAVID JUSTINO",
+    "logradouro": "RUA WALDIR CESAR BRANQUINHO",
+    "numero": "111",
+    "bairro": "CONJUNTO TUNEL DE IB",
+    "cep": "30662600",
+    "latitude": -19.9844603,
+    "longitude": -44.0475554,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3008525",
+    "nome": "CENTRO DE SAUDE MANGUEIRAS",
+    "logradouro": "RUA CHAFARIZ",
+    "numero": "4",
+    "bairro": "PETROPOLIS",
+    "cep": "30666520",
+    "latitude": -20.013768407224955,
+    "longitude": -44.030832052230835,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023655",
+    "nome": "CENTRO DE SAUDE MANTIQUEIRA",
+    "logradouro": "RUA CESAR SALLES BARBOSA",
+    "numero": "600",
+    "bairro": "MANTIQUEIRA",
+    "cep": "31640090",
+    "latitude": -19.7989278,
+    "longitude": -43.9753239,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "5432243",
+    "nome": "CENTRO DE SAUDE MARCELO PONTEL GOMES",
+    "logradouro": "RUA BRANCA",
+    "numero": "15",
+    "bairro": "VITORIA",
+    "cep": "31970685",
+    "latitude": -19.8609847,
+    "longitude": -43.8831349,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022918",
+    "nome": "CENTRO DE SAUDE MARCO ANTONIO DE MENEZES",
+    "logradouro": "AVENIDA PETROLINA",
+    "numero": "871",
+    "bairro": "SAGRADA FAMILIA",
+    "cep": "31030370",
+    "latitude": -19.9035563,
+    "longitude": -43.9192199,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022748",
+    "nome": "CENTRO DE SAUDE MARIA DA CONCEICAO BARBOSA",
+    "logradouro": "RUA OTAVIANO DE CARVALHO",
+    "numero": "174",
+    "bairro": "VILA PINHO",
+    "cep": "30668090",
+    "latitude": -20.00059344613533,
+    "longitude": -44.02617535950137,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2026-11-17"
+   },
+   {
+    "cnes": "0023140",
+    "nome": "CENTRO DE SAUDE MARIA GORETTI IPE",
+    "logradouro": "RUA HERCULANO SOARES ROCHA",
+    "numero": "780",
+    "bairro": "IPE",
+    "cep": "31930020",
+    "latitude": -19.8708612,
+    "longitude": -43.9042534,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022543",
+    "nome": "CENTRO DE SAUDE MARIA MADALENA TEODORO LINDEIA",
+    "logradouro": "RUA FLOR DE MAIO",
+    "numero": "172",
+    "bairro": "LINDEIA",
+    "cep": "30690170",
+    "latitude": -19.9797031,
+    "longitude": -44.0456444,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022896",
+    "nome": "CENTRO DE SAUDE MARIANO DE ABREU",
+    "logradouro": "RUA BARREIRO",
+    "numero": "1007",
+    "bairro": "CASA BRANCA",
+    "cep": "31050140",
+    "latitude": -19.9139678,
+    "longitude": -43.8790722,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023124",
+    "nome": "CENTRO DE SAUDE MARIVANDA BALEEIRO",
+    "logradouro": "RUA TRES MIL E SETENTA E QUATRO",
+    "numero": "555",
+    "bairro": "PAULO VI",
+    "cep": "31995354",
+    "latitude": -19.8414159,
+    "longitude": -43.8935505,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022772",
+    "nome": "CENTRO DE SAUDE MENINO JESUS",
+    "logradouro": "RUA CONGONHAS",
+    "numero": "692",
+    "bairro": "SANTO ANTONIO",
+    "cep": "30330100",
+    "latitude": -19.9443315,
+    "longitude": -43.9371881,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023280",
+    "nome": "CENTRO DE SAUDE MG20",
+    "logradouro": "RUA PADRE ARGEMIRO MOREIRA",
+    "numero": "11900",
+    "bairro": "MARIA TERESA",
+    "cep": "31998250",
+    "latitude": -19.8472269,
+    "longitude": -43.9152156,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022586",
+    "nome": "CENTRO DE SAUDE MILIONARIOS",
+    "logradouro": "RUA DOS CRUZEIRENSES",
+    "numero": "30",
+    "bairro": "MILIONARIOS",
+    "cep": "30620210",
+    "latitude": -19.9791028,
+    "longitude": -44.0006547,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023647",
+    "nome": "CENTRO DE SAUDE MINAS CAIXA",
+    "logradouro": "RUA P",
+    "numero": "78",
+    "bairro": "CONJUNTO MINAS CAIXA",
+    "cep": "31615615",
+    "latitude": -19.804888319847752,
+    "longitude": -43.95897006131648,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2026-08-21"
+   },
+   {
+    "cnes": "0023159",
+    "nome": "CENTRO DE SAUDE NAZARE",
+    "logradouro": "RUA CRUZ DE MALTA",
+    "numero": "73",
+    "bairro": "NAZARE",
+    "cep": "31990180",
+    "latitude": -19.8510988,
+    "longitude": -43.8935215,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023388",
+    "nome": "CENTRO DE SAUDE NORALDINO DE LIMA",
+    "logradouro": "AVENIDA AMAZONAS",
+    "numero": "4373",
+    "bairro": "NOVA SUISSA",
+    "cep": "30431025",
+    "latitude": -19.9189976,
+    "longitude": -43.9383548,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024120",
+    "nome": "CENTRO DE SAUDE NOSSA SENHORA APARECIDA",
+    "logradouro": "RUA PAULINO MARQUES GONTIJO",
+    "numero": "109",
+    "bairro": "SAO LUCAS",
+    "cep": "30240570",
+    "latitude": -19.9306797,
+    "longitude": -43.9170314,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024104",
+    "nome": "CENTRO DE SAUDE NOSSA SENHORA DE FATIMA",
+    "logradouro": "RUA CORINTO",
+    "numero": "450",
+    "bairro": "SERRA",
+    "cep": "30220310",
+    "latitude": -19.9396021,
+    "longitude": -43.914634,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023639",
+    "nome": "CENTRO DE SAUDE NOVA YORK",
+    "logradouro": "RUA ANTONIO PORFIRIO LUIZ",
+    "numero": "10",
+    "bairro": "EUROPA",
+    "cep": "31650585",
+    "latitude": -19.798243644231757,
+    "longitude": -43.972095450924364,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2026-10-15"
+   },
+   {
+    "cnes": "5866383",
+    "nome": "CENTRO DE SAUDE NOVO AARAO REIS",
+    "logradouro": "AVENIDA DETETIVE EDUARDO FERNANDES",
+    "numero": "200",
+    "bairro": "NOVO AARAO REIS",
+    "cep": "31845000",
+    "latitude": -19.8418105,
+    "longitude": -43.9051304,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022861",
+    "nome": "CENTRO DE SAUDE NOVO HORIZONTE",
+    "logradouro": "RUA PEDRO ALEXANDRINO DE MENDONCA",
+    "numero": "127",
+    "bairro": "TAQUARIL",
+    "cep": "30290590",
+    "latitude": -19.916850803606778,
+    "longitude": -43.87563435950327,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2820609",
+    "nome": "CENTRO DE SAUDE OLAVO ALBINO CORREIA",
+    "logradouro": "RUA PAPA HONORIO III",
+    "numero": "8",
+    "bairro": "OURO MINAS",
+    "cep": "31870150",
+    "latitude": -19.8477438,
+    "longitude": -43.905585,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024090",
+    "nome": "CENTRO DE SAUDE OSWALDO CRUZ",
+    "logradouro": "RUA UBERABA",
+    "numero": "2061",
+    "bairro": "BARRO PRETO",
+    "cep": "30180080",
+    "latitude": -19.9276187,
+    "longitude": -43.9575206,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2708310",
+    "nome": "CENTRO DE SAUDE OURO PRETO",
+    "logradouro": "RUA JONAS JEAN",
+    "numero": "77",
+    "bairro": "OURO PRETO",
+    "cep": "31320225",
+    "latitude": -19.8850983,
+    "longitude": -43.9877541,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695464",
+    "nome": "CENTRO DE SAUDE PADRE EUSTAQUIO",
+    "logradouro": "RUA CARIOCA",
+    "numero": "820",
+    "bairro": "PADRE EUSTAQUIO",
+    "cep": "30720410",
+    "latitude": -19.9162693,
+    "longitude": -43.9845675,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023086",
+    "nome": "CENTRO DE SAUDE PADRE FERNANDO DE MELO",
+    "logradouro": "RUA CONCEICAO VIDIGAL PAULUCCI",
+    "numero": "150",
+    "bairro": "PALMARES",
+    "cep": "31155440",
+    "latitude": -19.8722538,
+    "longitude": -43.9387344,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "5618312",
+    "nome": "CENTRO DE SAUDE PADRE JOAQUIM MAIA",
+    "logradouro": "RUA BOAVENTURA",
+    "numero": "1900",
+    "bairro": "AEROPORTO",
+    "cep": "31270310",
+    "latitude": -19.855485370003198,
+    "longitude": -43.95459003066892,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022764",
+    "nome": "CENTRO DE SAUDE PADRE TARCISIO",
+    "logradouro": "RUA CORONEL JORGE DAVIS",
+    "numero": "500",
+    "bairro": "SAO LUCAS",
+    "cep": "30240560",
+    "latitude": -19.93385363071977,
+    "longitude": -43.915807632517215,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "7995369",
+    "nome": "CENTRO DE SAUDE PADRE TIAGO",
+    "logradouro": "AVENIDA JOAO XXIII",
+    "numero": "1233",
+    "bairro": "JARDIM SAO JOSE",
+    "cep": "30820660",
+    "latitude": -19.8981198,
+    "longitude": -44.0048684,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3286401",
+    "nome": "CENTRO DE SAUDE PALMEIRAS",
+    "logradouro": "AVENIDA DOM JOAO VI",
+    "numero": "1821",
+    "bairro": "PALMEIRAS",
+    "cep": "30575460",
+    "latitude": -19.971993360313004,
+    "longitude": -43.97823281717356,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022993",
+    "nome": "CENTRO DE SAUDE PARAISO",
+    "logradouro": "AVENIDA MEM DE SA",
+    "numero": "1001",
+    "bairro": "SANTA EFIGENIA",
+    "cep": "30260270",
+    "latitude": -19.924395099999998,
+    "longitude": -43.90811773749034,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023620",
+    "nome": "CENTRO DE SAUDE PARAUNA",
+    "logradouro": "RUA JOAO FERREIRA DA SILVA",
+    "numero": "248",
+    "bairro": "MANTIQUEIRA",
+    "cep": "31680050",
+    "latitude": -19.8033547,
+    "longitude": -43.9859121,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "8273812",
+    "nome": "CENTRO DE SAUDE PARQUE CENTENARIO",
+    "logradouro": "RUA ITAGUA",
+    "numero": "288",
+    "bairro": "ALTO VERA CRUZ",
+    "cep": "30285260",
+    "latitude": -19.904075510781677,
+    "longitude": -43.89191171869061,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2026-05-28"
+   },
+   {
+    "cnes": "0023957",
+    "nome": "CENTRO DE SAUDE PEDREIRA PRADO LOPES",
+    "logradouro": "RUA ESCRAVO ISIDORO",
+    "numero": "601",
+    "bairro": "PEDREIRA PRADO LOPES",
+    "cep": "31230700",
+    "latitude": -19.90165460785135,
+    "longitude": -43.95053144567862,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2026-08-04"
+   },
+   {
+    "cnes": "0022675",
+    "nome": "CENTRO DE SAUDE PILAR OLHOS DAGUA",
+    "logradouro": "RUA SAO PEDRO DA ALDEIA",
+    "numero": "55",
+    "bairro": "SERRA DO CURRAL",
+    "cep": "30390021",
+    "latitude": -19.9993566,
+    "longitude": -43.966766,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023965",
+    "nome": "CENTRO DE SAUDE PINDORAMA ELZA MARTINS",
+    "logradouro": "RUA RUTILO",
+    "numero": "96",
+    "bairro": "PINDORAMA",
+    "cep": "30880600",
+    "latitude": -19.9089129,
+    "longitude": -44.0215812,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3426637",
+    "nome": "CENTRO DE SAUDE PIRATININGA",
+    "logradouro": "RUA CRAVO DA INDIA",
+    "numero": "11",
+    "bairro": "PIRATININGA",
+    "cep": "31573502",
+    "latitude": -19.816385,
+    "longitude": -43.9932499,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022888",
+    "nome": "CENTRO DE SAUDE POMPEIA",
+    "logradouro": "RUA LEOPOLDO GOMES",
+    "numero": "440",
+    "bairro": "POMPEIA",
+    "cep": "30280460",
+    "latitude": -19.9125266,
+    "longitude": -43.9054967,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023728",
+    "nome": "CENTRO DE SAUDE PRIMEIRO DE MAIO",
+    "logradouro": "RUA OSCAR LOBO PEREIRA",
+    "numero": "207",
+    "bairro": "PRIMEIRO DE MAIO",
+    "cep": "31812070",
+    "latitude": -19.8610967,
+    "longitude": -43.9276939,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023736",
+    "nome": "CENTRO DE SAUDE PROVIDENCIA",
+    "logradouro": "RUA SAO SEBASTIAO",
+    "numero": "30",
+    "bairro": "PROVIDENCIA",
+    "cep": "31810380",
+    "latitude": -19.9507673,
+    "longitude": -43.9744741,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3232271",
+    "nome": "CENTRO DE SAUDE REGINA",
+    "logradouro": "RUA ARISTOLINO BASILIO DE OLIVEIRA",
+    "numero": "467",
+    "bairro": "LINDEI",
+    "cep": "30692190",
+    "latitude": -19.982279790988766,
+    "longitude": -44.05482943251627,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023043",
+    "nome": "CENTRO DE SAUDE RIBEIRO DE ABREU",
+    "logradouro": "RUA DIANOPOLIS",
+    "numero": "180",
+    "bairro": "RIBEIRO DE ABREU",
+    "cep": "31870582",
+    "latitude": -19.837633538337002,
+    "longitude": -43.90118270368381,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023744",
+    "nome": "CENTRO DE SAUDE RIO BRANCO",
+    "logradouro": "RUA CRISANTO MUNIZ",
+    "numero": "120",
+    "bairro": "RIO BRANCO",
+    "cep": "31535450",
+    "latitude": -19.815354229352664,
+    "longitude": -43.980078674848556,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023442",
+    "nome": "CENTRO DE SAUDE SALGADO FILHO",
+    "logradouro": "RUA CAMPINA VERDE",
+    "numero": "375",
+    "bairro": "SALGADO FILHO",
+    "cep": "30550340",
+    "latitude": -19.9466912,
+    "longitude": -43.9809822,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023515",
+    "nome": "CENTRO DE SAUDE SANTA AMELIA",
+    "logradouro": "RUA ANTERO DE QUENTAL",
+    "numero": "185",
+    "bairro": "SANTA BRANCA",
+    "cep": "31565120",
+    "latitude": -19.83633515,
+    "longitude": -43.96670795,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022705",
+    "nome": "CENTRO DE SAUDE SANTA CECILIA",
+    "logradouro": "RUA PAULO DUARTE",
+    "numero": "280",
+    "bairro": "SANTA CECILIA",
+    "cep": "30668260",
+    "latitude": -19.9998662,
+    "longitude": -44.0336065,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022845",
+    "nome": "CENTRO DE SAUDE SANTA INES",
+    "logradouro": "RUA ITUMIRIM",
+    "numero": "50",
+    "bairro": "SANTA INES",
+    "cep": "31080230",
+    "latitude": -19.88777299,
+    "longitude": -43.90619367,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024155",
+    "nome": "CENTRO DE SAUDE SANTA LUCIA",
+    "logradouro": "RUA MURILO MORAES DE ANDRADE",
+    "numero": "125",
+    "bairro": "SANTO ANTONIO",
+    "cep": "30350292",
+    "latitude": -19.9506715,
+    "longitude": -43.9467964,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695472",
+    "nome": "CENTRO DE SAUDE SANTA MARIA",
+    "logradouro": "RUA DAS PEROLAS",
+    "numero": "123",
+    "bairro": "SANTA MARIA",
+    "cep": "30525360",
+    "latitude": -19.932753,
+    "longitude": -44.0160223,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023671",
+    "nome": "CENTRO DE SAUDE SANTA MONICA",
+    "logradouro": "RUA DOS CANOEIROS",
+    "numero": "320",
+    "bairro": "SANTA MONICA",
+    "cep": "31530230",
+    "latitude": -19.8298541,
+    "longitude": -43.9768284,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024147",
+    "nome": "CENTRO DE SAUDE SANTA RITA DE CASSIA",
+    "logradouro": "RUA CRISTINA",
+    "numero": "961",
+    "bairro": "SAO PEDRO",
+    "cep": "30330130",
+    "latitude": -19.9471669,
+    "longitude": -43.9355064,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023531",
+    "nome": "CENTRO DE SAUDE SANTA ROSA",
+    "logradouro": "AVENIDA BUENO SIQUEIRA",
+    "numero": "100",
+    "bairro": "UNIVERSITARIO",
+    "cep": "31255450",
+    "latitude": -19.86635909419609,
+    "longitude": -43.943436388340096,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023558",
+    "nome": "CENTRO DE SAUDE SANTA TEREZINHA",
+    "logradouro": "RUA SENADOR VIRGILIO TAVORA",
+    "numero": "157",
+    "bairro": "SANTA TEREZINHA",
+    "cep": "31360220",
+    "latitude": -19.875241596387077,
+    "longitude": -44.00741253251859,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "6368379",
+    "nome": "CENTRO DE SAUDE SANTO ANTONIO",
+    "logradouro": "RUA IRINEU PINTO",
+    "numero": "255",
+    "bairro": "SAO JOAO BATISTA",
+    "cep": "31510020",
+    "latitude": -19.817511739072074,
+    "longitude": -43.9588921613556,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695480",
+    "nome": "CENTRO DE SAUDE SANTOS ANJOS",
+    "logradouro": "RUA MIOSOTIS",
+    "numero": "15",
+    "bairro": "SANTO ANDRE",
+    "cep": "31230180",
+    "latitude": -19.9575511,
+    "longitude": -43.9819181,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023213",
+    "nome": "CENTRO DE SAUDE SAO BERNARDO",
+    "logradouro": "RUA ARMANDO RIBEIRO DOS SANTOS",
+    "numero": "265",
+    "bairro": "SAO BERNARDO",
+    "cep": "31741380",
+    "latitude": -19.84779739034897,
+    "longitude": -43.93839090216198,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024015",
+    "nome": "CENTRO DE SAUDE SAO CRISTOVAO",
+    "logradouro": "RUA ITAPECERICA",
+    "numero": "555",
+    "bairro": "LAGOINHA",
+    "cep": "31210030",
+    "latitude": -19.908296717787252,
+    "longitude": -43.94451856613159,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023507",
+    "nome": "CENTRO DE SAUDE SAO FRANCISCO",
+    "logradouro": "RUA VIANA DO CASTELO",
+    "numero": "485",
+    "bairro": "SAO FRANCISCO",
+    "cep": "31255160",
+    "latitude": -19.8782832,
+    "longitude": -43.9550918,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022969",
+    "nome": "CENTRO DE SAUDE SAO GERALDO",
+    "logradouro": "AVENIDA ITAITUBA",
+    "numero": "318",
+    "bairro": "SAO GERALDO",
+    "cep": "31050714",
+    "latitude": -19.8986752,
+    "longitude": -43.9039175,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023450",
+    "nome": "CENTRO DE SAUDE SAO JORGE",
+    "logradouro": "RUA OSCAR TROMPOWSKY",
+    "numero": "1698",
+    "bairro": "NOVA GRANADA",
+    "cep": "30431390",
+    "latitude": -19.94485130422876,
+    "longitude": -43.96533526135273,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024007",
+    "nome": "CENTRO DE SAUDE SAO JOSE",
+    "logradouro": "RUA VIOLETA DE MELO",
+    "numero": "655",
+    "bairro": "SAO JOSE",
+    "cep": "30820650",
+    "latitude": -19.8996717,
+    "longitude": -44.002137,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022934",
+    "nome": "CENTRO DE SAUDE SAO JOSE OPERARIO",
+    "logradouro": "RUA SIMAO PEREIRA",
+    "numero": "73",
+    "bairro": "NOVA VISTA",
+    "cep": "31070220",
+    "latitude": -19.8866939,
+    "longitude": -43.8987866,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023094",
+    "nome": "CENTRO DE SAUDE SAO MARCOS",
+    "logradouro": "RUA PAULISTA",
+    "numero": "571",
+    "bairro": "SAO MARCOS",
+    "cep": "31910340",
+    "latitude": -19.8673944,
+    "longitude": -43.9168889,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3128989",
+    "nome": "CENTRO DE SAUDE SAO MIGUEL ARCANJO",
+    "logradouro": "RUA NOSSA SENHORA DE FATIMA",
+    "numero": "2240",
+    "bairro": "SERRA",
+    "cep": "30230000",
+    "latitude": -19.73390175,
+    "longitude": -43.923602901801836,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023108",
+    "nome": "CENTRO DE SAUDE SAO PAULO",
+    "logradouro": "RUA AIURUOCA",
+    "numero": "455",
+    "bairro": "SAO PAULO",
+    "cep": "31910130",
+    "latitude": -19.8669491,
+    "longitude": -43.9241092,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2695499",
+    "nome": "CENTRO DE SAUDE SAO TOMAS",
+    "logradouro": "RUA SANTA ROSA",
+    "numero": "54",
+    "bairro": "SAO TOMAZ",
+    "cep": "31741095",
+    "latitude": -19.8458024,
+    "longitude": -43.9531183,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023574",
+    "nome": "CENTRO DE SAUDE SERRA VERDE",
+    "logradouro": "PRACA FABRICIO SOARES DA SILVA",
+    "numero": "10",
+    "bairro": "SERRA VERDE",
+    "cep": "31630572",
+    "latitude": -19.795223262767397,
+    "longitude": -43.95372663990546,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024023",
+    "nome": "CENTRO DE SAUDE SERRANO",
+    "logradouro": "RUA SAO JOSE DA SAFIRA",
+    "numero": "99",
+    "bairro": "CONJUNTO CELSO MACHA",
+    "cep": "30882240",
+    "latitude": -19.8846934,
+    "longitude": -44.0101735,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022853",
+    "nome": "CENTRO DE SAUDE TAQUARIL",
+    "logradouro": "AVENIDA DESEMBARGADOR BRAULIO",
+    "numero": "2200",
+    "bairro": "TAQUARIL",
+    "cep": "30290020",
+    "latitude": -19.9206874,
+    "longitude": -43.885181,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0024139",
+    "nome": "CENTRO DE SAUDE TIA AMANCIA",
+    "logradouro": "RUA IRAI",
+    "numero": "248",
+    "bairro": "VILA PARIS",
+    "cep": "30380640",
+    "latitude": -19.9477732,
+    "longitude": -43.9497251,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "7772106",
+    "nome": "CENTRO DE SAUDE TREVO",
+    "logradouro": "RUA CARLOS LACERDA",
+    "numero": "1010",
+    "bairro": "TREVO",
+    "cep": "31545170",
+    "latitude": -19.924294950473797,
+    "longitude": -43.94256591796875,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023795",
+    "nome": "CENTRO DE SAUDE TUPI",
+    "logradouro": "RUA JORGE AMADO",
+    "numero": "91",
+    "bairro": "TUPI A",
+    "cep": "31842310",
+    "latitude": -19.835778241625604,
+    "longitude": -43.92263988787012,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022624",
+    "nome": "CENTRO DE SAUDE URUCUIA",
+    "logradouro": "RUA NELSON DE PAULA PIRES",
+    "numero": "325",
+    "bairro": "PONGELUPE",
+    "cep": "30628030",
+    "latitude": -20.0089638,
+    "longitude": -44.0063337,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022721",
+    "nome": "CENTRO DE SAUDE VALE DO JATOBA",
+    "logradouro": "RUA LUIZ LEITE FARIA",
+    "numero": "171",
+    "bairro": "VALE DO JATOBA",
+    "cep": "30664150",
+    "latitude": -19.817542246948534,
+    "longitude": -43.955698013305664,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023353",
+    "nome": "CENTRO DE SAUDE VENTOSA",
+    "logradouro": "RUA CORCOVADO",
+    "numero": "1152",
+    "bairro": "JARDIM AMERICA",
+    "cep": "30421415",
+    "latitude": -19.947770634009917,
+    "longitude": -43.97336553251707,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3002446",
+    "nome": "CENTRO DE SAUDE VERA CRUZ",
+    "logradouro": "PRACA PEDRO LESSA",
+    "numero": "36",
+    "bairro": "VERA CRUZ",
+    "cep": "30285330",
+    "latitude": -19.91184385,
+    "longitude": -43.89648697304693,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0022756",
+    "nome": "CENTRO DE SAUDE VILA CEMIG",
+    "logradouro": "RUA COLETIVO",
+    "numero": "68",
+    "bairro": "VILA CEMIG",
+    "cep": "30624350",
+    "latitude": -19.9963134,
+    "longitude": -43.9929881,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023469",
+    "nome": "CENTRO DE SAUDE VILA IMPERIAL",
+    "logradouro": "RUA GUILHERME PINTO DA FONSECA",
+    "numero": "350",
+    "bairro": "MADRE GERTRUDES",
+    "cep": "30518240",
+    "latitude": -19.94856156137359,
+    "longitude": -44.00357007980347,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023337",
+    "nome": "CENTRO DE SAUDE VILA LEONINA",
+    "logradouro": "PRACA DO ENSINO",
+    "numero": "240",
+    "bairro": "ALPES",
+    "cep": "30451676",
+    "latitude": -19.95556963465044,
+    "longitude": -43.96510944600952,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "4908732",
+    "nome": "CENTRO DE SAUDE VILA MARIA",
+    "logradouro": "AVENIDA DOS SOCIAIS",
+    "numero": "305",
+    "bairro": "JARDIM VITORIA",
+    "cep": "31975265",
+    "latitude": -19.852926,
+    "longitude": -43.8858368,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023418",
+    "nome": "CENTRO DE SAUDE VISTA ALEGRE",
+    "logradouro": "RUA SENECA",
+    "numero": "9",
+    "bairro": "NOVA CINTRA",
+    "cep": "30516260",
+    "latitude": -19.9489763,
+    "longitude": -43.9880869,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "0023361",
+    "nome": "CENTRO DE SAUDE WALDOMIRO LOBO",
+    "logradouro": "AVENIDA AMAZONAS",
+    "numero": "8889",
+    "bairro": "MADRE GERTRUDES",
+    "cep": "30510000",
+    "latitude": -19.9471546,
+    "longitude": -44.0070998,
+    "turno": "ATENDIMENTO NOS TURNOS DA MANHA, TARDE E NOITE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "9166718",
+    "nome": "CENTRO DE SAUDE ZILAH SPOSITO",
+    "logradouro": "RUA COQUILHO",
+    "numero": "85",
+    "bairro": "JAQUELINE",
+    "cep": "31748495",
+    "latitude": -19.80464250221967,
+    "longitude": -43.92807487484883,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   }
+  ]
+ },
+ "cobertura": {
+  "competencia_referencia": "202609",
+  "aps": [
+   {
+    "competencia": "202501",
+    "populacao": 2416339,
+    "cobertura_pct": 86.43,
+    "esf": 596,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 7,
+    "eapp20": 2,
+    "eapp30": 1,
+    "capacidade_equipe": 2088501
+   },
+   {
+    "competencia": "202502",
+    "populacao": 2416339,
+    "cobertura_pct": 86.58,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2092192
+   },
+   {
+    "competencia": "202503",
+    "populacao": 2416339,
+    "cobertura_pct": 86.57,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 7,
+    "eapp20": 3,
+    "eapp30": 2,
+    "capacidade_equipe": 2091981
+   },
+   {
+    "competencia": "202504",
+    "populacao": 2416339,
+    "cobertura_pct": 86.57,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2092025
+   },
+   {
+    "competencia": "202505",
+    "populacao": 2416339,
+    "cobertura_pct": 86.57,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2092006
+   },
+   {
+    "competencia": "202506",
+    "populacao": 2416339,
+    "cobertura_pct": 86.54,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 1,
+    "eapp30": 0,
+    "capacidade_equipe": 2091335
+   },
+   {
+    "competencia": "202507",
+    "populacao": 2416339,
+    "cobertura_pct": 86.57,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 4,
+    "eapp30": 1,
+    "capacidade_equipe": 2091911
+   },
+   {
+    "competencia": "202508",
+    "populacao": 2416339,
+    "cobertura_pct": 86.57,
+    "esf": 597,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 1,
+    "eapp30": 1,
+    "capacidade_equipe": 2091832
+   },
+   {
+    "competencia": "202509",
+    "populacao": 2416339,
+    "cobertura_pct": 90.04,
+    "esf": 621,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2175795
+   },
+   {
+    "competencia": "202510",
+    "populacao": 2416339,
+    "cobertura_pct": 90.62,
+    "esf": 625,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2189793
+   },
+   {
+    "competencia": "202511",
+    "populacao": 2416339,
+    "cobertura_pct": 91.78,
+    "esf": 633,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 1,
+    "eapp30": 1,
+    "capacidade_equipe": 2217815
+   },
+   {
+    "competencia": "202512",
+    "populacao": 2416339,
+    "cobertura_pct": 91.92,
+    "esf": 634,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2221270
+   },
+   {
+    "competencia": "202601",
+    "populacao": 2415872,
+    "cobertura_pct": 92.26,
+    "esf": 636,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 8,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 2229036
+   },
+   {
+    "competencia": "202602",
+    "populacao": 2415872,
+    "cobertura_pct": 92.26,
+    "esf": 636,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 2228888
+   },
+   {
+    "competencia": "202603",
+    "populacao": 2415872,
+    "cobertura_pct": 92,
+    "esf": 634,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2222675
+   },
+   {
+    "competencia": "202604",
+    "populacao": 2415872,
+    "cobertura_pct": 92.15,
+    "esf": 635,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2226341
+   },
+   {
+    "competencia": "202605",
+    "populacao": 2415872,
+    "cobertura_pct": 92.45,
+    "esf": 637,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2233677
+   },
+   {
+    "competencia": "202606",
+    "populacao": 2415872,
+    "cobertura_pct": 92.61,
+    "esf": 638,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2237457
+   },
+   {
+    "competencia": "202607",
+    "populacao": 2415872,
+    "cobertura_pct": 92.77,
+    "esf": 639,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2241374
+   },
+   {
+    "competencia": "202608",
+    "populacao": 2415872,
+    "cobertura_pct": 92.78,
+    "esf": 639,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 10,
+    "eapp20": 3,
+    "eapp30": 1,
+    "capacidade_equipe": 2241452
+   },
+   {
+    "competencia": "202609",
+    "populacao": 2415872,
+    "cobertura_pct": 92.41,
+    "esf": 637,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 9,
+    "eapp20": 2,
+    "eapp30": 1,
+    "capacidade_equipe": 2232734
+   }
+  ],
+  "saude_bucal": [
+   {
+    "competencia": "202501",
+    "esb40h": 244,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 245,
+    "cobertura_sf_pct": 35.34,
+    "cobertura_aps_pct": 35.38,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202502",
+    "esb40h": 263,
+    "esb30h": 1,
+    "esb20h": 1,
+    "esb_total": 265,
+    "cobertura_sf_pct": 38.2,
+    "cobertura_aps_pct": 38.24,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202503",
+    "esb40h": 262,
+    "esb30h": 1,
+    "esb20h": 1,
+    "esb_total": 264,
+    "cobertura_sf_pct": 38.05,
+    "cobertura_aps_pct": 38.1,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202504",
+    "esb40h": 265,
+    "esb30h": 1,
+    "esb20h": 1,
+    "esb_total": 267,
+    "cobertura_sf_pct": 38.49,
+    "cobertura_aps_pct": 38.53,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202505",
+    "esb40h": 265,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 266,
+    "cobertura_sf_pct": 38.38,
+    "cobertura_aps_pct": 38.42,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202506",
+    "esb40h": 264,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 265,
+    "cobertura_sf_pct": 38.23,
+    "cobertura_aps_pct": 38.28,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202507",
+    "esb40h": 293,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 294,
+    "cobertura_sf_pct": 42.44,
+    "cobertura_aps_pct": 42.48,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202508",
+    "esb40h": 279,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 280,
+    "cobertura_sf_pct": 40.41,
+    "cobertura_aps_pct": 40.45,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202509",
+    "esb40h": 272,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 273,
+    "cobertura_sf_pct": 39.39,
+    "cobertura_aps_pct": 39.43,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202510",
+    "esb40h": 287,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 288,
+    "cobertura_sf_pct": 41.57,
+    "cobertura_aps_pct": 41.6,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202511",
+    "esb40h": 292,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 293,
+    "cobertura_sf_pct": 42.29,
+    "cobertura_aps_pct": 42.33,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202512",
+    "esb40h": 289,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 290,
+    "cobertura_sf_pct": 41.86,
+    "cobertura_aps_pct": 41.89,
+    "populacao": 2416339
+   },
+   {
+    "competencia": "202601",
+    "esb40h": 285,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 286,
+    "cobertura_sf_pct": 41.28,
+    "cobertura_aps_pct": 41.31,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202602",
+    "esb40h": 289,
+    "esb30h": 0,
+    "esb20h": 1,
+    "esb_total": 290,
+    "cobertura_sf_pct": 41.86,
+    "cobertura_aps_pct": 41.89,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202603",
+    "esb40h": 292,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 294,
+    "cobertura_sf_pct": 42.37,
+    "cobertura_aps_pct": 42.41,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202604",
+    "esb40h": 292,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 294,
+    "cobertura_sf_pct": 42.37,
+    "cobertura_aps_pct": 42.41,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202605",
+    "esb40h": 291,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 293,
+    "cobertura_sf_pct": 42.3,
+    "cobertura_aps_pct": 42.35,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202606",
+    "esb40h": 294,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 296,
+    "cobertura_sf_pct": 42.73,
+    "cobertura_aps_pct": 42.79,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202607",
+    "esb40h": 296,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 298,
+    "cobertura_sf_pct": 43.02,
+    "cobertura_aps_pct": 43.09,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202608",
+    "esb40h": 297,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 299,
+    "cobertura_sf_pct": 43.17,
+    "cobertura_aps_pct": 43.24,
+    "populacao": 2415872
+   },
+   {
+    "competencia": "202609",
+    "esb40h": 284,
+    "esb30h": 0,
+    "esb20h": 2,
+    "esb_total": 286,
+    "cobertura_sf_pct": 41.28,
+    "cobertura_aps_pct": 41.35,
+    "populacao": 2415872
+   }
+  ],
+  "acs": [
+   {
+    "competencia": "202501",
+    "ativos": 2391,
+    "cobertura": 2322,
+    "cobertura_pct": 55.26
+   },
+   {
+    "competencia": "202502",
+    "ativos": 2386,
+    "cobertura": 2317,
+    "cobertura_pct": 55.14
+   },
+   {
+    "competencia": "202503",
+    "ativos": 2380,
+    "cobertura": 2310,
+    "cobertura_pct": 54.97
+   },
+   {
+    "competencia": "202504",
+    "ativos": 2391,
+    "cobertura": 2318,
+    "cobertura_pct": 55.16
+   },
+   {
+    "competencia": "202505",
+    "ativos": 2393,
+    "cobertura": 2323,
+    "cobertura_pct": 55.28
+   },
+   {
+    "competencia": "202506",
+    "ativos": 2398,
+    "cobertura": 2324,
+    "cobertura_pct": 55.3
+   },
+   {
+    "competencia": "202507",
+    "ativos": 2400,
+    "cobertura": 2330,
+    "cobertura_pct": 55.45
+   },
+   {
+    "competencia": "202508",
+    "ativos": 2391,
+    "cobertura": 2320,
+    "cobertura_pct": 55.21
+   },
+   {
+    "competencia": "202509",
+    "ativos": 2390,
+    "cobertura": 2319,
+    "cobertura_pct": 55.18
+   },
+   {
+    "competencia": "202510",
+    "ativos": 2400,
+    "cobertura": 2320,
+    "cobertura_pct": 55.21
+   },
+   {
+    "competencia": "202511",
+    "ativos": 2395,
+    "cobertura": 2320,
+    "cobertura_pct": 55.21
+   },
+   {
+    "competencia": "202512",
+    "ativos": 2395,
+    "cobertura": 2320,
+    "cobertura_pct": 55.21
+   },
+   {
+    "competencia": "202601",
+    "ativos": 2395,
+    "cobertura": 2310,
+    "cobertura_pct": 54.98
+   },
+   {
+    "competencia": "202602",
+    "ativos": 2394,
+    "cobertura": 2299,
+    "cobertura_pct": 54.72
+   },
+   {
+    "competencia": "202602",
+    "ativos": 2394,
+    "cobertura": 2299,
+    "cobertura_pct": 54.72
+   },
+   {
+    "competencia": "202603",
+    "ativos": 2398,
+    "cobertura": 2290,
+    "cobertura_pct": 54.5
+   },
+   {
+    "competencia": "202604",
+    "ativos": 2394,
+    "cobertura": 2287,
+    "cobertura_pct": 54.43
+   },
+   {
+    "competencia": "202605",
+    "ativos": 2404,
+    "cobertura": 2265,
+    "cobertura_pct": 53.91
+   },
+   {
+    "competencia": "202606",
+    "ativos": 2397,
+    "cobertura": 2293,
+    "cobertura_pct": 54.58
+   },
+   {
+    "competencia": "202607",
+    "ativos": 2392,
+    "cobertura": 2287,
+    "cobertura_pct": 54.43
+   },
+   {
+    "competencia": "202608",
+    "ativos": 2393,
+    "cobertura": 2312,
+    "cobertura_pct": 55.03
+   },
+   {
+    "competencia": "202609",
+    "ativos": 2393,
+    "cobertura": 2328,
+    "cobertura_pct": 55.41
+   },
+   {
+    "competencia": "202610",
+    "ativos": 2396,
+    "cobertura": 2334,
+    "cobertura_pct": 55.55
+   }
+  ],
+  "acs_referencia": {
+   "competencia": "202609",
+   "ativos": 2393,
+   "cobertura": 2328,
+   "cobertura_pct": 55.41
+  },
+  "saude_bucal_referencia": {
+   "competencia": "202609",
+   "esb40h": 284,
+   "esb30h": 0,
+   "esb20h": 2,
+   "esb_total": 286,
+   "cobertura_sf_pct": 41.28,
+   "cobertura_aps_pct": 41.35,
+   "populacao": 2415872
+  }
+ },
+ "siaps": {
+  "total_equipes": 1066,
+  "equipes_por_tipo": {
+   "eSF": 648,
+   "eSB": 318,
+   "eMulti": 83,
+   "eCR": 10,
+   "eAPP": 7
+  },
+  "total_estabelecimentos": 156,
+  "classificacoes": [
+   "Ótimo",
+   "Bom",
+   "Suficiente",
+   "Regular"
+  ],
+  "catalogo_indicadores": [
+   {
+    "coTipoIndicador": 109,
+    "codigo": "C7",
+    "nome": "Cuidado da mulher na prevenção do câncer",
+    "rotulo": "Prevenção do Câncer"
+   },
+   {
+    "coTipoIndicador": 105,
+    "codigo": "C4",
+    "nome": "Cuidado da pessoa com Diabetes",
+    "rotulo": "Diabetes"
+   },
+   {
+    "coTipoIndicador": 104,
+    "codigo": "C5",
+    "nome": "Cuidado da pessoa com Hipertensão",
+    "rotulo": "Hipertensão"
+   },
+   {
+    "coTipoIndicador": 106,
+    "codigo": "C6",
+    "nome": "Cuidado da pessoa idosa",
+    "rotulo": "Pessoa Idosa"
+   },
+   {
+    "coTipoIndicador": 107,
+    "codigo": "C3",
+    "nome": "Cuidado na Gestação e Puerpério",
+    "rotulo": "Gestação e Puerpério"
+   },
+   {
+    "coTipoIndicador": 108,
+    "codigo": "C2",
+    "nome": "Cuidado no desenvolvimento infantil",
+    "rotulo": "Desenvolvimento Infantil"
+   },
+   {
+    "coTipoIndicador": 110,
+    "codigo": "C1",
+    "nome": "Mais Acesso à APS",
+    "rotulo": "Mais Acesso"
+   }
+  ],
+  "competencia_mensal": "202610",
+  "competencias_mensais": [
+   "202511",
+   "202512",
+   "202601",
+   "202602",
+   "202603",
+   "202604",
+   "202605",
+   "202606",
+   "202607",
+   "202608",
+   "202609",
+   "202610"
+  ],
+  "distribuicao_mensal": {
+   "202511": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      5,
+      598,
+      36
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      195,
+      408,
+      34
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      21,
+      434,
+      154,
+      30
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      74,
+      534,
+      31
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      357,
+      282
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      270,
+      369
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      254,
+      206,
+      44,
+      135
+     ],
+     "total": 639
+    }
+   ],
+   "202512": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      4,
+      599,
+      36
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      1,
+      202,
+      403,
+      33
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      28,
+      445,
+      136,
+      30
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      67,
+      544,
+      28
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      2,
+      367,
+      270
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      263,
+      376
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      7,
+      54,
+      457,
+      121
+     ],
+     "total": 639
+    }
+   ],
+   "202601": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      4,
+      606,
+      29
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      1,
+      214,
+      398,
+      26
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      34,
+      453,
+      127,
+      25
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      76,
+      540,
+      23
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      3,
+      366,
+      270
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      273,
+      366
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      2,
+      16,
+      75,
+      546
+     ],
+     "total": 639
+    }
+   ],
+   "202602": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      2,
+      607,
+      30
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      1,
+      226,
+      390,
+      22
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      35,
+      457,
+      124,
+      23
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      75,
+      543,
+      21
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      2,
+      382,
+      255
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      272,
+      367
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      2,
+      9,
+      131,
+      497
+     ],
+     "total": 639
+    }
+   ],
+   "202603": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      609,
+      28
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      5,
+      271,
+      340,
+      22
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      49,
+      476,
+      94,
+      19
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      91,
+      530,
+      17
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      3,
+      400,
+      235
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      269,
+      369
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      79,
+      95,
+      70,
+      394
+     ],
+     "total": 638
+    }
+   ],
+   "202604": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      0,
+      613,
+      25
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      8,
+      296,
+      316,
+      18
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      55,
+      488,
+      79,
+      16
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      458,
+      163,
+      17
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      1,
+      444,
+      193
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      286,
+      352
+     ],
+     "total": 638
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      205,
+      27,
+      3,
+      403
+     ],
+     "total": 638
+    }
+   ],
+   "202605": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      611,
+      31
+     ],
+     "total": 643
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      12,
+      344,
+      263,
+      24
+     ],
+     "total": 643
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      72,
+      487,
+      61,
+      23
+     ],
+     "total": 643
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      495,
+      125,
+      23
+     ],
+     "total": 643
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      1,
+      444,
+      198
+     ],
+     "total": 643
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      292,
+      351
+     ],
+     "total": 643
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      123,
+      15,
+      4,
+      501
+     ],
+     "total": 643
+    }
+   ],
+   "202606": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      3,
+      614,
+      25
+     ],
+     "total": 642
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      17,
+      370,
+      239,
+      16
+     ],
+     "total": 642
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      99,
+      472,
+      57,
+      14
+     ],
+     "total": 642
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      510,
+      119,
+      13
+     ],
+     "total": 642
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      2,
+      457,
+      183
+     ],
+     "total": 642
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      1,
+      299,
+      342
+     ],
+     "total": 642
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      138,
+      17,
+      3,
+      484
+     ],
+     "total": 642
+    }
+   ],
+   "202607": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      2,
+      622,
+      15
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      20,
+      403,
+      208,
+      8
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      121,
+      475,
+      37,
+      6
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      523,
+      111,
+      5
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      3,
+      467,
+      169
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      1,
+      322,
+      316
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      140,
+      18,
+      1,
+      480
+     ],
+     "total": 639
+    }
+   ],
+   "202608": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      2,
+      627,
+      10
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      27,
+      423,
+      185,
+      4
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      140,
+      464,
+      33,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      530,
+      107,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      4,
+      459,
+      176
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      1,
+      348,
+      290
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      98,
+      17,
+      1,
+      523
+     ],
+     "total": 639
+    }
+   ],
+   "202609": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      4,
+      631,
+      4
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      26,
+      435,
+      176,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      136,
+      473,
+      28,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      537,
+      100,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      3,
+      478,
+      158
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      1,
+      366,
+      272
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      188,
+      17,
+      0,
+      434
+     ],
+     "total": 639
+    }
+   ],
+   "202610": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      6,
+      628,
+      5
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      32,
+      431,
+      174,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      150,
+      461,
+      26,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      540,
+      96,
+      2
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      6,
+      469,
+      164
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      1,
+      391,
+      247
+     ],
+     "total": 639
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      161,
+      23,
+      7,
+      448
+     ],
+     "total": 639
+    }
+   ]
+  },
+  "evolucao_mensal": [
+   {
+    "indicador": "Prevenção do Câncer",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       5,
+       598,
+       36
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.8,
+       93.6,
+       5.6
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       4,
+       599,
+       36
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.6,
+       93.7,
+       5.6
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       4,
+       606,
+       29
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.6,
+       94.8,
+       4.5
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       2,
+       607,
+       30
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.3,
+       95.0,
+       4.7
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       1,
+       609,
+       28
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       0.2,
+       95.5,
+       4.4
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       0,
+       613,
+       25
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       0.0,
+       96.1,
+       3.9
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       1,
+       611,
+       31
+      ],
+      "total": 643,
+      "percentuais": [
+       0.0,
+       0.2,
+       95.0,
+       4.8
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       3,
+       614,
+       25
+      ],
+      "total": 642,
+      "percentuais": [
+       0.0,
+       0.5,
+       95.6,
+       3.9
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       2,
+       622,
+       15
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.3,
+       97.3,
+       2.3
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       2,
+       627,
+       10
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.3,
+       98.1,
+       1.6
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       4,
+       631,
+       4
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.6,
+       98.7,
+       0.6
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       0,
+       6,
+       628,
+       5
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.9,
+       98.3,
+       0.8
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Diabetes",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       2,
+       195,
+       408,
+       34
+      ],
+      "total": 639,
+      "percentuais": [
+       0.3,
+       30.5,
+       63.8,
+       5.3
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       1,
+       202,
+       403,
+       33
+      ],
+      "total": 639,
+      "percentuais": [
+       0.2,
+       31.6,
+       63.1,
+       5.2
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       1,
+       214,
+       398,
+       26
+      ],
+      "total": 639,
+      "percentuais": [
+       0.2,
+       33.5,
+       62.3,
+       4.1
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       1,
+       226,
+       390,
+       22
+      ],
+      "total": 639,
+      "percentuais": [
+       0.2,
+       35.4,
+       61.0,
+       3.4
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       5,
+       271,
+       340,
+       22
+      ],
+      "total": 638,
+      "percentuais": [
+       0.8,
+       42.5,
+       53.3,
+       3.4
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       8,
+       296,
+       316,
+       18
+      ],
+      "total": 638,
+      "percentuais": [
+       1.3,
+       46.4,
+       49.5,
+       2.8
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       12,
+       344,
+       263,
+       24
+      ],
+      "total": 643,
+      "percentuais": [
+       1.9,
+       53.5,
+       40.9,
+       3.7
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       17,
+       370,
+       239,
+       16
+      ],
+      "total": 642,
+      "percentuais": [
+       2.6,
+       57.6,
+       37.2,
+       2.5
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       20,
+       403,
+       208,
+       8
+      ],
+      "total": 639,
+      "percentuais": [
+       3.1,
+       63.1,
+       32.6,
+       1.3
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       27,
+       423,
+       185,
+       4
+      ],
+      "total": 639,
+      "percentuais": [
+       4.2,
+       66.2,
+       29.0,
+       0.6
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       26,
+       435,
+       176,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       4.1,
+       68.1,
+       27.5,
+       0.3
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       32,
+       431,
+       174,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       5.0,
+       67.4,
+       27.2,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Hipertensão",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       21,
+       434,
+       154,
+       30
+      ],
+      "total": 639,
+      "percentuais": [
+       3.3,
+       67.9,
+       24.1,
+       4.7
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       28,
+       445,
+       136,
+       30
+      ],
+      "total": 639,
+      "percentuais": [
+       4.4,
+       69.6,
+       21.3,
+       4.7
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       34,
+       453,
+       127,
+       25
+      ],
+      "total": 639,
+      "percentuais": [
+       5.3,
+       70.9,
+       19.9,
+       3.9
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       35,
+       457,
+       124,
+       23
+      ],
+      "total": 639,
+      "percentuais": [
+       5.5,
+       71.5,
+       19.4,
+       3.6
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       49,
+       476,
+       94,
+       19
+      ],
+      "total": 638,
+      "percentuais": [
+       7.7,
+       74.6,
+       14.7,
+       3.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       55,
+       488,
+       79,
+       16
+      ],
+      "total": 638,
+      "percentuais": [
+       8.6,
+       76.5,
+       12.4,
+       2.5
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       72,
+       487,
+       61,
+       23
+      ],
+      "total": 643,
+      "percentuais": [
+       11.2,
+       75.7,
+       9.5,
+       3.6
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       99,
+       472,
+       57,
+       14
+      ],
+      "total": 642,
+      "percentuais": [
+       15.4,
+       73.5,
+       8.9,
+       2.2
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       121,
+       475,
+       37,
+       6
+      ],
+      "total": 639,
+      "percentuais": [
+       18.9,
+       74.3,
+       5.8,
+       0.9
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       140,
+       464,
+       33,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       21.9,
+       72.6,
+       5.2,
+       0.3
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       136,
+       473,
+       28,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       21.3,
+       74.0,
+       4.4,
+       0.3
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       150,
+       461,
+       26,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       23.5,
+       72.1,
+       4.1,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Pessoa Idosa",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       74,
+       534,
+       31
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       11.6,
+       83.6,
+       4.9
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       67,
+       544,
+       28
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       10.5,
+       85.1,
+       4.4
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       76,
+       540,
+       23
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       11.9,
+       84.5,
+       3.6
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       75,
+       543,
+       21
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       11.7,
+       85.0,
+       3.3
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       91,
+       530,
+       17
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       14.3,
+       83.1,
+       2.7
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       458,
+       163,
+       17
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       71.8,
+       25.5,
+       2.7
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       495,
+       125,
+       23
+      ],
+      "total": 643,
+      "percentuais": [
+       0.0,
+       77.0,
+       19.4,
+       3.6
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       510,
+       119,
+       13
+      ],
+      "total": 642,
+      "percentuais": [
+       0.0,
+       79.4,
+       18.5,
+       2.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       523,
+       111,
+       5
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       81.8,
+       17.4,
+       0.8
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       530,
+       107,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       82.9,
+       16.7,
+       0.3
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       537,
+       100,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       84.0,
+       15.6,
+       0.3
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       1,
+       540,
+       96,
+       2
+      ],
+      "total": 639,
+      "percentuais": [
+       0.2,
+       84.5,
+       15.0,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Gestação e Puerpério",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       0,
+       357,
+       282
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.0,
+       55.9,
+       44.1
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       2,
+       367,
+       270
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.3,
+       57.4,
+       42.3
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       3,
+       366,
+       270
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.5,
+       57.3,
+       42.3
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       2,
+       382,
+       255
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.3,
+       59.8,
+       39.9
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       3,
+       400,
+       235
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       0.5,
+       62.7,
+       36.8
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       1,
+       444,
+       193
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       0.2,
+       69.6,
+       30.3
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       1,
+       444,
+       198
+      ],
+      "total": 643,
+      "percentuais": [
+       0.0,
+       0.2,
+       69.1,
+       30.8
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       2,
+       457,
+       183
+      ],
+      "total": 642,
+      "percentuais": [
+       0.0,
+       0.3,
+       71.2,
+       28.5
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       3,
+       467,
+       169
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.5,
+       73.1,
+       26.4
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       4,
+       459,
+       176
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.6,
+       71.8,
+       27.5
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       3,
+       478,
+       158
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.5,
+       74.8,
+       24.7
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       0,
+       6,
+       469,
+       164
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.9,
+       73.4,
+       25.7
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Desenvolvimento Infantil",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       0,
+       270,
+       369
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.0,
+       42.3,
+       57.7
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       0,
+       263,
+       376
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.0,
+       41.2,
+       58.8
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       0,
+       273,
+       366
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.0,
+       42.7,
+       57.3
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       0,
+       272,
+       367
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.0,
+       42.6,
+       57.4
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       0,
+       269,
+       369
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       0.0,
+       42.2,
+       57.8
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       0,
+       286,
+       352
+      ],
+      "total": 638,
+      "percentuais": [
+       0.0,
+       0.0,
+       44.8,
+       55.2
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       0,
+       292,
+       351
+      ],
+      "total": 643,
+      "percentuais": [
+       0.0,
+       0.0,
+       45.4,
+       54.6
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       1,
+       299,
+       342
+      ],
+      "total": 642,
+      "percentuais": [
+       0.0,
+       0.2,
+       46.6,
+       53.3
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       1,
+       322,
+       316
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.2,
+       50.4,
+       49.5
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       1,
+       348,
+       290
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.2,
+       54.5,
+       45.4
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       1,
+       366,
+       272
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.2,
+       57.3,
+       42.6
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       0,
+       1,
+       391,
+       247
+      ],
+      "total": 639,
+      "percentuais": [
+       0.0,
+       0.2,
+       61.2,
+       38.7
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Mais Acesso",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       254,
+       206,
+       44,
+       135
+      ],
+      "total": 639,
+      "percentuais": [
+       39.7,
+       32.2,
+       6.9,
+       21.1
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       7,
+       54,
+       457,
+       121
+      ],
+      "total": 639,
+      "percentuais": [
+       1.1,
+       8.5,
+       71.5,
+       18.9
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       2,
+       16,
+       75,
+       546
+      ],
+      "total": 639,
+      "percentuais": [
+       0.3,
+       2.5,
+       11.7,
+       85.4
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       2,
+       9,
+       131,
+       497
+      ],
+      "total": 639,
+      "percentuais": [
+       0.3,
+       1.4,
+       20.5,
+       77.8
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       79,
+       95,
+       70,
+       394
+      ],
+      "total": 638,
+      "percentuais": [
+       12.4,
+       14.9,
+       11.0,
+       61.8
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       205,
+       27,
+       3,
+       403
+      ],
+      "total": 638,
+      "percentuais": [
+       32.1,
+       4.2,
+       0.5,
+       63.2
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       123,
+       15,
+       4,
+       501
+      ],
+      "total": 643,
+      "percentuais": [
+       19.1,
+       2.3,
+       0.6,
+       77.9
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       138,
+       17,
+       3,
+       484
+      ],
+      "total": 642,
+      "percentuais": [
+       21.5,
+       2.6,
+       0.5,
+       75.4
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       140,
+       18,
+       1,
+       480
+      ],
+      "total": 639,
+      "percentuais": [
+       21.9,
+       2.8,
+       0.2,
+       75.1
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       98,
+       17,
+       1,
+       523
+      ],
+      "total": 639,
+      "percentuais": [
+       15.3,
+       2.7,
+       0.2,
+       81.8
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       188,
+       17,
+       0,
+       434
+      ],
+      "total": 639,
+      "percentuais": [
+       29.4,
+       2.7,
+       0.0,
+       67.9
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       161,
+       23,
+       7,
+       448
+      ],
+      "total": 639,
+      "percentuais": [
+       25.2,
+       3.6,
+       1.1,
+       70.1
+      ]
+     }
+    ]
+   }
+  ],
+  "comparativo": [
+   {
+    "indicador": "C1",
+    "coTipoIndicador": 110,
+    "rotulo": "Mais Acesso",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 31.5
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 27.3
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 29.5
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 25.2
+     }
+    ]
+   },
+   {
+    "indicador": "C2",
+    "coTipoIndicador": 108,
+    "rotulo": "Desenvolvimento Infantil",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 0.3
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 0.6
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 0
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 0
+     }
+    ]
+   },
+   {
+    "indicador": "C3",
+    "coTipoIndicador": 107,
+    "rotulo": "Gestação e Puerpério",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 0.5
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 0.6
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 0.4
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 0
+     }
+    ]
+   },
+   {
+    "indicador": "C4",
+    "coTipoIndicador": 105,
+    "rotulo": "Diabetes",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 34.5
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 31
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 37.9
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 5
+     }
+    ]
+   },
+   {
+    "indicador": "C5",
+    "coTipoIndicador": 104,
+    "rotulo": "Hipertensão",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 54.3
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 54.2
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 57.9
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 23.5
+     }
+    ]
+   },
+   {
+    "indicador": "C6",
+    "coTipoIndicador": 106,
+    "rotulo": "Pessoa Idosa",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 14
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 12.6
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 17
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 0.2
+     }
+    ]
+   },
+   {
+    "indicador": "C7",
+    "coTipoIndicador": 109,
+    "rotulo": "Prevenção do Câncer",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 7.8
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 4.4
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 7.7
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "BELO HORIZONTE",
+      "percentual": 0
+     }
+    ]
+   }
+  ],
+  "quadrimestral": {
+   "competencia": "2026Q2",
+   "classificacao_final": [
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "qtdClassificacaoOtimo": 455,
+     "percentualClassificacaoOtimo": 76.21,
+     "qtdClassificacaoBom": 106,
+     "percentualClassificacaoBom": 17.76,
+     "qtdClassificacaoSuficiente": 29,
+     "percentualClassificacaoSuficiente": 4.86,
+     "qtdClassificacaoRegular": 7,
+     "percentualClassificacaoRegular": 1.17,
+     "totalEquipesValidasParaComponente": 597,
+     "coTipoIndicadorOrigem": 119,
+     "tipoOrigem": "CVAT"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "qtdClassificacaoOtimo": 0,
+     "percentualClassificacaoOtimo": 0.0,
+     "qtdClassificacaoBom": 0,
+     "percentualClassificacaoBom": 0.0,
+     "qtdClassificacaoSuficiente": 3,
+     "percentualClassificacaoSuficiente": 75.0,
+     "qtdClassificacaoRegular": 1,
+     "percentualClassificacaoRegular": 25.0,
+     "totalEquipesValidasParaComponente": 4,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eCR",
+     "qtdClassificacaoOtimo": 0,
+     "percentualClassificacaoOtimo": 0.0,
+     "qtdClassificacaoBom": 0,
+     "percentualClassificacaoBom": 0.0,
+     "qtdClassificacaoSuficiente": 8,
+     "percentualClassificacaoSuficiente": 80.0,
+     "qtdClassificacaoRegular": 2,
+     "percentualClassificacaoRegular": 20.0,
+     "totalEquipesValidasParaComponente": 10,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eMulti",
+     "qtdClassificacaoOtimo": 27,
+     "percentualClassificacaoOtimo": 32.53,
+     "qtdClassificacaoBom": 53,
+     "percentualClassificacaoBom": 63.86,
+     "qtdClassificacaoSuficiente": 3,
+     "percentualClassificacaoSuficiente": 3.61,
+     "qtdClassificacaoRegular": 0,
+     "percentualClassificacaoRegular": 0.0,
+     "totalEquipesValidasParaComponente": 83,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "qtdClassificacaoOtimo": 99,
+     "percentualClassificacaoOtimo": 31.73,
+     "qtdClassificacaoBom": 191,
+     "percentualClassificacaoBom": 61.22,
+     "qtdClassificacaoSuficiente": 15,
+     "percentualClassificacaoSuficiente": 4.81,
+     "qtdClassificacaoRegular": 7,
+     "percentualClassificacaoRegular": 2.24,
+     "totalEquipesValidasParaComponente": 312,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "qtdClassificacaoOtimo": 3,
+     "percentualClassificacaoOtimo": 0.5,
+     "qtdClassificacaoBom": 549,
+     "percentualClassificacaoBom": 91.96,
+     "qtdClassificacaoSuficiente": 45,
+     "percentualClassificacaoSuficiente": 7.54,
+     "qtdClassificacaoRegular": 0,
+     "percentualClassificacaoRegular": 0.0,
+     "totalEquipesValidasParaComponente": 597,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    }
+   ],
+   "por_indicador": [
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 104,
+     "noIndicador": "Cuidado da Pessoa com Hipertensão",
+     "qtdClassificacaoOtimo": 96,
+     "qtdClassificacaoBom": 467,
+     "qtdClassificacaoSuficiente": 34,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 105,
+     "noIndicador": "Cuidado da Pessoa com Diabetes Mellitus",
+     "qtdClassificacaoOtimo": 15,
+     "qtdClassificacaoBom": 372,
+     "qtdClassificacaoSuficiente": 209,
+     "qtdClassificacaoRegular": 1
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 106,
+     "noIndicador": "Cuidado da Pessoa Idosa",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 502,
+     "qtdClassificacaoSuficiente": 95,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 107,
+     "noIndicador": "Cuidado da Gestante e da Puérpera",
+     "qtdClassificacaoOtimo": 2,
+     "qtdClassificacaoBom": 139,
+     "qtdClassificacaoSuficiente": 448,
+     "qtdClassificacaoRegular": 8
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 108,
+     "noIndicador": "Cuidado no Desenvolvimento Infantil",
+     "qtdClassificacaoOtimo": 1,
+     "qtdClassificacaoBom": 53,
+     "qtdClassificacaoSuficiente": 446,
+     "qtdClassificacaoRegular": 97
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 109,
+     "noIndicador": "Cuidado Integral à Saúde da Mulher",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 595,
+     "qtdClassificacaoRegular": 1
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 110,
+     "noIndicador": "Mais Acesso à Atenção Primária à Saúde",
+     "qtdClassificacaoOtimo": 116,
+     "qtdClassificacaoBom": 8,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 473
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 111,
+     "noIndicador": "1ª Consulta Odontológica programada na APS",
+     "qtdClassificacaoOtimo": 180,
+     "qtdClassificacaoBom": 89,
+     "qtdClassificacaoSuficiente": 21,
+     "qtdClassificacaoRegular": 22
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 112,
+     "noIndicador": "Tratamento Odontológico concluído na APS",
+     "qtdClassificacaoOtimo": 127,
+     "qtdClassificacaoBom": 115,
+     "qtdClassificacaoSuficiente": 54,
+     "qtdClassificacaoRegular": 16
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 113,
+     "noIndicador": "Taxa de exodontias na APS",
+     "qtdClassificacaoOtimo": 174,
+     "qtdClassificacaoBom": 23,
+     "qtdClassificacaoSuficiente": 10,
+     "qtdClassificacaoRegular": 105
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 114,
+     "noIndicador": "Escovação Supervisionada na APS",
+     "qtdClassificacaoOtimo": 107,
+     "qtdClassificacaoBom": 14,
+     "qtdClassificacaoSuficiente": 5,
+     "qtdClassificacaoRegular": 186
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 115,
+     "noIndicador": "Procedimentos Odontológicos preventivos na APS",
+     "qtdClassificacaoOtimo": 11,
+     "qtdClassificacaoBom": 26,
+     "qtdClassificacaoSuficiente": 104,
+     "qtdClassificacaoRegular": 171
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 116,
+     "noIndicador": "Tratamento Restaurador Atraumático na APS",
+     "qtdClassificacaoOtimo": 300,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 12
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eMulti",
+     "coTipoIndicador": 117,
+     "noIndicador": "Média de atendimentos da eMulti por pessoa",
+     "qtdClassificacaoOtimo": 17,
+     "qtdClassificacaoBom": 36,
+     "qtdClassificacaoSuficiente": 30,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eMulti",
+     "coTipoIndicador": 118,
+     "noIndicador": "Ações interprofissionais realizadas pela eMulti na APS",
+     "qtdClassificacaoOtimo": 16,
+     "qtdClassificacaoBom": 31,
+     "qtdClassificacaoSuficiente": 28,
+     "qtdClassificacaoRegular": 8
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eCR",
+     "coTipoIndicador": 121,
+     "noIndicador": "Mais Acesso à equipe de Consultório na Rua (eCR)",
+     "qtdClassificacaoOtimo": 2,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 6,
+     "qtdClassificacaoRegular": 2
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eCR",
+     "coTipoIndicador": 122,
+     "noIndicador": "Cuidado das pessoas gestantes pelas equipes de Consultório na Rua (eCR)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 2,
+     "qtdClassificacaoSuficiente": 3,
+     "qtdClassificacaoRegular": 5
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eCR",
+     "coTipoIndicador": 123,
+     "noIndicador": "Rastreio das Infecções Sexualmente Transmissíveis pela equipe de Consultório na Rua (eCR)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 10
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eCR",
+     "coTipoIndicador": 124,
+     "noIndicador": "Cuidado da pessoa com Tuberculose pelas equipes de Consultório na Rua (eCR)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 10
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "coTipoIndicador": 125,
+     "noIndicador": "Mais Acesso à Atenção Primária Prisional (eAPP)",
+     "qtdClassificacaoOtimo": 1,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 1,
+     "qtdClassificacaoRegular": 1
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "coTipoIndicador": 126,
+     "noIndicador": "Cuidado na Gestação realizado pela equipe de Primária Prisional (eAPP)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 1,
+     "qtdClassificacaoRegular": 3
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "coTipoIndicador": 127,
+     "noIndicador": "Cuidado da pessoa com diabetes e/ou hipertensão pelas equipes de Atenção Primária Prisional (eAPP)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 2,
+     "qtdClassificacaoSuficiente": 1,
+     "qtdClassificacaoRegular": 1
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "coTipoIndicador": 128,
+     "noIndicador": "Rastreio das Infecções Sexualmente Transmissíveis pela equipe de Atenção Primária Prisional (eAPP)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 4
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "coTipoIndicador": 129,
+     "noIndicador": "Cuidado da pessoa com tuberculose pelas equipes de Atenção Primária Prisional (eAPP)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 4
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eAPP",
+     "coTipoIndicador": 130,
+     "noIndicador": "Cuidado da mulher na prevenção do câncer pelas equipes de Primária Prisional (eAPP)",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 4
+    }
+   ],
+   "cvat": [
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 101,
+     "noDimensao": "CVAT - Dimensão Cadastro",
+     "qtdClassificacaoOtimo": 577,
+     "qtdClassificacaoBom": 16,
+     "qtdClassificacaoSuficiente": 4,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "310620",
+     "noMunicipioAcentuado": "BELO HORIZONTE",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 102,
+     "noDimensao": "CVAT - Dimensão Acompanhamento",
+     "qtdClassificacaoOtimo": 414,
+     "qtdClassificacaoBom": 135,
+     "qtdClassificacaoSuficiente": 39,
+     "qtdClassificacaoRegular": 9
+    }
+   ]
+  },
+  "quadrimestrais": [
+   {
+    "competencia": "2026Q2",
+    "classificacao_final": [
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "qtdClassificacaoOtimo": 455,
+      "percentualClassificacaoOtimo": 76.21,
+      "qtdClassificacaoBom": 106,
+      "percentualClassificacaoBom": 17.76,
+      "qtdClassificacaoSuficiente": 29,
+      "percentualClassificacaoSuficiente": 4.86,
+      "qtdClassificacaoRegular": 7,
+      "percentualClassificacaoRegular": 1.17,
+      "totalEquipesValidasParaComponente": 597,
+      "coTipoIndicadorOrigem": 119,
+      "tipoOrigem": "CVAT"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "qtdClassificacaoOtimo": 0,
+      "percentualClassificacaoOtimo": 0.0,
+      "qtdClassificacaoBom": 0,
+      "percentualClassificacaoBom": 0.0,
+      "qtdClassificacaoSuficiente": 3,
+      "percentualClassificacaoSuficiente": 75.0,
+      "qtdClassificacaoRegular": 1,
+      "percentualClassificacaoRegular": 25.0,
+      "totalEquipesValidasParaComponente": 4,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eCR",
+      "qtdClassificacaoOtimo": 0,
+      "percentualClassificacaoOtimo": 0.0,
+      "qtdClassificacaoBom": 0,
+      "percentualClassificacaoBom": 0.0,
+      "qtdClassificacaoSuficiente": 8,
+      "percentualClassificacaoSuficiente": 80.0,
+      "qtdClassificacaoRegular": 2,
+      "percentualClassificacaoRegular": 20.0,
+      "totalEquipesValidasParaComponente": 10,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eMulti",
+      "qtdClassificacaoOtimo": 27,
+      "percentualClassificacaoOtimo": 32.53,
+      "qtdClassificacaoBom": 53,
+      "percentualClassificacaoBom": 63.86,
+      "qtdClassificacaoSuficiente": 3,
+      "percentualClassificacaoSuficiente": 3.61,
+      "qtdClassificacaoRegular": 0,
+      "percentualClassificacaoRegular": 0.0,
+      "totalEquipesValidasParaComponente": 83,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "qtdClassificacaoOtimo": 99,
+      "percentualClassificacaoOtimo": 31.73,
+      "qtdClassificacaoBom": 191,
+      "percentualClassificacaoBom": 61.22,
+      "qtdClassificacaoSuficiente": 15,
+      "percentualClassificacaoSuficiente": 4.81,
+      "qtdClassificacaoRegular": 7,
+      "percentualClassificacaoRegular": 2.24,
+      "totalEquipesValidasParaComponente": 312,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "qtdClassificacaoOtimo": 3,
+      "percentualClassificacaoOtimo": 0.5,
+      "qtdClassificacaoBom": 549,
+      "percentualClassificacaoBom": 91.96,
+      "qtdClassificacaoSuficiente": 45,
+      "percentualClassificacaoSuficiente": 7.54,
+      "qtdClassificacaoRegular": 0,
+      "percentualClassificacaoRegular": 0.0,
+      "totalEquipesValidasParaComponente": 597,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     }
+    ],
+    "por_indicador": [
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 104,
+      "noIndicador": "Cuidado da Pessoa com Hipertensão",
+      "qtdClassificacaoOtimo": 96,
+      "qtdClassificacaoBom": 467,
+      "qtdClassificacaoSuficiente": 34,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 105,
+      "noIndicador": "Cuidado da Pessoa com Diabetes Mellitus",
+      "qtdClassificacaoOtimo": 15,
+      "qtdClassificacaoBom": 372,
+      "qtdClassificacaoSuficiente": 209,
+      "qtdClassificacaoRegular": 1
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 106,
+      "noIndicador": "Cuidado da Pessoa Idosa",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 502,
+      "qtdClassificacaoSuficiente": 95,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 107,
+      "noIndicador": "Cuidado da Gestante e da Puérpera",
+      "qtdClassificacaoOtimo": 2,
+      "qtdClassificacaoBom": 139,
+      "qtdClassificacaoSuficiente": 448,
+      "qtdClassificacaoRegular": 8
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 108,
+      "noIndicador": "Cuidado no Desenvolvimento Infantil",
+      "qtdClassificacaoOtimo": 1,
+      "qtdClassificacaoBom": 53,
+      "qtdClassificacaoSuficiente": 446,
+      "qtdClassificacaoRegular": 97
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 109,
+      "noIndicador": "Cuidado Integral à Saúde da Mulher",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 595,
+      "qtdClassificacaoRegular": 1
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 110,
+      "noIndicador": "Mais Acesso à Atenção Primária à Saúde",
+      "qtdClassificacaoOtimo": 116,
+      "qtdClassificacaoBom": 8,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 473
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 111,
+      "noIndicador": "1ª Consulta Odontológica programada na APS",
+      "qtdClassificacaoOtimo": 180,
+      "qtdClassificacaoBom": 89,
+      "qtdClassificacaoSuficiente": 21,
+      "qtdClassificacaoRegular": 22
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 112,
+      "noIndicador": "Tratamento Odontológico concluído na APS",
+      "qtdClassificacaoOtimo": 127,
+      "qtdClassificacaoBom": 115,
+      "qtdClassificacaoSuficiente": 54,
+      "qtdClassificacaoRegular": 16
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 113,
+      "noIndicador": "Taxa de exodontias na APS",
+      "qtdClassificacaoOtimo": 174,
+      "qtdClassificacaoBom": 23,
+      "qtdClassificacaoSuficiente": 10,
+      "qtdClassificacaoRegular": 105
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 114,
+      "noIndicador": "Escovação Supervisionada na APS",
+      "qtdClassificacaoOtimo": 107,
+      "qtdClassificacaoBom": 14,
+      "qtdClassificacaoSuficiente": 5,
+      "qtdClassificacaoRegular": 186
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 115,
+      "noIndicador": "Procedimentos Odontológicos preventivos na APS",
+      "qtdClassificacaoOtimo": 11,
+      "qtdClassificacaoBom": 26,
+      "qtdClassificacaoSuficiente": 104,
+      "qtdClassificacaoRegular": 171
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 116,
+      "noIndicador": "Tratamento Restaurador Atraumático na APS",
+      "qtdClassificacaoOtimo": 300,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 12
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eMulti",
+      "coTipoIndicador": 117,
+      "noIndicador": "Média de atendimentos da eMulti por pessoa",
+      "qtdClassificacaoOtimo": 17,
+      "qtdClassificacaoBom": 36,
+      "qtdClassificacaoSuficiente": 30,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eMulti",
+      "coTipoIndicador": 118,
+      "noIndicador": "Ações interprofissionais realizadas pela eMulti na APS",
+      "qtdClassificacaoOtimo": 16,
+      "qtdClassificacaoBom": 31,
+      "qtdClassificacaoSuficiente": 28,
+      "qtdClassificacaoRegular": 8
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eCR",
+      "coTipoIndicador": 121,
+      "noIndicador": "Mais Acesso à equipe de Consultório na Rua (eCR)",
+      "qtdClassificacaoOtimo": 2,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 6,
+      "qtdClassificacaoRegular": 2
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eCR",
+      "coTipoIndicador": 122,
+      "noIndicador": "Cuidado das pessoas gestantes pelas equipes de Consultório na Rua (eCR)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 2,
+      "qtdClassificacaoSuficiente": 3,
+      "qtdClassificacaoRegular": 5
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eCR",
+      "coTipoIndicador": 123,
+      "noIndicador": "Rastreio das Infecções Sexualmente Transmissíveis pela equipe de Consultório na Rua (eCR)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 10
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eCR",
+      "coTipoIndicador": 124,
+      "noIndicador": "Cuidado da pessoa com Tuberculose pelas equipes de Consultório na Rua (eCR)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 10
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "coTipoIndicador": 125,
+      "noIndicador": "Mais Acesso à Atenção Primária Prisional (eAPP)",
+      "qtdClassificacaoOtimo": 1,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 1,
+      "qtdClassificacaoRegular": 1
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "coTipoIndicador": 126,
+      "noIndicador": "Cuidado na Gestação realizado pela equipe de Primária Prisional (eAPP)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 1,
+      "qtdClassificacaoRegular": 3
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "coTipoIndicador": 127,
+      "noIndicador": "Cuidado da pessoa com diabetes e/ou hipertensão pelas equipes de Atenção Primária Prisional (eAPP)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 2,
+      "qtdClassificacaoSuficiente": 1,
+      "qtdClassificacaoRegular": 1
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "coTipoIndicador": 128,
+      "noIndicador": "Rastreio das Infecções Sexualmente Transmissíveis pela equipe de Atenção Primária Prisional (eAPP)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 4
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "coTipoIndicador": 129,
+      "noIndicador": "Cuidado da pessoa com tuberculose pelas equipes de Atenção Primária Prisional (eAPP)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 4
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eAPP",
+      "coTipoIndicador": 130,
+      "noIndicador": "Cuidado da mulher na prevenção do câncer pelas equipes de Primária Prisional (eAPP)",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 4
+     }
+    ],
+    "cvat": [
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 101,
+      "noDimensao": "CVAT - Dimensão Cadastro",
+      "qtdClassificacaoOtimo": 577,
+      "qtdClassificacaoBom": 16,
+      "qtdClassificacaoSuficiente": 4,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "310620",
+      "noMunicipioAcentuado": "BELO HORIZONTE",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 102,
+      "noDimensao": "CVAT - Dimensão Acompanhamento",
+      "qtdClassificacaoOtimo": 414,
+      "qtdClassificacaoBom": 135,
+      "qtdClassificacaoSuficiente": 39,
+      "qtdClassificacaoRegular": 9
+     }
+    ]
+   }
+  ],
+  "competencias_quadrimestrais_disponiveis": [
+   "2025Q1",
+   "2025Q2",
+   "2025Q3",
+   "2026Q1",
+   "2026Q2"
+  ]
+ },
+ "financiamento": {
+  "ano": 2026,
+  "fns": {
+   "entidade": {
+    "nome": "FUNDO MUNICIPAL DE SAUDE",
+    "cnpj": "11728239000107"
+   },
+   "manutencao_aps": {
+    "valor_total": 0.0,
+    "valor_desconto": 0.0,
+    "valor_liquido": 0.0,
+    "quantidade_acoes": 0,
+    "conferencia_total_bloco": 377085670.52
+   },
+   "acoes": [],
+   "pagamentos_mensais": [
+    {
+     "mes": "202601",
+     "valor_liquido": 29252240.76,
+     "quantidade_registros": 11
+    },
+    {
+     "mes": "202602",
+     "valor_liquido": 33089943.99,
+     "quantidade_registros": 12
+    },
+    {
+     "mes": "202603",
+     "valor_liquido": 29896422.66,
+     "quantidade_registros": 10
+    },
+    {
+     "mes": "202604",
+     "valor_liquido": 32559950.38,
+     "quantidade_registros": 13
+    },
+    {
+     "mes": "202605",
+     "valor_liquido": 31603517.67,
+     "quantidade_registros": 10
+    },
+    {
+     "mes": "202606",
+     "valor_liquido": 29546801.41,
+     "quantidade_registros": 10
+    },
+    {
+     "mes": "202607",
+     "valor_liquido": 30266946.04,
+     "quantidade_registros": 12
+    },
+    {
+     "mes": "202608",
+     "valor_liquido": 30084241.74,
+     "quantidade_registros": 12
+    },
+    {
+     "mes": "202609",
+     "valor_liquido": 30913951.54,
+     "quantidade_registros": 14
+    },
+    {
+     "mes": "202610",
+     "valor_liquido": 31182525.27,
+     "quantidade_registros": 12
+    },
+    {
+     "mes": "202611",
+     "valor_liquido": 31470257.03,
+     "quantidade_registros": 14
+    },
+    {
+     "mes": "202612",
+     "valor_liquido": 37218872.03,
+     "quantidade_registros": 13
+    }
+   ],
+   "pagamentos_total_liquido": 377085670.52,
+   "diferenca_pagamentos_menos_acoes": 377085670.52,
+   "estruturacao_aps": 5214000.0
+  },
+  "relatorio_aps": {
+   "ano": 2026,
+   "total_ano": 347594676.42,
+   "parcelas": [
+    {
+     "parcela": "202601",
+     "competencia_cnes": "202511",
+     "total": 30050022.42,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13877202.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2646657.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2180250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7080528.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 418067.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo Compensatório de Transição",
+       "gestao": "MUNICIPAL",
+       "custeio": 2374216.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Componente per capita de base populacional",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Academia da Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 162000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202602",
+     "competencia_cnes": "202512",
+     "total": 28865674.12,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13875318.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2668778.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2180250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7074044.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 418067.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo Compensatório de Transição",
+       "gestao": "MUNICIPAL",
+       "custeio": 2374216.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Academia da Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 162000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202603",
+     "competencia_cnes": "202601",
+     "total": 30024269.54,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13869318.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2667692.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2180250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7041624.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 418067.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo Compensatório de Transição",
+       "gestao": "MUNICIPAL",
+       "custeio": 2374216.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Academia da Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 162000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202604",
+     "competencia_cnes": "202602",
+     "total": 30001747.54,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13781376.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2669864.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2166000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 6941122.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 413067.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 103000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo Compensatório de Transição",
+       "gestao": "MUNICIPAL",
+       "custeio": 2374216.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 355000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202605",
+     "competencia_cnes": "202603",
+     "total": 29897033.54,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13757376.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2658128.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2194500.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 6830894.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 408317.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo Compensatório de Transição",
+       "gestao": "MUNICIPAL",
+       "custeio": 2374216.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 362500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202606",
+     "competencia_cnes": "202604",
+     "total": 29663285.54,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13629318.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2651028.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2166000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 6743360.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 378261.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo Compensatório de Transição",
+       "gestao": "MUNICIPAL",
+       "custeio": 2374216.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 410000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202607",
+     "competencia_cnes": "202605",
+     "total": 27119653.04,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13293738.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2774698.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2151750.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 6730392.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 392973.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 465000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202608",
+     "competencia_cnes": "202606",
+     "total": 27597095.54,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13596738.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2785340.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2202000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 6950848.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 328567.5,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 422500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202609",
+     "competencia_cnes": "202607",
+     "total": 28103774.04,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13894260.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2781012.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2202000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7041624.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 354276.0,
+       "implantacao": 72000.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 447500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202610",
+     "competencia_cnes": "202608",
+     "total": 28064296.04,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 13780260.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2808626.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2272500.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7022172.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 414636.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 455000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202611",
+     "competencia_cnes": "202609",
+     "total": 29106041.03,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 14758715.99,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2823240.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2303250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7022172.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 430061.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 457500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202612",
+     "competencia_cnes": "202610",
+     "total": 29101784.03,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 14779715.99,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 2839204.62,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 2303250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 6996236.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 424776.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde de Pessoas em Conflito com a Lei - ADPF 347",
+       "gestao": "MUNICIPAL",
+       "custeio": 113000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 1198101.42,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 447500.0,
+       "implantacao": 0.0
+      }
+     ]
+    }
+   ],
+   "fonte_total": "tipoRelatorio=AGRUPADO, soma de agrupamentos[].total",
+   "data_referencia": "30/12/2026"
+  }
+ },
+ "exemplos": {
+  "ficticio": true,
+  "aviso": "Dados de exemplo — requer acesso ao PEC",
+  "ranking_unidades": [
+   {
+    "nome": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "indicador": "Hipertensão",
+    "classificacao": "Bom",
+    "pendencias": 16
+   },
+   {
+    "nome": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 40
+   },
+   {
+    "nome": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "indicador": "Hipertensão",
+    "classificacao": "Ótimo",
+    "pendencias": 10
+   },
+   {
+    "nome": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "indicador": "Diabetes",
+    "classificacao": "Regular",
+    "pendencias": 36
+   },
+   {
+    "nome": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "indicador": "Hipertensão",
+    "classificacao": "Ótimo",
+    "pendencias": 36
+   },
+   {
+    "nome": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "indicador": "Diabetes",
+    "classificacao": "Suficiente",
+    "pendencias": 20
+   },
+   {
+    "nome": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "indicador": "Hipertensão",
+    "classificacao": "Bom",
+    "pendencias": 7
+   },
+   {
+    "nome": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "indicador": "Diabetes",
+    "classificacao": "Suficiente",
+    "pendencias": 42
+   },
+   {
+    "nome": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "indicador": "Hipertensão",
+    "classificacao": "Ótimo",
+    "pendencias": 5
+   },
+   {
+    "nome": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "indicador": "Diabetes",
+    "classificacao": "Suficiente",
+    "pendencias": 59
+   },
+   {
+    "nome": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "indicador": "Hipertensão",
+    "classificacao": "Suficiente",
+    "pendencias": 53
+   },
+   {
+    "nome": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 15
+   },
+   {
+    "nome": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "indicador": "Hipertensão",
+    "classificacao": "Bom",
+    "pendencias": 32
+   },
+   {
+    "nome": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 51
+   },
+   {
+    "nome": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "indicador": "Hipertensão",
+    "classificacao": "Bom",
+    "pendencias": 39
+   },
+   {
+    "nome": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 43
+   }
+  ],
+  "busca_ativa": [
+   {
+    "paciente": "Paciente Fictício 001",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Hemoglobina glicada",
+    "dias_pendencia": 48
+   },
+   {
+    "paciente": "Paciente Fictício 002",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 100
+   },
+   {
+    "paciente": "Paciente Fictício 003",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 96
+   },
+   {
+    "paciente": "Paciente Fictício 004",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 6
+   },
+   {
+    "paciente": "Paciente Fictício 005",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 02",
+    "acs": "ACS Fictício A2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 20
+   },
+   {
+    "paciente": "Paciente Fictício 006",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 02",
+    "acs": "ACS Fictício A2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 136
+   },
+   {
+    "paciente": "Paciente Fictício 007",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 02",
+    "acs": "ACS Fictício A2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta odontológica",
+    "dias_pendencia": 41
+   },
+   {
+    "paciente": "Paciente Fictício 008",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 37
+   },
+   {
+    "paciente": "Paciente Fictício 009",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 88
+   },
+   {
+    "paciente": "Paciente Fictício 010",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Hemoglobina glicada",
+    "dias_pendencia": 139
+   },
+   {
+    "paciente": "Paciente Fictício 011",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 65
+   },
+   {
+    "paciente": "Paciente Fictício 012",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Hemoglobina glicada",
+    "dias_pendencia": 101
+   },
+   {
+    "paciente": "Paciente Fictício 013",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 98
+   },
+   {
+    "paciente": "Paciente Fictício 014",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 05",
+    "acs": "ACS Fictício C1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 148
+   },
+   {
+    "paciente": "Paciente Fictício 015",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 05",
+    "acs": "ACS Fictício C1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Exames do 1º trimestre",
+    "dias_pendencia": 116
+   },
+   {
+    "paciente": "Paciente Fictício 016",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 05",
+    "acs": "ACS Fictício C1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 91
+   },
+   {
+    "paciente": "Paciente Fictício 017",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 05",
+    "acs": "ACS Fictício C1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 28
+   },
+   {
+    "paciente": "Paciente Fictício 018",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 6
+   },
+   {
+    "paciente": "Paciente Fictício 019",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 137
+   },
+   {
+    "paciente": "Paciente Fictício 020",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta odontológica",
+    "dias_pendencia": 140
+   },
+   {
+    "paciente": "Paciente Fictício 021",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 135
+   },
+   {
+    "paciente": "Paciente Fictício 022",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 54
+   },
+   {
+    "paciente": "Paciente Fictício 023",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 47
+   },
+   {
+    "paciente": "Paciente Fictício 024",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 37
+   },
+   {
+    "paciente": "Paciente Fictício 025",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 6
+   },
+   {
+    "paciente": "Paciente Fictício 026",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 7
+   },
+   {
+    "paciente": "Paciente Fictício 027",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Exames do 1º trimestre",
+    "dias_pendencia": 6
+   },
+   {
+    "paciente": "Paciente Fictício 028",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 08",
+    "acs": "ACS Fictício D2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta odontológica",
+    "dias_pendencia": 8
+   },
+   {
+    "paciente": "Paciente Fictício 029",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 08",
+    "acs": "ACS Fictício D2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 96
+   },
+   {
+    "paciente": "Paciente Fictício 030",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 08",
+    "acs": "ACS Fictício D2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 137
+   },
+   {
+    "paciente": "Paciente Fictício 031",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 08",
+    "acs": "ACS Fictício D2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 80
+   },
+   {
+    "paciente": "Paciente Fictício 032",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 41
+   },
+   {
+    "paciente": "Paciente Fictício 033",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 39
+   },
+   {
+    "paciente": "Paciente Fictício 034",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 25
+   },
+   {
+    "paciente": "Paciente Fictício 035",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 49
+   },
+   {
+    "paciente": "Paciente Fictício 036",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 63
+   },
+   {
+    "paciente": "Paciente Fictício 037",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 10",
+    "acs": "ACS Fictício E2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Hemoglobina glicada",
+    "dias_pendencia": 53
+   },
+   {
+    "paciente": "Paciente Fictício 038",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 10",
+    "acs": "ACS Fictício E2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 122
+   },
+   {
+    "paciente": "Paciente Fictício 039",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 11",
+    "acs": "ACS Fictício F1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 31
+   },
+   {
+    "paciente": "Paciente Fictício 040",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 11",
+    "acs": "ACS Fictício F1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Hemoglobina glicada",
+    "dias_pendencia": 63
+   },
+   {
+    "paciente": "Paciente Fictício 041",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 11",
+    "acs": "ACS Fictício F1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 91
+   },
+   {
+    "paciente": "Paciente Fictício 042",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 11",
+    "acs": "ACS Fictício F1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 99
+   },
+   {
+    "paciente": "Paciente Fictício 043",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 12",
+    "acs": "ACS Fictício F2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 18
+   },
+   {
+    "paciente": "Paciente Fictício 044",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 12",
+    "acs": "ACS Fictício F2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta odontológica",
+    "dias_pendencia": 42
+   },
+   {
+    "paciente": "Paciente Fictício 045",
+    "unidade": "UBS F",
+    "equipe": "Equipe Exemplo F",
+    "microarea": "Microárea Exemplo 12",
+    "acs": "ACS Fictício F2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 108
+   },
+   {
+    "paciente": "Paciente Fictício 046",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 13",
+    "acs": "ACS Fictício G1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 113
+   },
+   {
+    "paciente": "Paciente Fictício 047",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 13",
+    "acs": "ACS Fictício G1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 75
+   },
+   {
+    "paciente": "Paciente Fictício 048",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 13",
+    "acs": "ACS Fictício G1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 137
+   },
+   {
+    "paciente": "Paciente Fictício 049",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 13",
+    "acs": "ACS Fictício G1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 93
+   },
+   {
+    "paciente": "Paciente Fictício 050",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 14",
+    "acs": "ACS Fictício G2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 63
+   },
+   {
+    "paciente": "Paciente Fictício 051",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 14",
+    "acs": "ACS Fictício G2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 10
+   },
+   {
+    "paciente": "Paciente Fictício 052",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 14",
+    "acs": "ACS Fictício G2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 142
+   },
+   {
+    "paciente": "Paciente Fictício 053",
+    "unidade": "UBS G",
+    "equipe": "Equipe Exemplo G",
+    "microarea": "Microárea Exemplo 14",
+    "acs": "ACS Fictício G2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 29
+   },
+   {
+    "paciente": "Paciente Fictício 054",
+    "unidade": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "microarea": "Microárea Exemplo 15",
+    "acs": "ACS Fictício H1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 89
+   },
+   {
+    "paciente": "Paciente Fictício 055",
+    "unidade": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "microarea": "Microárea Exemplo 15",
+    "acs": "ACS Fictício H1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 92
+   },
+   {
+    "paciente": "Paciente Fictício 056",
+    "unidade": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "microarea": "Microárea Exemplo 15",
+    "acs": "ACS Fictício H1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Exames do 1º trimestre",
+    "dias_pendencia": 85
+   },
+   {
+    "paciente": "Paciente Fictício 057",
+    "unidade": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "microarea": "Microárea Exemplo 15",
+    "acs": "ACS Fictício H1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 27
+   },
+   {
+    "paciente": "Paciente Fictício 058",
+    "unidade": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "microarea": "Microárea Exemplo 16",
+    "acs": "ACS Fictício H2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 138
+   },
+   {
+    "paciente": "Paciente Fictício 059",
+    "unidade": "UBS H",
+    "equipe": "Equipe Exemplo H",
+    "microarea": "Microárea Exemplo 16",
+    "acs": "ACS Fictício H2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Exames do 1º trimestre",
+    "dias_pendencia": 44
+   }
+  ]
+ }
+}
