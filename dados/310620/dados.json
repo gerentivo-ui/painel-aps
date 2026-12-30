@@ -9,7 +9,7 @@
   "regiao": "SUDESTE"
  },
  "metadados": {
-  "gerado_em": "2026-12-30T13:52:58-03:00",
+  "gerado_em": "2026-12-30T13:58:34-03:00",
   "fontes": {
    "cnes": {
     "status": "cache",
@@ -23,7 +23,7 @@
    },
    "siaps": {
     "status": "ok",
-    "coletado_em": "2026-12-30T13:52:19-03:00",
+    "coletado_em": "2026-12-30T13:55:22-03:00",
     "urls": [
      "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
      "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
@@ -37,7 +37,7 @@
    },
    "relatorio_aps": {
     "status": "ok",
-    "coletado_em": "2026-12-30T13:52:41-03:00",
+    "coletado_em": "2026-12-30T13:58:17-03:00",
     "urls": [
      "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
      "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
@@ -48,16 +48,13 @@
    },
    "fns": {
     "status": "ok",
-    "coletado_em": "2026-12-30T13:52:55-03:00",
+    "coletado_em": "2026-12-30T13:58:30-03:00",
     "urls": [
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-pagamento (mes=01..12)"
     ],
-    "avisos": [
-     "Soma das ações (0.0) difere do totalBloco 1012 (377085670.52).",
-     "Pagamentos mensais somam 377085670.52 e o detalhe por ação soma 0.0 (diferença 377085670.52). Total principal = detalhe por ação."
-    ]
+    "avisos": []
    }
   },
   "descartes": [
@@ -6057,13 +6054,168 @@
     "cnpj": "11728239000107"
    },
    "manutencao_aps": {
-    "valor_total": 0.0,
+    "valor_total": 377085670.52,
     "valor_desconto": 0.0,
-    "valor_liquido": 0.0,
-    "quantidade_acoes": 0,
+    "valor_liquido": 377085670.52,
+    "quantidade_acoes": 14,
     "conferencia_total_bloco": 377085670.52
    },
-   "acoes": [],
+   "acoes": [
+    {
+     "id": 69182,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - EQUIPES DE SAÚDE DA FAMÍLIA/ESF E EQUIPES DE ATENÇÃO PRIMÁRIA/EAP",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 170460085.98,
+     "valor_desconto": 0.0,
+     "valor_liquido": 170460085.98
+    },
+    {
+     "id": 67598,
+     "descricao": "AGENTES COMUNITÁRIOS DE SAÚDE",
+     "componente": {
+      "id": 189,
+      "nome": "TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES COMUNITÁRIOS DE SAÚDE"
+     },
+     "valor_total": 90497188.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 90497188.0
+    },
+    {
+     "id": 69704,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE BUCAL",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 33449579.57,
+     "valor_desconto": 0.0,
+     "valor_liquido": 33449579.57
+    },
+    {
+     "id": 69164,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - EQUIPES MULTIPROFISSIONAIS - EMULTI",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 26877750.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 26877750.0
+    },
+    {
+     "id": 69172,
+     "descricao": "INCENTIVO COMPENSATÓRIO DE TRANSIÇÃO",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 26586492.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 26586492.0
+    },
+    {
+     "id": 69170,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - MANUTENÇÃO DE PAGAMENTO DE VALOR NOMINAL COM BASE EM EXERCÍCIO ANTERIOR",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 14377217.04,
+     "valor_desconto": 0.0,
+     "valor_liquido": 14377217.04
+    },
+    {
+     "id": 69166,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - DEMAIS PROGRAMAS, SERVIÇOS E EQUIPES DA ATENÇÃO PRIMÁRIA À SAÚDE",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 4907489.5,
+     "valor_desconto": 0.0,
+     "valor_liquido": 4907489.5
+    },
+    {
+     "id": 70502,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - PROMOCAO À SAÚDE",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 4529438.23,
+     "valor_desconto": 0.0,
+     "valor_liquido": 4529438.23
+    },
+    {
+     "id": 68909,
+     "descricao": "EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ATENÇÃO PRIMÁRIA EM SAÚDE",
+     "componente": {
+      "id": 167,
+      "nome": "INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ATENÇÃO PRIMÁRIA EM SAÚDE PARA CUMPRIMENTO DAS METAS - NACIONAL"
+     },
+     "valor_total": 2500000.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 2500000.0
+    },
+    {
+     "id": 70142,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE DE PESSOAS EM CONFLITO COM A LEI - ADPF 347",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 1356500.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 1356500.0
+    },
+    {
+     "id": 69926,
+     "descricao": "PISO DE ATENCAO PRIMARIA A SAUDE - DESPESAS DIVERSAS",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 600000.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 600000.0
+    },
+    {
+     "id": 62458,
+     "descricao": "APOIO À MANUTENÇÃO DOS POLOS DE ACADEMIA DA SAÚDE",
+     "componente": {
+      "id": 94,
+      "nome": "APOIO À MANUTENÇÃO DOS POLOS DE ACADEMIA DA SAÚDE"
+     },
+     "valor_total": 486000.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 486000.0
+    },
+    {
+     "id": 69482,
+     "descricao": "IMPLEMENTACÃO DE POLÍTICAS PARA A REDE ALYNE",
+     "componente": {
+      "id": 188,
+      "nome": "IMPLEMENTACAO DE POLITICAS DE ATENCAO PRIMARIA A SAUDE - NACIONAL"
+     },
+     "valor_total": 360000.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 360000.0
+    },
+    {
+     "id": 63402,
+     "descricao": "IMPLEMENTAÇÃO DA SEGURANÇA ALIMENTAR E NUTRICIONAL NA SAÚDE",
+     "componente": {
+      "id": 142,
+      "nome": "IMPLEMENTAÇÃO DA SEGURANÇA ALIMENTAR E NUTRICIONAL NA SAÚDE"
+     },
+     "valor_total": 97930.2,
+     "valor_desconto": 0.0,
+     "valor_liquido": 97930.2
+    }
+   ],
    "pagamentos_mensais": [
     {
      "mes": "202601",
@@ -6127,7 +6279,7 @@
     }
    ],
    "pagamentos_total_liquido": 377085670.52,
-   "diferenca_pagamentos_menos_acoes": 377085670.52,
+   "diferenca_pagamentos_menos_acoes": 0.0,
    "estruturacao_aps": 5214000.0
   },
   "relatorio_aps": {
