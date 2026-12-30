@@ -2,14 +2,14 @@
  "schema_versao": "1.0",
  "municipio": {
   "ibge6": "310620",
-  "ibge7": null,
+  "ibge7": "3106200",
   "nome": "BELO HORIZONTE",
   "uf": "MG",
   "coUf": "31",
   "regiao": "SUDESTE"
  },
  "metadados": {
-  "gerado_em": "2026-12-30T13:58:34-03:00",
+  "gerado_em": "2026-12-30T14:50:54-03:00",
   "fontes": {
    "cnes": {
     "status": "cache",
@@ -23,7 +23,7 @@
    },
    "siaps": {
     "status": "ok",
-    "coletado_em": "2026-12-30T13:55:22-03:00",
+    "coletado_em": "2026-12-30T14:47:38-03:00",
     "urls": [
      "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
      "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
@@ -37,7 +37,7 @@
    },
    "relatorio_aps": {
     "status": "ok",
-    "coletado_em": "2026-12-30T13:58:17-03:00",
+    "coletado_em": "2026-12-30T14:50:36-03:00",
     "urls": [
      "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
      "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
@@ -48,7 +48,7 @@
    },
    "fns": {
     "status": "ok",
-    "coletado_em": "2026-12-30T13:58:30-03:00",
+    "coletado_em": "2026-12-30T14:50:50-03:00",
     "urls": [
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",

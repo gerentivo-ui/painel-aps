@@ -1,0 +1,5096 @@
+{
+ "schema_versao": "1.0",
+ "municipio": {
+  "ibge6": "313865",
+  "ibge7": "3138658",
+  "nome": "LONTRA",
+  "uf": "MG",
+  "coUf": "31",
+  "regiao": "SUDESTE"
+ },
+ "metadados": {
+  "gerado_em": "2026-12-30T14:54:05-03:00",
+  "fontes": {
+   "cnes": {
+    "status": "cache",
+    "coletado_em": "2026-12-30T14:40:00-03:00",
+    "urls": [
+     "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=313865&codigo_tipo_unidade=2&status=1&limit=20&offset=..."
+    ],
+    "avisos": [
+     "API do CNES indisponível nesta execução (ConnectionError: HTTPSConnectionPool(host='apidadosabertos.saude.gov.br', port=443): Max retries exceeded with url: /cnes/estabelecimentos?codigo_municipio=313865&codi em https://apidadosabertos.saude.gov.br/cnes/estabelecimentos); usada a cópia coletada em 2026-12-30T14:40:00-03:00."
+    ]
+   },
+   "siaps": {
+    "status": "ok",
+    "coletado_em": "2026-12-30T14:50:59-03:00",
+    "urls": [
+     "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
+     "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
+     "https://apisiaps.saude.gov.br/api/public/filtros/equipes?municipioIbge=313865",
+     "https://apisiaps.saude.gov.br/api/public/filtros/estabelecimentos?municipioIbge=313865",
+     "https://apisiaps.saude.gov.br/api/public/paineis-analiticos/distribuicao-equipes (POST)",
+     "https://apisiaps.saude.gov.br/api/public/paineis-analiticos/equipes-otimas (POST)",
+     "https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro (POST, UF MG, 2026Q2)"
+    ],
+    "avisos": []
+   },
+   "relatorio_aps": {
+    "status": "ok",
+    "coletado_em": "2026-12-30T14:53:48-03:00",
+    "urls": [
+     "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
+     "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
+     "https://relatorioaps-prd.saude.gov.br/cobertura/acs",
+     "https://relatorioaps-prd.saude.gov.br/financiamento/pagamento?tipoRelatorio=AGRUPADO"
+    ],
+    "avisos": []
+   },
+   "fns": {
+    "status": "ok",
+    "coletado_em": "2026-12-30T14:54:02-03:00",
+    "urls": [
+     "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
+     "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",
+     "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-pagamento (mes=01..12)"
+    ],
+    "avisos": []
+   }
+  },
+  "descartes": [
+   {
+    "fonte": "relatorio_aps",
+    "conjunto": "cobertura_aps",
+    "competencia": "202610",
+    "motivo": "Inconsistência identificada na fonte",
+    "valores_descartados": {
+     "cobertura_pct": 312.39,
+     "esf": 8
+    }
+   },
+   {
+    "fonte": "relatorio_aps",
+    "conjunto": "saude_bucal",
+    "competencia": "202610",
+    "motivo": "Inconsistência identificada na fonte"
+   }
+  ],
+  "responsavel": "Gilmar Sousa — Gerentivo Tecnologia",
+  "aviso": "Painel de demonstração com dados públicos. Não é publicação oficial da prefeitura."
+ },
+ "cnes": {
+  "criterio": "Tipo 2 (Centro de Saúde/Unidade Básica), ativo, esfera administrativa MUNICIPAL e atendimento ambulatorial SUS",
+  "total_tipo2_ativos": 5,
+  "total_centros_saude": 5,
+  "unidades_sem_coordenadas": 0,
+  "unidades": [
+   {
+    "cnes": "9588507",
+    "nome": "UBS FLORES",
+    "logradouro": "RUA A",
+    "numero": "121",
+    "bairro": "CENTRO",
+    "cep": "39437000",
+    "latitude": -15.9082109,
+    "longitude": -44.3006069,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "9008187",
+    "nome": "UBS LAGOA",
+    "logradouro": "RUA JUQUINHA PINTO",
+    "numero": "S/N",
+    "bairro": "LAGOA",
+    "cep": "39437000",
+    "latitude": -15.902709477852415,
+    "longitude": -44.305758476257324,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "7504411",
+    "nome": "UBS SANTO ANTONIO",
+    "logradouro": "VILA SANTO ANTONIO",
+    "numero": "S/N",
+    "bairro": "ZONA RURAL",
+    "cep": "39437000",
+    "latitude": -15.855673509998681,
+    "longitude": -44.303741455078125,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "2203324",
+    "nome": "UNIDADE BASICA DE SAUDE LUIZ PORTO",
+    "logradouro": "AV MONTES CLAROS",
+    "numero": "425",
+    "bairro": "CENTRO",
+    "cep": "39437000",
+    "latitude": -15.905804921777914,
+    "longitude": -44.29987907409668,
+    "turno": "ATENDIMENTO CONTINUO DE 24 HORAS/DIA (PLANTAO:INCLUI SABADOS, DOMINGOS E FERIADOS)",
+    "data_atualizacao": "2025-09-03"
+   },
+   {
+    "cnes": "3973875",
+    "nome": "UNIDADE BASICA DE SAUDE UMBUZEIRO",
+    "logradouro": "DISTRITO UMBUZEIRO",
+    "numero": "S/N",
+    "bairro": "ZONA RURAL",
+    "cep": "39437000",
+    "latitude": -15.86293910666527,
+    "longitude": -44.30168151855469,
+    "turno": "ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE",
+    "data_atualizacao": "2025-09-03"
+   }
+  ]
+ },
+ "cobertura": {
+  "competencia_referencia": "202609",
+  "aps": [
+   {
+    "competencia": "202501",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202502",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202503",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202504",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202505",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202506",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202507",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202508",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202509",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202510",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202511",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202512",
+    "populacao": 8968,
+    "cobertura_pct": 156.11,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202601",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202602",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202603",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202604",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202605",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202606",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202607",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202608",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202609",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   }
+  ],
+  "saude_bucal": [
+   {
+    "competencia": "202501",
+    "esb40h": 0,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 0,
+    "cobertura_sf_pct": 0,
+    "cobertura_aps_pct": 0,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202502",
+    "esb40h": 1,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 1,
+    "cobertura_sf_pct": 39.02,
+    "cobertura_aps_pct": 39.02,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202503",
+    "esb40h": 2,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 2,
+    "cobertura_sf_pct": 78.05,
+    "cobertura_aps_pct": 78.05,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202504",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202505",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202506",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202507",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202508",
+    "esb40h": 3,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 3,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202509",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202510",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202511",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202512",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8968
+   },
+   {
+    "competencia": "202601",
+    "esb40h": 1,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 1,
+    "cobertura_sf_pct": 39.04,
+    "cobertura_aps_pct": 39.04,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202602",
+    "esb40h": 1,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 1,
+    "cobertura_sf_pct": 39.04,
+    "cobertura_aps_pct": 39.04,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202603",
+    "esb40h": 2,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 2,
+    "cobertura_sf_pct": 78.09,
+    "cobertura_aps_pct": 78.09,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202604",
+    "esb40h": 2,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 2,
+    "cobertura_sf_pct": 78.09,
+    "cobertura_aps_pct": 78.09,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202605",
+    "esb40h": 2,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 2,
+    "cobertura_sf_pct": 78.09,
+    "cobertura_aps_pct": 78.09,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202606",
+    "esb40h": 3,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 3,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202607",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202608",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8963
+   },
+   {
+    "competencia": "202609",
+    "esb40h": 4,
+    "esb30h": 0,
+    "esb20h": 0,
+    "esb_total": 4,
+    "cobertura_sf_pct": 100,
+    "cobertura_aps_pct": 100,
+    "populacao": 8963
+   }
+  ],
+  "acs": [
+   {
+    "competencia": "202501",
+    "ativos": 16,
+    "cobertura": 16,
+    "cobertura_pct": 100
+   },
+   {
+    "competencia": "202502",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202503",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202504",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202505",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202506",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202507",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202508",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202509",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202510",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202511",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202512",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.18
+   },
+   {
+    "competencia": "202601",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.23
+   },
+   {
+    "competencia": "202602",
+    "ativos": 14,
+    "cobertura": 14,
+    "cobertura_pct": 89.81
+   },
+   {
+    "competencia": "202602",
+    "ativos": 14,
+    "cobertura": 14,
+    "cobertura_pct": 89.81
+   },
+   {
+    "competencia": "202603",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.23
+   },
+   {
+    "competencia": "202604",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.23
+   },
+   {
+    "competencia": "202605",
+    "ativos": 15,
+    "cobertura": 15,
+    "cobertura_pct": 96.23
+   },
+   {
+    "competencia": "202606",
+    "ativos": 16,
+    "cobertura": 16,
+    "cobertura_pct": 100
+   },
+   {
+    "competencia": "202607",
+    "ativos": 16,
+    "cobertura": 16,
+    "cobertura_pct": 100
+   },
+   {
+    "competencia": "202608",
+    "ativos": 16,
+    "cobertura": 16,
+    "cobertura_pct": 100
+   },
+   {
+    "competencia": "202609",
+    "ativos": 16,
+    "cobertura": 16,
+    "cobertura_pct": 100
+   },
+   {
+    "competencia": "202610",
+    "ativos": 16,
+    "cobertura": 16,
+    "cobertura_pct": 100
+   }
+  ],
+  "acs_referencia": {
+   "competencia": "202609",
+   "ativos": 16,
+   "cobertura": 16,
+   "cobertura_pct": 100
+  },
+  "saude_bucal_referencia": {
+   "competencia": "202609",
+   "esb40h": 4,
+   "esb30h": 0,
+   "esb20h": 0,
+   "esb_total": 4,
+   "cobertura_sf_pct": 100,
+   "cobertura_aps_pct": 100,
+   "populacao": 8963
+  }
+ },
+ "siaps": {
+  "total_equipes": 9,
+  "equipes_por_tipo": {
+   "eSB": 4,
+   "eSF": 4,
+   "eMulti": 1
+  },
+  "total_estabelecimentos": 4,
+  "classificacoes": [
+   "Ótimo",
+   "Bom",
+   "Suficiente",
+   "Regular"
+  ],
+  "catalogo_indicadores": [
+   {
+    "coTipoIndicador": 109,
+    "codigo": "C7",
+    "nome": "Cuidado da mulher na prevenção do câncer",
+    "rotulo": "Prevenção do Câncer"
+   },
+   {
+    "coTipoIndicador": 105,
+    "codigo": "C4",
+    "nome": "Cuidado da pessoa com Diabetes",
+    "rotulo": "Diabetes"
+   },
+   {
+    "coTipoIndicador": 104,
+    "codigo": "C5",
+    "nome": "Cuidado da pessoa com Hipertensão",
+    "rotulo": "Hipertensão"
+   },
+   {
+    "coTipoIndicador": 106,
+    "codigo": "C6",
+    "nome": "Cuidado da pessoa idosa",
+    "rotulo": "Pessoa Idosa"
+   },
+   {
+    "coTipoIndicador": 107,
+    "codigo": "C3",
+    "nome": "Cuidado na Gestação e Puerpério",
+    "rotulo": "Gestação e Puerpério"
+   },
+   {
+    "coTipoIndicador": 108,
+    "codigo": "C2",
+    "nome": "Cuidado no desenvolvimento infantil",
+    "rotulo": "Desenvolvimento Infantil"
+   },
+   {
+    "coTipoIndicador": 110,
+    "codigo": "C1",
+    "nome": "Mais Acesso à APS",
+    "rotulo": "Mais Acesso"
+   }
+  ],
+  "competencia_mensal": "202610",
+  "competencias_mensais": [
+   "202511",
+   "202512",
+   "202601",
+   "202602",
+   "202603",
+   "202604",
+   "202605",
+   "202606",
+   "202607",
+   "202608",
+   "202609",
+   "202610"
+  ],
+  "distribuicao_mensal": {
+   "202511": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      2,
+      2
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      2,
+      0,
+      0,
+      2
+     ],
+     "total": 4
+    }
+   ],
+   "202512": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      3,
+      0,
+      0,
+      1
+     ],
+     "total": 4
+    }
+   ],
+   "202601": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      2,
+      2,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "total": 4
+    }
+   ],
+   "202602": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      1,
+      2,
+      0,
+      1
+     ],
+     "total": 4
+    }
+   ],
+   "202603": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      2,
+      2,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      2,
+      0,
+      1,
+      1
+     ],
+     "total": 4
+    }
+   ],
+   "202604": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      2,
+      2,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      1,
+      2,
+      0,
+      1
+     ],
+     "total": 4
+    }
+   ],
+   "202605": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      2,
+      0,
+      0,
+      2
+     ],
+     "total": 4
+    }
+   ],
+   "202606": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      1,
+      3,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      3,
+      0,
+      0,
+      1
+     ],
+     "total": 4
+    }
+   ],
+   "202607": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "total": 4
+    }
+   ],
+   "202608": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "total": 4
+    }
+   ],
+   "202609": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      3,
+      0,
+      0,
+      1
+     ],
+     "total": 4
+    }
+   ],
+   "202610": [
+    {
+     "indicador": "Prevenção do Câncer",
+     "valores": [
+      0,
+      0,
+      4,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Diabetes",
+     "valores": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Hipertensão",
+     "valores": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Pessoa Idosa",
+     "valores": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Gestação e Puerpério",
+     "valores": [
+      0,
+      0,
+      3,
+      1
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Desenvolvimento Infantil",
+     "valores": [
+      0,
+      0,
+      2,
+      2
+     ],
+     "total": 4
+    },
+    {
+     "indicador": "Mais Acesso",
+     "valores": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "total": 4
+    }
+   ]
+  },
+  "evolucao_mensal": [
+   {
+    "indicador": "Prevenção do Câncer",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Diabetes",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       3,
+       1,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       25.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       50.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Hipertensão",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       3,
+       1,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       25.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       3,
+       1,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       25.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       3,
+       1,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       25.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       4,
+       0,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       100.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Pessoa Idosa",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       4,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       100.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       4,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       100.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       4,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       100.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       4,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       100.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       4,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       100.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       1,
+       3,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       75.0,
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Gestação e Puerpério",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       2,
+       2,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       50.0,
+       50.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       1,
+       3,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       25.0,
+       75.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       2,
+       2,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       50.0,
+       50.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       2,
+       2,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       50.0,
+       50.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       0,
+       4,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       100.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Desenvolvimento Infantil",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       0,
+       0,
+       2,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       50.0,
+       50.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       0,
+       0,
+       3,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       75.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       0,
+       0,
+       2,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       0.0,
+       0.0,
+       50.0,
+       50.0
+      ]
+     }
+    ]
+   },
+   {
+    "indicador": "Mais Acesso",
+    "pontos": [
+     {
+      "periodo": "202511",
+      "valores": [
+       2,
+       0,
+       0,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       0.0,
+       0.0,
+       50.0
+      ]
+     },
+     {
+      "periodo": "202512",
+      "valores": [
+       3,
+       0,
+       0,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       0.0,
+       0.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202601",
+      "valores": [
+       1,
+       1,
+       0,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       25.0,
+       0.0,
+       50.0
+      ]
+     },
+     {
+      "periodo": "202602",
+      "valores": [
+       1,
+       2,
+       0,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       50.0,
+       0.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202603",
+      "valores": [
+       2,
+       0,
+       1,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       0.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202604",
+      "valores": [
+       1,
+       2,
+       0,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       50.0,
+       0.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202605",
+      "valores": [
+       2,
+       0,
+       0,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       50.0,
+       0.0,
+       0.0,
+       50.0
+      ]
+     },
+     {
+      "periodo": "202606",
+      "valores": [
+       3,
+       0,
+       0,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       0.0,
+       0.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202607",
+      "valores": [
+       3,
+       1,
+       0,
+       0
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       25.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "periodo": "202608",
+      "valores": [
+       1,
+       1,
+       0,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       25.0,
+       0.0,
+       50.0
+      ]
+     },
+     {
+      "periodo": "202609",
+      "valores": [
+       3,
+       0,
+       0,
+       1
+      ],
+      "total": 4,
+      "percentuais": [
+       75.0,
+       0.0,
+       0.0,
+       25.0
+      ]
+     },
+     {
+      "periodo": "202610",
+      "valores": [
+       1,
+       1,
+       0,
+       2
+      ],
+      "total": 4,
+      "percentuais": [
+       25.0,
+       25.0,
+       0.0,
+       50.0
+      ]
+     }
+    ]
+   }
+  ],
+  "comparativo": [
+   {
+    "indicador": "C1",
+    "coTipoIndicador": 110,
+    "rotulo": "Mais Acesso",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 31.5
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 27.3
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 29.5
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 25
+     }
+    ]
+   },
+   {
+    "indicador": "C2",
+    "coTipoIndicador": 108,
+    "rotulo": "Desenvolvimento Infantil",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 0.3
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 0.6
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 0
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 0
+     }
+    ]
+   },
+   {
+    "indicador": "C3",
+    "coTipoIndicador": 107,
+    "rotulo": "Gestação e Puerpério",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 0.5
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 0.6
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 0.4
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 0
+     }
+    ]
+   },
+   {
+    "indicador": "C4",
+    "coTipoIndicador": 105,
+    "rotulo": "Diabetes",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 34.5
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 31
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 37.9
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 50
+     }
+    ]
+   },
+   {
+    "indicador": "C5",
+    "coTipoIndicador": 104,
+    "rotulo": "Hipertensão",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 54.3
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 54.2
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 57.9
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 100
+     }
+    ]
+   },
+   {
+    "indicador": "C6",
+    "coTipoIndicador": 106,
+    "rotulo": "Pessoa Idosa",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 14
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 12.6
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 17
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 25
+     }
+    ]
+   },
+   {
+    "indicador": "C7",
+    "coTipoIndicador": 109,
+    "rotulo": "Prevenção do Câncer",
+    "competencia": "202610",
+    "linhas": [
+     {
+      "nivel": "BRASIL",
+      "unidade": "Brasil",
+      "percentual": 7.8
+     },
+     {
+      "nivel": "REGIAO",
+      "unidade": "SUDESTE",
+      "percentual": 4.4
+     },
+     {
+      "nivel": "ESTADO",
+      "unidade": "MINAS GERAIS",
+      "percentual": 7.7
+     },
+     {
+      "nivel": "MUNICIPIO",
+      "unidade": "LONTRA",
+      "percentual": 0
+     }
+    ]
+   }
+  ],
+  "quadrimestral": {
+   "competencia": "2026Q2",
+   "classificacao_final": [
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "qtdClassificacaoOtimo": 3,
+     "percentualClassificacaoOtimo": 75.0,
+     "qtdClassificacaoBom": 1,
+     "percentualClassificacaoBom": 25.0,
+     "qtdClassificacaoSuficiente": 0,
+     "percentualClassificacaoSuficiente": 0.0,
+     "qtdClassificacaoRegular": 0,
+     "percentualClassificacaoRegular": 0.0,
+     "totalEquipesValidasParaComponente": 4,
+     "coTipoIndicadorOrigem": 119,
+     "tipoOrigem": "CVAT"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eMulti",
+     "qtdClassificacaoOtimo": 0,
+     "percentualClassificacaoOtimo": 0.0,
+     "qtdClassificacaoBom": 1,
+     "percentualClassificacaoBom": 100.0,
+     "qtdClassificacaoSuficiente": 0,
+     "percentualClassificacaoSuficiente": 0.0,
+     "qtdClassificacaoRegular": 0,
+     "percentualClassificacaoRegular": 0.0,
+     "totalEquipesValidasParaComponente": 1,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "qtdClassificacaoOtimo": 0,
+     "percentualClassificacaoOtimo": 0.0,
+     "qtdClassificacaoBom": 3,
+     "percentualClassificacaoBom": 75.0,
+     "qtdClassificacaoSuficiente": 1,
+     "percentualClassificacaoSuficiente": 25.0,
+     "qtdClassificacaoRegular": 0,
+     "percentualClassificacaoRegular": 0.0,
+     "totalEquipesValidasParaComponente": 4,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "qtdClassificacaoOtimo": 1,
+     "percentualClassificacaoOtimo": 25.0,
+     "qtdClassificacaoBom": 3,
+     "percentualClassificacaoBom": 75.0,
+     "qtdClassificacaoSuficiente": 0,
+     "percentualClassificacaoSuficiente": 0.0,
+     "qtdClassificacaoRegular": 0,
+     "percentualClassificacaoRegular": 0.0,
+     "totalEquipesValidasParaComponente": 4,
+     "coTipoIndicadorOrigem": 120,
+     "tipoOrigem": "QUALIDADE"
+    }
+   ],
+   "por_indicador": [
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 104,
+     "noIndicador": "Cuidado da Pessoa com Hipertensão",
+     "qtdClassificacaoOtimo": 4,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 105,
+     "noIndicador": "Cuidado da Pessoa com Diabetes Mellitus",
+     "qtdClassificacaoOtimo": 2,
+     "qtdClassificacaoBom": 2,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 106,
+     "noIndicador": "Cuidado da Pessoa Idosa",
+     "qtdClassificacaoOtimo": 1,
+     "qtdClassificacaoBom": 3,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 107,
+     "noIndicador": "Cuidado da Gestante e da Puérpera",
+     "qtdClassificacaoOtimo": 1,
+     "qtdClassificacaoBom": 3,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 108,
+     "noIndicador": "Cuidado no Desenvolvimento Infantil",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 3,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 109,
+     "noIndicador": "Cuidado Integral à Saúde da Mulher",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 4,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 110,
+     "noIndicador": "Mais Acesso à Atenção Primária à Saúde",
+     "qtdClassificacaoOtimo": 3,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 1
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 111,
+     "noIndicador": "1ª Consulta Odontológica programada na APS",
+     "qtdClassificacaoOtimo": 2,
+     "qtdClassificacaoBom": 2,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 112,
+     "noIndicador": "Tratamento Odontológico concluído na APS",
+     "qtdClassificacaoOtimo": 2,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 1
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 113,
+     "noIndicador": "Taxa de exodontias na APS",
+     "qtdClassificacaoOtimo": 1,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 1,
+     "qtdClassificacaoRegular": 2
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 114,
+     "noIndicador": "Escovação Supervisionada na APS",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 4
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 115,
+     "noIndicador": "Procedimentos Odontológicos preventivos na APS",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 4
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSB",
+     "coTipoIndicador": 116,
+     "noIndicador": "Tratamento Restaurador Atraumático na APS",
+     "qtdClassificacaoOtimo": 1,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 3
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eMulti",
+     "coTipoIndicador": 117,
+     "noIndicador": "Média de atendimentos da eMulti por pessoa",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eMulti",
+     "coTipoIndicador": 118,
+     "noIndicador": "Ações interprofissionais realizadas pela eMulti na APS",
+     "qtdClassificacaoOtimo": 0,
+     "qtdClassificacaoBom": 0,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 1
+    }
+   ],
+   "cvat": [
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 101,
+     "noDimensao": "CVAT - Dimensão Cadastro",
+     "qtdClassificacaoOtimo": 3,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    },
+    {
+     "nuQuadrimestre": "2026Q2",
+     "sgUf": "MG",
+     "coMunicipioIbge": "313865",
+     "noMunicipioAcentuado": "LONTRA",
+     "sgEquipe": "eSF",
+     "coTipoIndicador": 102,
+     "noDimensao": "CVAT - Dimensão Acompanhamento",
+     "qtdClassificacaoOtimo": 3,
+     "qtdClassificacaoBom": 1,
+     "qtdClassificacaoSuficiente": 0,
+     "qtdClassificacaoRegular": 0
+    }
+   ]
+  },
+  "quadrimestrais": [
+   {
+    "competencia": "2026Q2",
+    "classificacao_final": [
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "qtdClassificacaoOtimo": 3,
+      "percentualClassificacaoOtimo": 75.0,
+      "qtdClassificacaoBom": 1,
+      "percentualClassificacaoBom": 25.0,
+      "qtdClassificacaoSuficiente": 0,
+      "percentualClassificacaoSuficiente": 0.0,
+      "qtdClassificacaoRegular": 0,
+      "percentualClassificacaoRegular": 0.0,
+      "totalEquipesValidasParaComponente": 4,
+      "coTipoIndicadorOrigem": 119,
+      "tipoOrigem": "CVAT"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eMulti",
+      "qtdClassificacaoOtimo": 0,
+      "percentualClassificacaoOtimo": 0.0,
+      "qtdClassificacaoBom": 1,
+      "percentualClassificacaoBom": 100.0,
+      "qtdClassificacaoSuficiente": 0,
+      "percentualClassificacaoSuficiente": 0.0,
+      "qtdClassificacaoRegular": 0,
+      "percentualClassificacaoRegular": 0.0,
+      "totalEquipesValidasParaComponente": 1,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "qtdClassificacaoOtimo": 0,
+      "percentualClassificacaoOtimo": 0.0,
+      "qtdClassificacaoBom": 3,
+      "percentualClassificacaoBom": 75.0,
+      "qtdClassificacaoSuficiente": 1,
+      "percentualClassificacaoSuficiente": 25.0,
+      "qtdClassificacaoRegular": 0,
+      "percentualClassificacaoRegular": 0.0,
+      "totalEquipesValidasParaComponente": 4,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "qtdClassificacaoOtimo": 1,
+      "percentualClassificacaoOtimo": 25.0,
+      "qtdClassificacaoBom": 3,
+      "percentualClassificacaoBom": 75.0,
+      "qtdClassificacaoSuficiente": 0,
+      "percentualClassificacaoSuficiente": 0.0,
+      "qtdClassificacaoRegular": 0,
+      "percentualClassificacaoRegular": 0.0,
+      "totalEquipesValidasParaComponente": 4,
+      "coTipoIndicadorOrigem": 120,
+      "tipoOrigem": "QUALIDADE"
+     }
+    ],
+    "por_indicador": [
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 104,
+      "noIndicador": "Cuidado da Pessoa com Hipertensão",
+      "qtdClassificacaoOtimo": 4,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 105,
+      "noIndicador": "Cuidado da Pessoa com Diabetes Mellitus",
+      "qtdClassificacaoOtimo": 2,
+      "qtdClassificacaoBom": 2,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 106,
+      "noIndicador": "Cuidado da Pessoa Idosa",
+      "qtdClassificacaoOtimo": 1,
+      "qtdClassificacaoBom": 3,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 107,
+      "noIndicador": "Cuidado da Gestante e da Puérpera",
+      "qtdClassificacaoOtimo": 1,
+      "qtdClassificacaoBom": 3,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 108,
+      "noIndicador": "Cuidado no Desenvolvimento Infantil",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 3,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 109,
+      "noIndicador": "Cuidado Integral à Saúde da Mulher",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 4,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 110,
+      "noIndicador": "Mais Acesso à Atenção Primária à Saúde",
+      "qtdClassificacaoOtimo": 3,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 1
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 111,
+      "noIndicador": "1ª Consulta Odontológica programada na APS",
+      "qtdClassificacaoOtimo": 2,
+      "qtdClassificacaoBom": 2,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 112,
+      "noIndicador": "Tratamento Odontológico concluído na APS",
+      "qtdClassificacaoOtimo": 2,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 1
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 113,
+      "noIndicador": "Taxa de exodontias na APS",
+      "qtdClassificacaoOtimo": 1,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 1,
+      "qtdClassificacaoRegular": 2
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 114,
+      "noIndicador": "Escovação Supervisionada na APS",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 4
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 115,
+      "noIndicador": "Procedimentos Odontológicos preventivos na APS",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 4
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSB",
+      "coTipoIndicador": 116,
+      "noIndicador": "Tratamento Restaurador Atraumático na APS",
+      "qtdClassificacaoOtimo": 1,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 3
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eMulti",
+      "coTipoIndicador": 117,
+      "noIndicador": "Média de atendimentos da eMulti por pessoa",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eMulti",
+      "coTipoIndicador": 118,
+      "noIndicador": "Ações interprofissionais realizadas pela eMulti na APS",
+      "qtdClassificacaoOtimo": 0,
+      "qtdClassificacaoBom": 0,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 1
+     }
+    ],
+    "cvat": [
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 101,
+      "noDimensao": "CVAT - Dimensão Cadastro",
+      "qtdClassificacaoOtimo": 3,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     },
+     {
+      "nuQuadrimestre": "2026Q2",
+      "sgUf": "MG",
+      "coMunicipioIbge": "313865",
+      "noMunicipioAcentuado": "LONTRA",
+      "sgEquipe": "eSF",
+      "coTipoIndicador": 102,
+      "noDimensao": "CVAT - Dimensão Acompanhamento",
+      "qtdClassificacaoOtimo": 3,
+      "qtdClassificacaoBom": 1,
+      "qtdClassificacaoSuficiente": 0,
+      "qtdClassificacaoRegular": 0
+     }
+    ]
+   }
+  ],
+  "competencias_quadrimestrais_disponiveis": [
+   "2025Q1",
+   "2025Q2",
+   "2025Q3",
+   "2026Q1",
+   "2026Q2"
+  ]
+ },
+ "financiamento": {
+  "ano": 2026,
+  "fns": {
+   "entidade": {
+    "nome": "FUNDO MUNICIPAL DE SAUDE DE LONTRA",
+    "cnpj": "11905263000166"
+   },
+   "manutencao_aps": {
+    "valor_total": 4221869.55,
+    "valor_desconto": 0.0,
+    "valor_liquido": 4221869.55,
+    "quantidade_acoes": 8,
+    "conferencia_total_bloco": 4221869.55
+   },
+   "acoes": [
+    {
+     "id": 69182,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - EQUIPES DE SAÚDE DA FAMÍLIA/ESF E EQUIPES DE ATENÇÃO PRIMÁRIA/EAP",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 1400000.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 1400000.0
+    },
+    {
+     "id": 68909,
+     "descricao": "EMENDA - INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ATENÇÃO PRIMÁRIA EM SAÚDE",
+     "componente": {
+      "id": 167,
+      "nome": "INCREMENTO TEMPORÁRIO AO CUSTEIO DOS SERVIÇOS DE ATENÇÃO PRIMÁRIA EM SAÚDE PARA CUMPRIMENTO DAS METAS - NACIONAL"
+     },
+     "valor_total": 1067714.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 1067714.0
+    },
+    {
+     "id": 69704,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - ATENCAO A SAUDE BUCAL",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 766193.93,
+     "valor_desconto": 0.0,
+     "valor_liquido": 766193.93
+    },
+    {
+     "id": 67598,
+     "descricao": "AGENTES COMUNITÁRIOS DE SAÚDE",
+     "componente": {
+      "id": 189,
+      "nome": "TRANSFERÊNCIA AOS ENTES FEDERATIVOS PARA O PAGAMENTO DOS VENCIMENTOS DOS AGENTES COMUNITÁRIOS DE SAÚDE"
+     },
+     "valor_total": 651642.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 651642.0
+    },
+    {
+     "id": 69164,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - EQUIPES MULTIPROFISSIONAIS - EMULTI",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 188250.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 188250.0
+    },
+    {
+     "id": 70502,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - PROMOCAO À SAÚDE",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 85710.06,
+     "valor_desconto": 0.0,
+     "valor_liquido": 85710.06
+    },
+    {
+     "id": 69170,
+     "descricao": "INCENTIVO FINANCEIRO DA APS - MANUTENÇÃO DE PAGAMENTO DE VALOR NOMINAL COM BASE EM EXERCÍCIO ANTERIOR",
+     "componente": {
+      "id": 93,
+      "nome": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE"
+     },
+     "valor_total": 53359.56,
+     "valor_desconto": 0.0,
+     "valor_liquido": 53359.56
+    },
+    {
+     "id": 62458,
+     "descricao": "APOIO À MANUTENÇÃO DOS POLOS DE ACADEMIA DA SAÚDE",
+     "componente": {
+      "id": 94,
+      "nome": "APOIO À MANUTENÇÃO DOS POLOS DE ACADEMIA DA SAÚDE"
+     },
+     "valor_total": 9000.0,
+     "valor_desconto": 0.0,
+     "valor_liquido": 9000.0
+    }
+   ],
+   "pagamentos_mensais": [
+    {
+     "mes": "202601",
+     "valor_liquido": 258464.45,
+     "quantidade_registros": 6
+    },
+    {
+     "mes": "202602",
+     "valor_liquido": 272764.0,
+     "quantidade_registros": 7
+    },
+    {
+     "mes": "202603",
+     "valor_liquido": 248259.11,
+     "quantidade_registros": 6
+    },
+    {
+     "mes": "202604",
+     "valor_liquido": 264853.89,
+     "quantidade_registros": 9
+    },
+    {
+     "mes": "202605",
+     "valor_liquido": 1165349.63,
+     "quantidade_registros": 9
+    },
+    {
+     "mes": "202606",
+     "valor_liquido": 383614.63,
+     "quantidade_registros": 6
+    },
+    {
+     "mes": "202607",
+     "valor_liquido": 255114.63,
+     "quantidade_registros": 7
+    },
+    {
+     "mes": "202608",
+     "valor_liquido": 248356.63,
+     "quantidade_registros": 6
+    },
+    {
+     "mes": "202609",
+     "valor_liquido": 257377.63,
+     "quantidade_registros": 7
+    },
+    {
+     "mes": "202610",
+     "valor_liquido": 278087.69,
+     "quantidade_registros": 7
+    },
+    {
+     "mes": "202611",
+     "valor_liquido": 273377.63,
+     "quantidade_registros": 7
+    },
+    {
+     "mes": "202612",
+     "valor_liquido": 316249.63,
+     "quantidade_registros": 7
+    }
+   ],
+   "pagamentos_total_liquido": 4221869.55,
+   "diferenca_pagamentos_menos_acoes": 0.0,
+   "estruturacao_aps": 399588.0
+  },
+  "relatorio_aps": {
+   "ano": 2026,
+   "total_ano": 3038329.45,
+   "parcelas": [
+    {
+     "parcela": "202601",
+     "competencia_cnes": "202511",
+     "total": 250662.15,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 112000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 68335.52,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Componente per capita de base populacional",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Academia da Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 3000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202602",
+     "competencia_cnes": "202512",
+     "total": 246514.0,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 112000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 68634.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Academia da Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 3000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202603",
+     "competencia_cnes": "202601",
+     "total": 250960.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 112000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 68634.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Academia da Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 3000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202604",
+     "competencia_cnes": "202602",
+     "total": 252960.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 112000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 68634.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 5000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202605",
+     "competencia_cnes": "202603",
+     "total": 252635.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 112000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 63309.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 10000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202606",
+     "competencia_cnes": "202604",
+     "total": 243614.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 112000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 54288.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 10000.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202607",
+     "competencia_cnes": "202605",
+     "total": 245114.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 116000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 54288.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 48630.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202608",
+     "competencia_cnes": "202606",
+     "total": 248356.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 116000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 54288.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 51872.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202609",
+     "competencia_cnes": "202607",
+     "total": 252377.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 116000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 63309.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 51872.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 2500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202610",
+     "competencia_cnes": "202608",
+     "total": 257377.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 116000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 63309.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 14250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 51872.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202611",
+     "competencia_cnes": "202609",
+     "total": 273377.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 122000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 63309.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 19250.0,
+       "implantacao": 5000.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 51872.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7500.0,
+       "implantacao": 0.0
+      }
+     ]
+    },
+    {
+     "parcela": "202612",
+     "competencia_cnes": "202610",
+     "total": 264377.63,
+     "planos": [
+      {
+       "descricao": "Equipes de Saúde da Família - eSF e equipes de Atenção Primária - eAP",
+       "gestao": "MUNICIPAL",
+       "custeio": 118000.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Atenção à Saúde Bucal",
+       "gestao": "MUNICIPAL",
+       "custeio": 63309.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Equipes Multiprofissionais - eMulti",
+       "gestao": "MUNICIPAL",
+       "custeio": 19250.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Agentes Comunitários de Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 51872.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Demais programas, serviços e equipes da Atenção Primária à Saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 0.0,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Manutenção de pagamento de valor nominal com base em exercício anterior",
+       "gestao": "MUNICIPAL",
+       "custeio": 4446.63,
+       "implantacao": 0.0
+      },
+      {
+       "descricao": "Incentivo financeiro da APS - Promoção à saúde",
+       "gestao": "MUNICIPAL",
+       "custeio": 7500.0,
+       "implantacao": 0.0
+      }
+     ]
+    }
+   ],
+   "fonte_total": "tipoRelatorio=AGRUPADO, soma de agrupamentos[].total",
+   "data_referencia": "30/12/2026"
+  }
+ },
+ "exemplos": {
+  "ficticio": true,
+  "aviso": "Dados de exemplo — requer acesso ao PEC",
+  "ranking_unidades": [
+   {
+    "nome": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "indicador": "Hipertensão",
+    "classificacao": "Bom",
+    "pendencias": 41
+   },
+   {
+    "nome": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 59
+   },
+   {
+    "nome": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "indicador": "Hipertensão",
+    "classificacao": "Bom",
+    "pendencias": 11
+   },
+   {
+    "nome": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "indicador": "Diabetes",
+    "classificacao": "Suficiente",
+    "pendencias": 46
+   },
+   {
+    "nome": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "indicador": "Hipertensão",
+    "classificacao": "Suficiente",
+    "pendencias": 18
+   },
+   {
+    "nome": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 30
+   },
+   {
+    "nome": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "indicador": "Hipertensão",
+    "classificacao": "Regular",
+    "pendencias": 45
+   },
+   {
+    "nome": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "indicador": "Diabetes",
+    "classificacao": "Bom",
+    "pendencias": 59
+   },
+   {
+    "nome": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "indicador": "Hipertensão",
+    "classificacao": "Ótimo",
+    "pendencias": 8
+   },
+   {
+    "nome": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "indicador": "Diabetes",
+    "classificacao": "Suficiente",
+    "pendencias": 18
+   }
+  ],
+  "busca_ativa": [
+   {
+    "paciente": "Paciente Fictício 001",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 40
+   },
+   {
+    "paciente": "Paciente Fictício 002",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Exames do 1º trimestre",
+    "dias_pendencia": 58
+   },
+   {
+    "paciente": "Paciente Fictício 003",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 107
+   },
+   {
+    "paciente": "Paciente Fictício 004",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 01",
+    "acs": "ACS Fictício A1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 21
+   },
+   {
+    "paciente": "Paciente Fictício 005",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 02",
+    "acs": "ACS Fictício A2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 24
+   },
+   {
+    "paciente": "Paciente Fictício 006",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 02",
+    "acs": "ACS Fictício A2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Exames do 1º trimestre",
+    "dias_pendencia": 50
+   },
+   {
+    "paciente": "Paciente Fictício 007",
+    "unidade": "UBS A",
+    "equipe": "Equipe Exemplo A",
+    "microarea": "Microárea Exemplo 02",
+    "acs": "ACS Fictício A2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 137
+   },
+   {
+    "paciente": "Paciente Fictício 008",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 99
+   },
+   {
+    "paciente": "Paciente Fictício 009",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta de pré-natal",
+    "dias_pendencia": 39
+   },
+   {
+    "paciente": "Paciente Fictício 010",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 132
+   },
+   {
+    "paciente": "Paciente Fictício 011",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Registro de pressão arterial",
+    "dias_pendencia": 138
+   },
+   {
+    "paciente": "Paciente Fictício 012",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 03",
+    "acs": "ACS Fictício B1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 116
+   },
+   {
+    "paciente": "Paciente Fictício 013",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 95
+   },
+   {
+    "paciente": "Paciente Fictício 014",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 9
+   },
+   {
+    "paciente": "Paciente Fictício 015",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 121
+   },
+   {
+    "paciente": "Paciente Fictício 016",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 109
+   },
+   {
+    "paciente": "Paciente Fictício 017",
+    "unidade": "UBS B",
+    "equipe": "Equipe Exemplo B",
+    "microarea": "Microárea Exemplo 04",
+    "acs": "ACS Fictício B2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 76
+   },
+   {
+    "paciente": "Paciente Fictício 018",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 05",
+    "acs": "ACS Fictício C1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 142
+   },
+   {
+    "paciente": "Paciente Fictício 019",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 05",
+    "acs": "ACS Fictício C1",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 136
+   },
+   {
+    "paciente": "Paciente Fictício 020",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 70
+   },
+   {
+    "paciente": "Paciente Fictício 021",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Hipertensão",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 82
+   },
+   {
+    "paciente": "Paciente Fictício 022",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 150
+   },
+   {
+    "paciente": "Paciente Fictício 023",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Gestação e Puerpério",
+    "pendencia": "Consulta odontológica",
+    "dias_pendencia": 81
+   },
+   {
+    "paciente": "Paciente Fictício 024",
+    "unidade": "UBS C",
+    "equipe": "Equipe Exemplo C",
+    "microarea": "Microárea Exemplo 06",
+    "acs": "ACS Fictício C2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 47
+   },
+   {
+    "paciente": "Paciente Fictício 025",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 103
+   },
+   {
+    "paciente": "Paciente Fictício 026",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 07",
+    "acs": "ACS Fictício D1",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 6
+   },
+   {
+    "paciente": "Paciente Fictício 027",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 08",
+    "acs": "ACS Fictício D2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Consulta de puericultura",
+    "dias_pendencia": 33
+   },
+   {
+    "paciente": "Paciente Fictício 028",
+    "unidade": "UBS D",
+    "equipe": "Equipe Exemplo D",
+    "microarea": "Microárea Exemplo 08",
+    "acs": "ACS Fictício D2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Peso e altura",
+    "dias_pendencia": 63
+   },
+   {
+    "paciente": "Paciente Fictício 029",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Hemoglobina glicada",
+    "dias_pendencia": 40
+   },
+   {
+    "paciente": "Paciente Fictício 030",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 09",
+    "acs": "ACS Fictício E1",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 29
+   },
+   {
+    "paciente": "Paciente Fictício 031",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 10",
+    "acs": "ACS Fictício E2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Exame dos pés",
+    "dias_pendencia": 27
+   },
+   {
+    "paciente": "Paciente Fictício 032",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 10",
+    "acs": "ACS Fictício E2",
+    "linha_cuidado": "Diabetes",
+    "pendencia": "Consulta no semestre",
+    "dias_pendencia": 139
+   },
+   {
+    "paciente": "Paciente Fictício 033",
+    "unidade": "UBS E",
+    "equipe": "Equipe Exemplo E",
+    "microarea": "Microárea Exemplo 10",
+    "acs": "ACS Fictício E2",
+    "linha_cuidado": "Desenvolvimento Infantil",
+    "pendencia": "Vacinação em atraso",
+    "dias_pendencia": 50
+   }
+  ]
+ }
+}
