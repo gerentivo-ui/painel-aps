@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel APS — demonstração | Gerentivo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-linha">
+    <div>
+      <div class="marca">Gerentivo · Painel APS <span class="selo">demonstração</span></div>
+      <h1 id="titulo-municipio">Carregando…</h1>
+      <div class="sub" id="sub-municipio"></div>
+    </div>
+    <div class="seletor">
+      <label for="sel-municipio">Município</label>
+      <select id="sel-municipio"></select>
+    </div>
+  </div>
+  <nav class="abas" id="abas">
+    <button data-tela="t1" class="ativa">1. Visão executiva</button>
+    <button data-tela="t2">2. Indicadores de qualidade</button>
+    <button data-tela="t3">3. Financiamento</button>
+    <button data-tela="t4">4. Rede e unidades</button>
+    <button data-tela="t5">5. Busca ativa</button>
+  </nav>
+</header>
+
+<main>
+  <div id="erro-carga" class="aviso alerta" hidden></div>
+
+  <!-- TELA 1 -->
+  <section class="tela" id="t1">
+    <div class="cartoes" id="cartoes"></div>
+    <p class="nota" id="nota-totais"></p>
+
+    <div class="bloco">
+      <div class="bloco-topo">
+        <h2>Comparativo: % de equipes classificadas como Ótimo</h2>
+        <select id="sel-comp-ind"></select>
+      </div>
+      <div class="grafico baixo"><canvas id="g-comparativo"></canvas></div>
+      <div class="fonte" id="fonte-comparativo"></div>
+    </div>
+
+    <div class="bloco">
+      <h2>Saúde bucal</h2>
+      <div id="resumo-bucal"></div>
+      <div class="fonte" id="fonte-bucal"></div>
+    </div>
+  </section>
+
+  <!-- TELA 2 -->
+  <section class="tela" id="t2" hidden>
+    <div class="bloco">
+      <div class="bloco-topo">
+        <h2>Indicadores de qualidade</h2>
+        <div class="controles">
+          <div class="alternar" id="alt-periodo">
+            <button data-v="mensal" class="ativa">Mensal</button>
+            <button data-v="quad">Quadrimestral</button>
+          </div>
+          <select id="sel-competencia"></select>
+        </div>
+      </div>
+
+      <div id="t2-mensal">
+        <div class="grafico alto"><canvas id="g-distribuicao"></canvas></div>
+        <div class="tabela-rolagem"><table id="tab-distribuicao"></table></div>
+        <div class="fonte" id="fonte-distribuicao"></div>
+      </div>
+
+      <div id="t2-quad" hidden>
+        <div class="controles linha">
+          <label>Tipo de equipe <select id="sel-tipo-equipe"></select></label>
+        </div>
+        <h3>Classificação final</h3>
+        <div class="tabela-rolagem"><table id="tab-quad-final"></table></div>
+        <h3>Qualidade — resultado por indicador</h3>
+        <div class="tabela-rolagem"><table id="tab-quad-ind"></table></div>
+        <h3>Vínculo e acompanhamento territorial (CVAT) — por dimensão</h3>
+        <div class="tabela-rolagem"><table id="tab-quad-cvat"></table></div>
+        <div class="fonte" id="fonte-quad"></div>
+      </div>
+    </div>
+
+    <div class="bloco" id="bloco-evolucao">
+      <div class="bloco-topo">
+        <h2>Evolução mensal</h2>
+        <div class="controles">
+          <select id="sel-evol-ind"></select>
+          <div class="alternar" id="alt-evol">
+            <button data-v="pct" class="ativa">Percentual</button>
+            <button data-v="qtd">Quantidade</button>
+          </div>
+        </div>
+      </div>
+      <div class="grafico"><canvas id="g-evolucao"></canvas></div>
+      <div class="fonte" id="fonte-evolucao"></div>
+    </div>
+
+    <div class="bloco">
+      <h2>Indicadores prioritários para acompanhamento</h2>
+      <p class="nota">Critério interno do painel: indicadores ordenados pelo percentual de equipes em Regular + Suficiente na competência mensal mais recente. Não é uma classificação oficial e não estima valores financeiros.</p>
+      <ol class="prioridades" id="lista-prioridades"></ol>
+    </div>
+  </section>
+
+  <!-- TELA 3 -->
+  <section class="tela" id="t3" hidden>
+    <div class="cartoes" id="cartoes-fin"></div>
+
+    <div class="bloco">
+      <h2>Pagamentos mensais do FNS — manutenção da Atenção Primária</h2>
+      <div id="aviso-pagamentos"></div>
+      <div class="grafico" id="caixa-g-pagamentos"><canvas id="g-pagamentos"></canvas></div>
+      <div class="fonte" id="fonte-pagamentos"></div>
+    </div>
+
+    <div class="bloco">
+      <h2>Detalhamento por ação (FNS)</h2>
+      <div class="tabela-rolagem"><table id="tab-acoes"></table></div>
+      <div class="fonte" id="fonte-acoes"></div>
+    </div>
+
+    <div class="bloco separado">
+      <h2>Financiamento por parcela — Relatório APS</h2>
+      <p class="nota">Fonte diferente do FNS: os dois descrevem repasses à Atenção Primária com critérios distintos e não devem ser somados.</p>
+      <div class="grafico"><canvas id="g-parcelas"></canvas></div>
+      <div class="tabela-rolagem"><table id="tab-planos"></table></div>
+      <div class="fonte" id="fonte-parcelas"></div>
+    </div>
+  </section>
+
+  <!-- TELA 4 -->
+  <section class="tela" id="t4" hidden>
+    <div class="bloco">
+      <div class="bloco-topo">
+        <h2>Mapa da rede — centros de saúde (CNES)</h2>
+        <span class="contagem" id="contagem-mapa"></span>
+      </div>
+      <div id="mapa"></div>
+      <div class="fonte" id="fonte-mapa"></div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-topo">
+        <h2>Lista de endereços</h2>
+        <input type="search" id="busca-unidade" placeholder="Buscar por nome, bairro ou CNES">
+      </div>
+      <div class="tabela-rolagem limite"><table id="tab-unidades"></table></div>
+    </div>
+    <div class="bloco exemplo">
+      <div class="faixa-exemplo">Dados de exemplo — requer acesso ao PEC</div>
+      <h2>Ranking de unidades (exemplo)</h2>
+      <p class="nota">Unidades e equipes fictícias. Nenhuma nota ou pendência deste bloco se refere a uma unidade real do mapa acima.</p>
+      <div class="tabela-rolagem"><table id="tab-ranking"></table></div>
+    </div>
+  </section>
+
+  <!-- TELA 5 -->
+  <section class="tela" id="t5" hidden>
+    <div class="bloco exemplo">
+      <div class="faixa-exemplo">Dados de exemplo — requer acesso ao PEC. Pacientes, profissionais e microáreas são fictícios, em conformidade com a LGPD.</div>
+      <h2>Busca ativa nominal</h2>
+      <div class="controles linha filtros">
+        <label>Equipe <select id="f-equipe"></select></label>
+        <label>Microárea <select id="f-micro"></select></label>
+        <label>ACS <select id="f-acs"></select></label>
+        <label>Linha de cuidado <select id="f-linha"></select></label>
+      </div>
+      <div class="duas-colunas">
+        <div class="tabela-rolagem limite"><table id="tab-busca"></table></div>
+        <div>
+          <h3>Pendências por microárea</h3>
+          <table id="tab-micro"></table>
+        </div>
+      </div>
+      <p class="aviso">Em um contrato real, nos municípios que usam o e-SUS PEC, esta tela é destravada com acesso somente leitura ao banco PostgreSQL do PEC, autorizado pela prefeitura. Em capitais e municípios com prontuário próprio, o acesso é feito por integração com o sistema municipal.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div id="rodape-texto">Painel de demonstração com dados públicos. Não é publicação oficial da prefeitura.</div>
+  <div id="rodape-fontes"></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

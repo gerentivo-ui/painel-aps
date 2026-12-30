@@ -540,8 +540,8 @@ def coletar_fns(ibge6, uf, ano, fonte):
         sel.sort(key=lambda x: -(x["valor_liquido"] or 0))
         out["acoes"] = sel
         soma_acoes = soma
-        tot_desc = sum((dec(x["valor_desconto"]) or Decimal("0")) for x in sel)
-        tot_bruto = sum((dec(x["valor_total"]) or Decimal("0")) for x in sel)
+        tot_desc = sum(((dec(x["valor_desconto"]) or Decimal("0")) for x in sel), Decimal("0"))
+        tot_bruto = sum(((dec(x["valor_total"]) or Decimal("0")) for x in sel), Decimal("0"))
         out["manutencao_aps"] = {"valor_total": reais(tot_bruto), "valor_desconto": reais(tot_desc),
                                  "valor_liquido": reais(soma), "quantidade_acoes": len(sel)}
         out["estruturacao_aps"] = reais(estrut) if estrut else None
@@ -657,22 +657,36 @@ def processar(ibge_in, ano, args):
 
     fontes = {k: nova_fonte() for k in ("cnes", "siaps", "relatorio_aps", "fns")}
 
+    def seguro(chave, f, padrao):
+        try:
+            return f()
+        except Exception as e:  # erro inesperado numa fonte não derruba as outras
+            fontes[chave]["status"] = "erro"
+            fontes[chave]["avisos"].append(f"erro inesperado: {type(e).__name__}: {e}")
+            log(f"   ERRO inesperado em {chave}: {type(e).__name__}: {e}")
+            return padrao
+
     log("CNES...")
-    cnes = coletar_cnes(ibge6, fontes["cnes"])
+    cnes = seguro("cnes", lambda: coletar_cnes(ibge6, fontes["cnes"]), None)
     log(f"   {fontes['cnes']['status']}: {cnes and cnes['total_centros_saude']} centros de saúde")
 
     log("SIAPS...")
-    siaps = coletar_siaps(ibge6, uf, fontes["siaps"], n_meses=args.meses, n_quadrimestres=args.quadrimestres)
+    siaps = seguro("siaps", lambda: coletar_siaps(ibge6, uf, fontes["siaps"], n_meses=args.meses, n_quadrimestres=args.quadrimestres),
+                   {"total_equipes": None, "competencia_mensal": None, "comparativo": [], "distribuicao_mensal": {},
+                    "evolucao_mensal": [], "competencias_mensais": []})
     log(f"   {fontes['siaps']['status']}: equipes={siaps['total_equipes']} mensal={siaps['competencia_mensal']}")
 
     log("Relatório APS...")
     hoje = datetime.now(TZ)
     comp_fim = f"{hoje.year}{hoje.month:02d}"
-    relaps, descartes = coletar_relatorio_aps(ibge6, co_uf, ano, args.inicio, comp_fim, fontes["relatorio_aps"])
+    relaps, descartes = seguro("relatorio_aps", lambda: coletar_relatorio_aps(ibge6, co_uf, ano, args.inicio, comp_fim, fontes["relatorio_aps"]),
+                               ({"competencia_referencia": None, "aps": [], "saude_bucal": [], "acs": [], "regiao": None,
+                                 "financiamento": {"ano": ano, "total_ano": None, "parcelas": []}}, []))
     log(f"   {fontes['relatorio_aps']['status']}: referência={relaps['competencia_referencia']}")
 
     log("FNS...")
-    fns = coletar_fns(ibge6, uf, ano, fontes["fns"])
+    fns = seguro("fns", lambda: coletar_fns(ibge6, uf, ano, fontes["fns"]),
+                 {"entidade": None, "manutencao_aps": None, "acoes": [], "pagamentos_mensais": []})
     log(f"   {fontes['fns']['status']}: manutenção APS={fns['manutencao_aps'] and fns['manutencao_aps']['valor_liquido']}")
 
     # Fonte que falhou: manter o último dado válido com a data original
@@ -721,10 +735,13 @@ def processar(ibge_in, ano, args):
     with open(caminho, "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
     log(f"   gravado {os.path.relpath(caminho, RAIZ)}")
+    for k, f in fontes.items():
+        log(f"   [{k}] {f['status']}" + "".join(f"\n      - {a.split(' em http')[0]}" for a in f["avisos"]))
     return dados
 
 
 def atualizar_indice():
+    os.makedirs(DIR_DADOS, exist_ok=True)
     lista = []
     if os.path.isdir(DIR_DADOS):
         for d in sorted(os.listdir(DIR_DADOS)):
