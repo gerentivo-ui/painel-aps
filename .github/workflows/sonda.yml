@@ -7,8 +7,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Testar acesso às fontes públicas
+        shell: bash {0}
         run: |
-          testar() { echo "== $1"; curl -s -o /tmp/r -w "HTTP %{http_code} | %{time_total}s | %{size_download} bytes\n" -m 120 -H "Accept: application/json" "$2" || echo "falhou (curl $?)"; head -c 200 /tmp/r; echo; }
+          testar() { echo "== $1"; rm -f /tmp/r; curl -s -o /tmp/r -w "HTTP %{http_code} | %{time_total}s | %{size_download} bytes\n" -m 120 -H "Accept: application/json" "$2" || echo "falhou (curl $?)"; head -c 200 /tmp/r 2>/dev/null; echo; }
           testar CNES "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=310620&codigo_tipo_unidade=2&status=1&limit=20&offset=0"
           testar SIAPS "https://apisiaps.saude.gov.br/api/public/filtros/competencias"
           testar RELATORIO_APS "https://relatorioaps-prd.saude.gov.br/cobertura/aps?unidadeGeografica=MUNICIPIO&coUf=31&coMunicipio=310620&nuCompInicio=202609&nuCompFim=202609"
