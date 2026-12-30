@@ -1,0 +1,53 @@
+name: Coletar dados
+on:
+  schedule:
+    - cron: "23 12 6 * *"   # dia 6 de cada mês, 09:23 (Brasília)
+  workflow_dispatch:
+    inputs:
+      municipios:
+        description: "Códigos IBGE separados por espaço (vazio = todos os já publicados)"
+        default: ""
+      ano:
+        description: "Ano do financiamento (vazio = ano atual)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Coletar
+        env:
+          MUNICIPIOS: ${{ github.event.inputs.municipios }}
+          ANO: ${{ github.event.inputs.ano }}
+        run: |
+          LISTA="$MUNICIPIOS"
+          if [ -z "$LISTA" ] && [ -f dados/index.json ]; then
+            LISTA=$(python -c "import json;print(' '.join(m['ibge6'] for m in json.load(open('dados/index.json'))['municipios']))")
+          fi
+          [ -z "$LISTA" ] && LISTA="310620"
+          ARGS=""
+          [ -n "$ANO" ] && ARGS="--ano $ANO"
+          python -u coletar.py $LISTA $ARGS
+      - name: Conferir valores de referência (BH)
+        if: always()
+        run: python -u testar.py || true
+      - name: Salvar no repositório
+        if: always()
+        run: |
+          git config user.name "painel-aps bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dados/ cache_cnes/ || true
+          if git diff --cached --quiet; then echo "Nada novo."; exit 0; fi
+          git commit -m "Dados atualizados $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
