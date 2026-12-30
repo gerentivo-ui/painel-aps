@@ -63,7 +63,7 @@
     const params = new URLSearchParams(location.search);
     let ibge = (params.get("ibge") || "").slice(0, 6);
     const sel = $("#sel-municipio");
-    sel.innerHTML = indice.municipios.map((m) => `<option value="${m.ibge6}">${esc(m.nome || m.ibge6)} — ${m.uf}</option>`).join("");
+    sel.innerHTML = indice.municipios.map((m) => `<option value="${m.ibge6}">${esc(m.nome ? nomeProprio(m.nome) : m.ibge6)} — ${m.uf}</option>`).join("");
     if (!ibge && indice.municipios.length) ibge = indice.municipios[0].ibge6;
     sel.value = ibge;
     sel.onchange = () => { location.search = "?ibge=" + sel.value; };
@@ -99,16 +99,19 @@
 
   function montarCabecalho() {
     const m = D.municipio;
-    const nome = m.nome ? m.nome.toLowerCase().replace(/(^|\s|-)(\S)/g, (a, s, l) => s + l.toUpperCase()).replace(/ (De|Da|Do|Das|Dos|E) /g, (a) => a.toLowerCase()) : m.ibge6;
+    const nome = m.nome ? nomeProprio(m.nome) : m.ibge6;
     $("#titulo-municipio").textContent = `${nome} / ${m.uf}`;
     document.title = `Painel APS — ${nome}/${m.uf} | Gerentivo`;
     const pop = lastAps()?.populacao;
     $("#sub-municipio").textContent = `IBGE ${m.ibge6} · Região ${titulo(m.regiao)}${pop ? " · população " + nf(pop) + " (Relatório APS)" : ""} · atualizado em ${dataBR(D.metadados.gerado_em)}`;
     $("#rodape-texto").textContent = `${D.metadados.aviso} Responsável: ${D.metadados.responsavel}.`;
-    const desc = (D.metadados.descartes || []).map((d) => `${d.conjunto.replace("_", " ")} ${comp(d.competencia)}`);
+    const CONJ = { cobertura_aps: "cobertura da APS", saude_bucal: "saúde bucal" };
+    const desc = (D.metadados.descartes || []).map((d) => `${CONJ[d.conjunto] || d.conjunto} de ${comp(d.competencia)} (Relatório APS)`);
     $("#rodape-fontes").textContent = desc.length ? `Competências descartadas por inconsistência na fonte: ${desc.join(", ")}.` : "";
   }
   const titulo = (s) => s ? s.charAt(0) + s.slice(1).toLowerCase() : "—";
+  const nomeProprio = (s) => !s ? "—" : s.toLowerCase().replace(/(^|[\s\-\/(])(\S)/g, (a, p, l) => p + l.toUpperCase())
+    .replace(/ (De|Da|Do|Das|Dos|E|Em) /g, (a) => a.toLowerCase());
   const lastAps = () => { const a = D.cobertura?.aps || []; return a.length ? a[a.length - 1] : null; };
 
   // ---------- Tela 1
@@ -141,7 +144,7 @@
       const linhas = ordem.map((n) => x.linhas.find((l) => l.nivel === n)).filter(Boolean);
       grafico("g-comparativo", {
         type: "bar",
-        data: { labels: linhas.map((l) => `${NIVEL_ROTULO[l.nivel]} — ${titulo(l.unidade)}`), datasets: [{ data: linhas.map((l) => l.percentual), backgroundColor: linhas.map((l) => l.nivel === "MUNICIPIO" ? "#1f5f9e" : "#a9bdd3"), borderRadius: 4 }] },
+        data: { labels: linhas.map((l) => `${NIVEL_ROTULO[l.nivel]} — ${nomeProprio(l.unidade)}: ${pct(l.percentual)}`), datasets: [{ data: linhas.map((l) => l.percentual), backgroundColor: linhas.map((l) => l.nivel === "MUNICIPIO" ? "#1f5f9e" : "#a9bdd3"), borderRadius: 4 }] },
         options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => pct(c.raw) } } }, scales: { x: { beginAtZero: true, ticks: { callback: (v) => v + "%" } } } },
       });
       $("#fonte-comparativo").textContent = fonteTxt("siaps", `monitoramento ${comp(x.competencia)} · % de equipes classificadas como Ótimo`);
@@ -232,7 +235,7 @@
     const t = sel.value;
     const faixas = (x) => CLASSES.map((k) => { const ch = { "Ótimo": "Otimo", "Bom": "Bom", "Suficiente": "Suficiente", "Regular": "Regular" }[k]; return `${nf(x["qtdClassificacao" + ch])}${x["percentualClassificacao" + ch] != null ? ` <small>(${pct(x["percentualClassificacao" + ch])})</small>` : ""}`; });
     tabela("tab-quad-final", ["Componente", ...CLASSES, "Equipes válidas"],
-      q.classificacao_final.filter((x) => x.sgEquipe === t).map((x) => [esc(titulo(x.tipoOrigem || "—")), ...faixas(x), nf(x.totalEquipesValidasParaComponente)]), [1, 2, 3, 4, 5]);
+      q.classificacao_final.filter((x) => x.sgEquipe === t).map((x) => [esc(/cvat/i.test(x.tipoOrigem || "") ? "CVAT (vínculo e acompanhamento territorial)" : titulo(x.tipoOrigem || "—")), ...faixas(x), nf(x.totalEquipesValidasParaComponente)]), [1, 2, 3, 4, 5]);
     tabela("tab-quad-ind", ["Indicador", ...CLASSES],
       q.por_indicador.filter((x) => x.sgEquipe === t).map((x) => [esc(x.noIndicador || x.coTipoIndicador), ...faixas(x)]), [1, 2, 3, 4]);
     tabela("tab-quad-cvat", ["Dimensão", ...CLASSES],
@@ -267,7 +270,7 @@
     const m = fns.manutencao_aps;
     $("#cartoes-fin").innerHTML = [
       { rot: `FNS — manutenção da APS em ${fin.ano}`, val: m ? brl(m.valor_liquido) : "—", det: m ? `${nf(m.quantidade_acoes)} ações · desconto ${brl(m.valor_desconto)}` : "sem dados disponíveis" },
-      { rot: "Fundo Municipal de Saúde", val: fns.entidade ? esc(titulo(fns.entidade.nome)) : "—", det: fns.entidade ? `CNPJ ${fns.entidade.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}` : "" },
+      { rot: "Fundo Municipal de Saúde", val: fns.entidade ? esc(nomeProprio(fns.entidade.nome)) : "—", det: fns.entidade ? `CNPJ ${fns.entidade.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}` : "" },
       { rot: `Relatório APS — parcelas ${fin.ano}`, val: rel.total_ano != null ? brl(rel.total_ano) : "—", det: `${nf((rel.parcelas || []).length)} parcelas · fonte separada do FNS` },
     ].map((k) => `<div class="cartao"><div class="rot">${k.rot}</div><div class="val" style="font-size:1.25rem">${k.val}</div><div class="det">${k.det}</div></div>`).join("");
 
