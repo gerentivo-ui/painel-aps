@@ -4,30 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel APS — demonstração | Gerentivo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
-<header class="topo">
-  <div class="topo-linha">
-    <div>
-      <div class="marca">Gerentivo · Painel APS <span class="selo">demonstração</span></div>
-      <h1 id="titulo-municipio">Carregando…</h1>
-      <div class="sub" id="sub-municipio"></div>
-    </div>
-    <div class="seletor">
+<div class="marca-barra">
+  <div class="marca-linha">
+    <a class="logo" href="./" aria-label="Gerentivo — Painel APS">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" rx="8" fill="#1D4ED8"/><path d="M8 16.5l4 4 10-11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-nome">Gerentivo</span>
+      <span class="selo">Painel APS</span>
+      <span class="selo exemplo">demonstração</span>
+    </a>
+    <div class="marca-acoes">
       <label for="sel-municipio">Município</label>
-      <select id="sel-municipio"></select>
+      <select id="sel-municipio" aria-label="Município"></select>
+      <a class="link-glossario" href="glossario.html">📖 Glossário</a>
     </div>
   </div>
-  <nav class="abas" id="abas">
-    <button data-tela="t1" class="ativa">1. Visão executiva</button>
-    <button data-tela="t2">2. Indicadores de qualidade</button>
-    <button data-tela="t3">3. Financiamento</button>
-    <button data-tela="t4">4. Rede e unidades</button>
-    <button data-tela="t5">5. Busca ativa</button>
-  </nav>
+</div>
+
+<header class="faixa">
+  <div class="faixa-linha">
+    <div class="rotulo">Atenção Primária à Saúde · dados públicos</div>
+    <h1 id="titulo-municipio">Carregando…</h1>
+    <div class="sub" id="sub-municipio"></div>
+  </div>
 </header>
+
+<div class="abas-barra">
+  <nav class="abas" id="abas">
+    <button data-tela="t1" class="ativa"><span class="num">1</span>Visão executiva</button>
+    <button data-tela="t2"><span class="num">2</span>Indicadores de qualidade</button>
+    <button data-tela="t3"><span class="num">3</span>Financiamento</button>
+    <button data-tela="t4"><span class="num">4</span>Rede e unidades</button>
+    <button data-tela="t5"><span class="num">5</span>Busca ativa</button>
+  </nav>
+</div>
 
 <main>
   <div id="erro-carga" class="aviso alerta" hidden></div>
@@ -39,15 +53,15 @@
 
     <div class="bloco">
       <div class="bloco-topo">
-        <h2>Comparativo: % de equipes classificadas como Ótimo</h2>
-        <select id="sel-comp-ind"></select>
+        <h2>Comparativo: % de equipes classificadas como Ótimo <a class="ajuda" href="glossario.html#faixas">o que é?</a></h2>
+        <select id="sel-comp-ind" aria-label="Indicador"></select>
       </div>
       <div class="grafico baixo"><canvas id="g-comparativo"></canvas></div>
       <div class="fonte" id="fonte-comparativo"></div>
     </div>
 
     <div class="bloco">
-      <h2>Saúde bucal</h2>
+      <h2>Saúde bucal e agentes comunitários <a class="ajuda" href="glossario.html#esb">o que é?</a></h2>
       <div id="resumo-bucal"></div>
       <div class="fonte" id="fonte-bucal"></div>
     </div>
@@ -57,18 +71,19 @@
   <section class="tela" id="t2" hidden>
     <div class="bloco">
       <div class="bloco-topo">
-        <h2>Indicadores de qualidade</h2>
+        <h2>Indicadores de qualidade <a class="ajuda" href="glossario.html#indicadores">o que é?</a></h2>
         <div class="controles">
           <div class="alternar" id="alt-periodo">
             <button data-v="mensal" class="ativa">Mensal</button>
             <button data-v="quad">Quadrimestral</button>
           </div>
-          <select id="sel-competencia"></select>
+          <select id="sel-competencia" aria-label="Competência"></select>
         </div>
       </div>
 
       <div id="t2-mensal">
         <div class="grafico alto"><canvas id="g-distribuicao"></canvas></div>
+        <div class="dica-rolagem">↔ Arraste a tabela para o lado para ver todas as colunas.</div>
         <div class="tabela-rolagem"><table id="tab-distribuicao"></table></div>
         <div class="fonte" id="fonte-distribuicao"></div>
       </div>
@@ -76,12 +91,14 @@
       <div id="t2-quad" hidden>
         <div class="controles linha">
           <label>Tipo de equipe <select id="sel-tipo-equipe"></select></label>
+          <a class="ajuda" href="glossario.html#equipes">tipos de equipe</a>
         </div>
         <h3>Classificação final</h3>
+        <div class="dica-rolagem">↔ Arraste as tabelas para o lado para ver todas as colunas.</div>
         <div class="tabela-rolagem"><table id="tab-quad-final"></table></div>
         <h3>Qualidade — resultado por indicador</h3>
         <div class="tabela-rolagem"><table id="tab-quad-ind"></table></div>
-        <h3>Vínculo e acompanhamento territorial (CVAT) — por dimensão</h3>
+        <h3>Vínculo e acompanhamento territorial (CVAT) — por dimensão <a class="ajuda" href="glossario.html#cvat">o que é?</a></h3>
         <div class="tabela-rolagem"><table id="tab-quad-cvat"></table></div>
         <div class="fonte" id="fonte-quad"></div>
       </div>
@@ -91,7 +108,7 @@
       <div class="bloco-topo">
         <h2>Evolução mensal</h2>
         <div class="controles">
-          <select id="sel-evol-ind"></select>
+          <select id="sel-evol-ind" aria-label="Indicador"></select>
           <div class="alternar" id="alt-evol">
             <button data-v="pct" class="ativa">Percentual</button>
             <button data-v="qtd">Quantidade</button>
@@ -114,7 +131,7 @@
     <div class="cartoes" id="cartoes-fin"></div>
 
     <div class="bloco">
-      <h2>Pagamentos mensais do FNS — manutenção da Atenção Primária</h2>
+      <h2>Pagamentos mensais do FNS — manutenção da Atenção Primária <a class="ajuda" href="glossario.html#fns">o que é?</a></h2>
       <div id="aviso-pagamentos"></div>
       <div class="grafico" id="caixa-g-pagamentos"><canvas id="g-pagamentos"></canvas></div>
       <div class="fonte" id="fonte-pagamentos"></div>
@@ -122,13 +139,14 @@
 
     <div class="bloco">
       <h2>Detalhamento por ação (FNS)</h2>
+      <div class="dica-rolagem">↔ Arraste a tabela para o lado para ver todas as colunas.</div>
       <div class="tabela-rolagem"><table id="tab-acoes"></table></div>
       <div class="fonte" id="fonte-acoes"></div>
     </div>
 
     <div class="bloco separado">
-      <h2>Financiamento por parcela — Relatório APS</h2>
-      <p class="nota">Fonte diferente do FNS: os dois descrevem repasses à Atenção Primária com critérios distintos e não devem ser somados.</p>
+      <h2>Financiamento por parcela — Relatório APS <a class="ajuda" href="glossario.html#parcela">o que é?</a></h2>
+      <p class="nota">Fonte diferente do FNS: os dois descrevem repasses à Atenção Primária com recortes distintos e não devem ser somados.</p>
       <div class="grafico"><canvas id="g-parcelas"></canvas></div>
       <div class="tabela-rolagem"><table id="tab-planos"></table></div>
       <div class="fonte" id="fonte-parcelas"></div>
@@ -139,9 +157,10 @@
   <section class="tela" id="t4" hidden>
     <div class="bloco">
       <div class="bloco-topo">
-        <h2>Mapa da rede — centros de saúde (CNES)</h2>
+        <h2>Mapa da rede — centros de saúde <a class="ajuda" href="glossario.html#cnes">o que é?</a></h2>
         <span class="contagem" id="contagem-mapa"></span>
       </div>
+      <div id="aviso-coord"></div>
       <div id="mapa"></div>
       <div class="fonte" id="fonte-mapa"></div>
     </div>
@@ -154,8 +173,8 @@
     </div>
     <div class="bloco exemplo">
       <div class="faixa-exemplo">Dados de exemplo — requer acesso ao PEC</div>
-      <h2>Ranking de unidades (exemplo)</h2>
-      <p class="nota">Unidades e equipes fictícias. Nenhuma nota ou pendência deste bloco se refere a uma unidade real do mapa acima.</p>
+      <h2>Ranking de unidades (exemplo) <a class="ajuda" href="glossario.html#pec">o que é PEC?</a></h2>
+      <p class="nota">Unidades e equipes fictícias, ordenadas da melhor para a pior classificação. Nenhuma nota ou pendência deste bloco se refere a uma unidade real do mapa acima.</p>
       <div class="tabela-rolagem"><table id="tab-ranking"></table></div>
     </div>
   </section>
@@ -164,7 +183,7 @@
   <section class="tela" id="t5" hidden>
     <div class="bloco exemplo">
       <div class="faixa-exemplo">Dados de exemplo — requer acesso ao PEC. Pacientes, profissionais e microáreas são fictícios, em conformidade com a LGPD.</div>
-      <h2>Busca ativa nominal</h2>
+      <h2>Busca ativa nominal <a class="ajuda" href="glossario.html#busca-ativa">o que é?</a></h2>
       <div class="controles linha filtros">
         <label>Equipe <select id="f-equipe"></select></label>
         <label>Microárea <select id="f-micro"></select></label>
@@ -172,24 +191,34 @@
         <label>Linha de cuidado <select id="f-linha"></select></label>
       </div>
       <div class="duas-colunas">
-        <div class="tabela-rolagem limite"><table id="tab-busca"></table></div>
         <div>
-          <h3>Pendências por microárea</h3>
+          <div class="dica-rolagem">↔ Arraste a tabela para o lado para ver todas as colunas.</div>
+          <div class="tabela-rolagem limite"><table id="tab-busca"></table></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Pendências por microárea</h3>
           <table id="tab-micro"></table>
         </div>
       </div>
-      <p class="aviso">Em um contrato real, nos municípios que usam o e-SUS PEC, esta tela é destravada com acesso somente leitura ao banco PostgreSQL do PEC, autorizado pela prefeitura. Em capitais e municípios com prontuário próprio, o acesso é feito por integração com o sistema municipal.</p>
+      <p class="aviso" style="margin-top:1rem">Em um contrato real, nos municípios que usam o e-SUS PEC, esta tela é destravada com acesso somente leitura ao banco PostgreSQL do PEC, autorizado pela prefeitura. Em capitais e municípios com prontuário próprio, o acesso é feito por integração com o sistema municipal.</p>
     </div>
   </section>
 </main>
 
 <footer class="rodape">
-  <div id="rodape-texto">Painel de demonstração com dados públicos. Não é publicação oficial da prefeitura.</div>
-  <div id="rodape-fontes"></div>
+  <div>
+    <div class="logo" style="margin-bottom:.4rem">
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" rx="8" fill="#1D4ED8"/><path d="M8 16.5l4 4 10-11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-nome">Gerentivo</span>
+    </div>
+    <div id="rodape-texto">Painel de demonstração com dados públicos. Não é publicação oficial da prefeitura.</div>
+    <div id="rodape-fontes"></div>
+  </div>
+  <div><a href="glossario.html">Glossário de siglas e indicadores</a></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

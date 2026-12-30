@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossário — Painel APS | Gerentivo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=4">
+</head>
+<body>
+<div class="marca-barra">
+  <div class="marca-linha">
+    <a class="logo" href="./" id="logo-voltar" aria-label="Gerentivo — Painel APS">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" rx="8" fill="#1D4ED8"/><path d="M8 16.5l4 4 10-11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-nome">Gerentivo</span>
+      <span class="selo">Painel APS</span>
+    </a>
+    <div class="marca-acoes">
+      <a class="link-glossario" href="./" id="link-voltar">← Voltar ao painel</a>
+    </div>
+  </div>
+</div>
+
+<header class="faixa">
+  <div class="faixa-linha">
+    <div class="rotulo">Glossário</div>
+    <h1>Siglas, indicadores e como ler os números</h1>
+    <div class="sub">Explicações em linguagem simples para os termos usados no painel. As regras oficiais detalhadas estão nas portarias e notas técnicas do Ministério da Saúde.</div>
+  </div>
+</header>
+
+<main>
+  <div class="gl-busca">
+    <input type="search" id="gl-filtro" placeholder="Procure uma sigla ou palavra (ex.: eSF, cobertura, CVAT)" aria-label="Procurar no glossário">
+    <span class="contagem" id="gl-contagem"></span>
+  </div>
+  <nav class="gl-indice" id="gl-indice">
+    <a href="#ler">Como ler os números</a>
+    <a href="#g-sistemas">Sistemas e órgãos</a>
+    <a href="#g-equipes">Equipes e profissionais</a>
+    <a href="#g-indicadores">Indicadores e classificações</a>
+    <a href="#g-financiamento">Financiamento</a>
+    <a href="#g-painel">Termos do painel</a>
+  </nav>
+
+  <section class="bloco" id="ler">
+    <h2>Como ler os números (exemplo de Belo Horizonte, dez/2026)</h2>
+    <p class="nota">As fontes contam coisas diferentes, em datas diferentes. Por isso o mesmo município aparece com números de equipes que não batem entre si, e isso é esperado.</p>
+    <div class="tabela-rolagem">
+    <table>
+      <thead><tr><th>Número</th><th>O que é</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1.066</td><td>Todas as equipes cadastradas no SIAPS, de todos os tipos (eSF, eSB, eMulti, eCR, eAPP…).</td><td>SIAPS</td></tr>
+        <tr><td class="n">648</td><td>Dessas, as equipes de Saúde da Família (eSF) cadastradas.</td><td>SIAPS</td></tr>
+        <tr><td class="n">639</td><td>Equipes eSF e eAP avaliadas nos indicadores de qualidade no mês (out/2026). Nem toda equipe cadastrada entra na avaliação de um mês.</td><td>SIAPS — monitoramento</td></tr>
+        <tr><td class="n">637</td><td>Equipes eSF usadas no cálculo da cobertura da APS na competência set/2026.</td><td>Relatório APS</td></tr>
+        <tr><td class="n">154</td><td>Centros de saúde (unidades básicas) municipais ativos e que atendem pelo SUS.</td><td>CNES</td></tr>
+        <tr><td class="n">156</td><td>Estabelecimentos associados às equipes no SIAPS. O SIAPS usa critério próprio, diferente do filtro do CNES usado no painel.</td><td>SIAPS</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="nota" style="margin-top:.8rem">No financiamento acontece o mesmo: o total do FNS (repasses pagos no ano, por ação) e o total do Relatório APS (financiamento por parcela) usam recortes diferentes. O painel mostra os dois separados e eles não devem ser somados.</p>
+  </section>
+
+  <div id="gl-conteudo"></div>
+  <p class="sem-dados" id="gl-vazio" hidden>Nenhum termo encontrado. Tente outra palavra.</p>
+</main>
+
+<footer class="rodape">
+  <div>Glossário de apoio ao painel de demonstração da Gerentivo. As definições resumem normas e documentos públicos do Ministério da Saúde e podem mudar com novas portarias.</div>
+  <div><a href="./" id="link-voltar-2">Voltar ao painel</a></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  // Cada termo: [âncora, sigla, nome por extenso, explicação, onde aparece no painel]
+  const GRUPOS = [
+    { id: "g-sistemas", titulo: "Sistemas e órgãos", itens: [
+      ["aps", "APS", "Atenção Primária à Saúde", "É a porta de entrada do SUS: o cuidado feito nos centros de saúde e unidades básicas, perto de onde a pessoa mora, pelas equipes de Saúde da Família. Também é chamada de Atenção Básica.", "Todas as telas"],
+      ["sus", "SUS", "Sistema Único de Saúde", "Sistema público de saúde do Brasil, financiado pela União, estados e municípios. A APS é responsabilidade principal do município, com cofinanciamento federal.", ""],
+      ["saps", "SAPS", "Secretaria de Atenção Primária à Saúde", "Área do Ministério da Saúde responsável pela APS. Publica as notas técnicas, os painéis do SIAPS e o Relatório APS.", ""],
+      ["esus", "e-SUS APS", "Estratégia e-SUS Atenção Primária", "Conjunto de sistemas do Ministério da Saúde para registrar o que acontece na APS. Inclui o PEC (prontuário eletrônico) e as fichas de coleta simplificada. Os dados registrados seguem para o SIAPS.", ""],
+      ["pec", "PEC", "Prontuário Eletrônico do Cidadão", "Prontuário eletrônico gratuito do e-SUS APS, instalado pelo município (banco de dados PostgreSQL). Guarda os atendimentos de cada paciente. É dele que saem, num contrato real, as listas nominais de busca ativa e o desempenho por unidade e equipe.", "Telas 4 e 5 (blocos de exemplo)"],
+      ["siaps", "SIAPS", "Sistema de Informação para a Atenção Primária à Saúde", "Base nacional que recebe os dados da APS de todos os municípios. Substituiu o antigo SISAB. Os painéis públicos do SIAPS mostram as equipes e a classificação delas nos indicadores.", "Telas 1 e 2"],
+      ["sisab", "SISAB", "Sistema de Informação em Saúde para a Atenção Básica", "Sistema nacional anterior ao SIAPS. Ainda aparece em documentos e relatórios antigos.", ""],
+      ["cnes", "CNES", "Cadastro Nacional de Estabelecimentos de Saúde", "Cadastro oficial de todas as unidades de saúde do país, com endereço, coordenadas, tipo de unidade e horário. O painel usa as unidades do tipo 2 (Centro de Saúde/Unidade Básica), ativas, da esfera municipal e com atendimento SUS. Os dados são preenchidos pelo próprio município, por isso podem ter erros, como coordenadas trocadas.", "Telas 1 e 4"],
+      ["ibge", "Código IBGE", "Código do município no IBGE", "Número que identifica cada município. Tem 7 dígitos (o último é dígito verificador); os sistemas da saúde costumam usar só os 6 primeiros. Belo Horizonte: 310620 / 3106200.", "Endereço do painel (?ibge=)"],
+      ["fns", "FNS", "Fundo Nacional de Saúde", "Órgão do Ministério da Saúde que faz os repasses federais para estados e municípios. A consulta pública do FNS mostra cada repasse, por bloco, grupo e ação.", "Telas 1 e 3"],
+      ["fms", "FMS", "Fundo Municipal de Saúde", "Conta do município, com CNPJ próprio, que recebe os repasses do FNS e de onde saem os gastos com saúde.", "Tela 3"],
+      ["fundo-a-fundo", "Fundo a fundo", "Transferência fundo a fundo", "Repasse direto do FNS para o fundo municipal ou estadual, sem convênio. É a forma usada para o custeio da APS.", "Tela 3"],
+      ["relatorio-aps", "Relatório APS", "Relatório público da Atenção Primária", "Sistema público do Ministério da Saúde com cobertura da APS, número de equipes, agentes comunitários e financiamento por parcela, por município.", "Telas 1 e 3"],
+      ["egestor", "e-Gestor", "Portal do gestor da APS", "Portal de acesso restrito do Ministério da Saúde para gestores municipais. Tem informações que não estão nos painéis públicos.", ""],
+      ["lgpd", "LGPD", "Lei Geral de Proteção de Dados (Lei 13.709/2018)", "Lei que regula o uso de dados pessoais. Dados de saúde são dados pessoais sensíveis. Por isso o painel de demonstração não mostra nenhum paciente real: as listas nominais só existem num contrato, com acesso autorizado pela prefeitura e termo de tratamento de dados.", "Tela 5"],
+    ]},
+    { id: "g-equipes", titulo: "Equipes e profissionais", itens: [
+      ["equipes", "Equipe", "Equipe de saúde", "Grupo de profissionais cadastrado no CNES e responsável por uma população. O tipo da equipe define o que ela faz e como é financiada.", "Telas 1 e 2"],
+      ["esf", "eSF", "Equipe de Saúde da Família", "Equipe principal da APS, com médico, enfermeiro, técnico ou auxiliar de enfermagem e agentes comunitários de saúde, responsável pela população de um território.", "Telas 1 e 2"],
+      ["eap", "eAP", "Equipe de Atenção Primária", "Equipe menor que a eSF, com médico e enfermeiro, nas modalidades de 20 ou 30 horas semanais.", "Telas 1 e 2"],
+      ["esb", "eSB", "Equipe de Saúde Bucal", "Cirurgião-dentista com técnico ou auxiliar de saúde bucal. O painel separa as equipes por carga horária (40h, 30h e 20h).", "Tela 1"],
+      ["emulti", "eMulti", "Equipe Multiprofissional na APS", "Equipe com outros profissionais (como fisioterapeuta, nutricionista, psicólogo e assistente social) que apoia as equipes de Saúde da Família. Substituiu o antigo NASF.", "Tela 1"],
+      ["ecr", "eCR", "Equipe de Consultório na Rua", "Equipe que atende a população em situação de rua.", "Tela 1"],
+      ["eapp", "eAPP", "Equipe de Atenção Primária Prisional", "Equipe que atende pessoas privadas de liberdade, dentro das unidades prisionais.", "Tela 1"],
+      ["esfr", "eSFR", "Equipe de Saúde da Família Ribeirinha", "Equipe de Saúde da Família para populações ribeirinhas, principalmente na região amazônica.", ""],
+      ["acs", "ACS", "Agente Comunitário de Saúde", "Profissional que mora no território, cadastra as famílias e faz visitas domiciliares. Cada ACS cuida de uma microárea. A cobertura de ACS é a parcela da população acompanhada por agentes.", "Telas 1 e 5"],
+      ["ubs", "UBS / Centro de Saúde", "Unidade Básica de Saúde", "Local onde as equipes da APS atendem. Em Belo Horizonte, as unidades se chamam Centros de Saúde.", "Tela 4"],
+      ["microarea", "Microárea", "Microárea do território", "Parte do território de uma equipe sob responsabilidade de um agente comunitário de saúde.", "Tela 5"],
+    ]},
+    { id: "g-indicadores", titulo: "Indicadores e classificações", itens: [
+      ["cobertura", "Cobertura da APS", "Percentual da população coberta", "Calculada pelo Ministério da Saúde a partir da capacidade de atendimento das equipes dividida pela população do município. Em Belo Horizonte, set/2026: 2.232.734 ÷ 2.415.872 = 92,4%. Um valor acima de 100% ou que muda muito de um mês para o outro indica erro na fonte.", "Tela 1"],
+      ["cobertura-bucal", "Cobertura de saúde bucal", "Percentual da população coberta por equipes de saúde bucal", "Mesma lógica da cobertura da APS, considerando as equipes de saúde bucal. O painel usa a cobertura de saúde bucal na APS informada pelo Relatório APS.", "Tela 1"],
+      ["competencia", "Competência", "Mês de referência do dado", "Mês a que o número se refere, escrito como AAAAMM (ex.: 202609 = setembro de 2026). Não é o mês em que foi publicado: as fontes demoram algumas semanas para fechar cada mês.", "Todas as telas"],
+      ["quadrimestre", "Quadrimestre", "Período de quatro meses", "A avaliação oficial das equipes é feita por quadrimestre: Q1 (janeiro a abril), Q2 (maio a agosto) e Q3 (setembro a dezembro). 2026Q2 = maio a agosto de 2026.", "Tela 2"],
+      ["monitoramento", "Monitoramento mensal", "Acompanhamento mês a mês", "Prévia mensal da classificação das equipes publicada pelo SIAPS. Serve para acompanhar a tendência antes do fechamento do quadrimestre.", "Telas 1 e 2"],
+      ["faixas", "Ótimo · Bom · Suficiente · Regular", "Faixas de classificação das equipes", "Cada equipe recebe uma faixa em cada indicador, conforme as metas do Ministério da Saúde. Nos componentes de qualidade e de vínculo do cofinanciamento, o valor repassado depende da faixa: equipes em Regular recebem menos. O gráfico comparativo mostra o percentual de equipes em Ótimo no Brasil, na região, no estado e no município.", "Telas 1, 2 e 4"],
+      ["indicadores", "C1 a C7", "Os 7 indicadores de qualidade (eSF e eAP)", "C1 Mais Acesso (acesso da população às consultas da equipe); C2 Desenvolvimento Infantil (acompanhamento das crianças nos primeiros anos); C3 Gestação e Puerpério (pré-natal e pós-parto); C4 e C5 Diabetes e Hipertensão (acompanhamento dessas pessoas); C6 Pessoa Idosa; C7 Prevenção do Câncer (cuidado integral à saúde da mulher). As regras de cálculo de cada um estão nas notas técnicas do Ministério da Saúde.", "Tela 2"],
+      ["equipes-avaliadas", "Equipes avaliadas / válidas", "Equipes que entram no cálculo", "Número de equipes consideradas no indicador naquele período. É a soma das quatro faixas e serve de base para os percentuais.", "Tela 2"],
+      ["cvat", "CVAT", "Vínculo e acompanhamento territorial", "Componente do cofinanciamento que mede se a população está cadastrada e acompanhada pelas equipes. O painel mostra as dimensões Cadastro e Acompanhamento. É avaliado por quadrimestre e não deve ser somado ao componente de Qualidade.", "Tela 2"],
+      ["qualidade", "Componente de Qualidade", "Resultado nos indicadores", "Componente do cofinanciamento ligado ao desempenho das equipes nos indicadores de qualidade (C1 a C7 para eSF e eAP; há indicadores próprios para outros tipos de equipe).", "Tela 2"],
+      ["prioridades", "Indicadores prioritários", "Critério interno do painel", "Ordenação feita pelo painel para chamar atenção onde há mais equipes em Regular e Suficiente. Não é uma classificação oficial e não calcula valores financeiros.", "Tela 2"],
+    ]},
+    { id: "g-financiamento", titulo: "Financiamento", itens: [
+      ["cofinanciamento", "Cofinanciamento federal da APS", "Portaria GM/MS nº 3.493/2024 e alterações", "Regras de como a União repassa recursos para a APS dos municípios. Combina, entre outros, um componente fixo, o componente de vínculo e acompanhamento territorial e o componente de qualidade. A portaria de 2024 já foi alterada por portarias posteriores (por exemplo, em 2025 e 2026).", "Tela 3"],
+      ["pap", "PAP", "Piso da Atenção Primária à Saúde", "Nome do conjunto de recursos federais de custeio da APS transferidos aos municípios.", "Tela 3"],
+      ["parcela", "Parcela", "Repasse mensal", "Cada mês corresponde a uma parcela do financiamento (ex.: parcela 202601 = janeiro de 2026). O cálculo de cada parcela usa uma competência anterior do CNES, mostrada no Relatório APS.", "Tela 3"],
+      ["bloco", "Bloco de Manutenção × Estruturação", "Blocos de repasse do FNS", "Manutenção (custeio) paga o funcionamento do dia a dia, como equipes e programas. Estruturação (investimento) paga obras e equipamentos. O total de APS do painel usa só a manutenção; a estruturação aparece à parte.", "Tela 3"],
+      ["acao", "Ação", "Ação orçamentária do FNS", "Item específico de repasse dentro de um bloco e grupo, como \"Incentivo financeiro da APS — equipes de Saúde da Família\" ou \"Agentes comunitários de saúde\".", "Tela 3"],
+      ["liquido", "Valor líquido", "Valor total menos descontos", "Quanto efetivamente foi repassado depois de descontos e ajustes.", "Tela 3"],
+      ["plano", "Plano orçamentário", "Subdivisão do financiamento no Relatório APS", "Detalha cada parcela por destino (por exemplo, equipes de Saúde da Família, saúde bucal, ACS), com valores de custeio e de implantação.", "Tela 3"],
+    ]},
+    { id: "g-painel", titulo: "Termos do painel", itens: [
+      ["busca-ativa", "Busca ativa", "Procurar quem está com o cuidado em atraso", "Lista de pessoas que precisam de atendimento (gestante sem consulta, criança com vacina atrasada, hipertenso sem medir a pressão) para a equipe e o ACS irem atrás antes do fechamento do quadrimestre. Na demonstração, a lista é fictícia.", "Tela 5"],
+      ["linha-cuidado", "Linha de cuidado", "Grupo de pessoas com cuidado parecido", "Agrupamento usado nas listas: gestantes, hipertensos, diabéticos e crianças.", "Tela 5"],
+      ["descarte", "Competência descartada", "Dado inconsistente na fonte", "Quando a fonte publica um número claramente errado (ex.: cobertura de 184,99% em out/2026 para Belo Horizonte), o painel não usa aquele mês e informa o descarte no rodapé.", "Rodapé"],
+      ["coordenada", "Coordenada divergente", "Erro de localização no CNES", "Unidade cuja coordenada cadastrada fica muito longe de todas as outras. O painel mantém o dado como está na fonte, marca em vermelho e não usa esse ponto para enquadrar o mapa.", "Tela 4"],
+      ["exemplo", "Dados de exemplo", "Dados fictícios", "Blocos com faixa amarela usam unidades (\"UBS A\"), equipes, ACS e pacientes inventados. Mostram o que o painel entrega quando há acesso ao PEC do município.", "Telas 4 e 5"],
+    ]},
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  const alvo = document.getElementById("gl-conteudo");
+  alvo.innerHTML = GRUPOS.map((g) => `<section class="gl-grupo" id="${g.id}"><h2>${esc(g.titulo)}</h2><div class="gl-itens">` +
+    g.itens.map(([id, sigla, nome, txt, onde]) => `<article class="gl-item" id="${id}" data-busca="${esc((sigla + " " + nome + " " + txt).toLowerCase())}">
+      <div class="gl-sigla">${esc(sigla)}</div><div class="gl-nome">${esc(nome)}</div><p>${esc(txt)}</p>${onde ? `<div class="onde">No painel: ${esc(onde)}</div>` : ""}</article>`).join("") +
+    `</div></section>`).join("");
+
+  const total = GRUPOS.reduce((a, g) => a + g.itens.length, 0);
+  const cont = document.getElementById("gl-contagem");
+  cont.textContent = `${total} termos`;
+  document.getElementById("gl-filtro").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll(".gl-item").forEach((el) => { const ok = !q || el.dataset.busca.includes(q); el.hidden = !ok; if (ok) n++; });
+    document.querySelectorAll(".gl-grupo").forEach((g) => { g.hidden = ![...g.querySelectorAll(".gl-item")].some((el) => !el.hidden); });
+    document.getElementById("ler").hidden = !!q;
+    document.getElementById("gl-vazio").hidden = n > 0;
+    cont.textContent = q ? `${n} de ${total} termos` : `${total} termos`;
+  });
+
+  // volta para o mesmo município
+  const ibge = new URLSearchParams(location.search).get("ibge");
+  if (ibge && /^\d{6,7}$/.test(ibge)) ["logo-voltar", "link-voltar", "link-voltar-2"].forEach((id) => { document.getElementById(id).href = "./?ibge=" + ibge; });
+  if (location.hash) { const el = document.querySelector(location.hash); if (el) setTimeout(() => el.scrollIntoView(), 50); }
+})();
+</script>
+</body>
+</html>

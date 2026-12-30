@@ -156,6 +156,15 @@ def sem_acento(v):
     return "".join(c for c in unicodedata.normalize("NFD", str(v or "").upper().strip()) if unicodedata.category(c) != "Mn")
 
 
+def ibge7_de(ibge6):
+    """Dígito verificador do código IBGE de município (pesos 1,2,1,2,1,2; soma dos algarismos)."""
+    soma = 0
+    for i, ch in enumerate(ibge6):
+        p = int(ch) * (1 if i % 2 == 0 else 2)
+        soma += p // 10 + p % 10
+    return ibge6 + str((10 - soma % 10) % 10)
+
+
 def nova_fonte():
     return {"status": "pendente", "coletado_em": None, "urls": [], "avisos": []}
 
@@ -727,7 +736,7 @@ def processar(ibge_in, ano, args):
     siaps.pop("nome_municipio", None)
     dados = {
         "schema_versao": SCHEMA_VERSAO,
-        "municipio": {"ibge6": ibge6, "ibge7": ibge_in if len(ibge_in) == 7 else None, "nome": nome,
+        "municipio": {"ibge6": ibge6, "ibge7": ibge_in if len(ibge_in) == 7 else ibge7_de(ibge6), "nome": nome,
                       "uf": uf, "coUf": co_uf, "regiao": regiao},
         "metadados": {"gerado_em": agora_iso(), "fontes": fontes, "descartes": descartes,
                       "responsavel": "Gilmar Sousa — Gerentivo Tecnologia",

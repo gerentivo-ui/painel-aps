@@ -3,7 +3,9 @@
   "use strict";
 
   const CLASSES = ["Ótimo", "Bom", "Suficiente", "Regular"];
-  const CORES = { "Ótimo": "#1b7f5b", "Bom": "#5aa469", "Suficiente": "#e0a526", "Regular": "#c8553d" };
+  const CORES = { "Ótimo": "#15803D", "Bom": "#4ADE80", "Suficiente": "#F59E0B", "Regular": "#B91C1C" };
+  const AZUL = "#1D4ED8", AZUL_CLARO = "#93C5FD", AZUL_NOITE = "#1E3A8A";
+  const estreito = () => window.matchMedia("(max-width: 760px)").matches;
   const NIVEL_ROTULO = { BRASIL: "Brasil", REGIAO: "Região", ESTADO: "Estado", MUNICIPIO: "Município" };
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const SEM = '<div class="sem-dados">sem dados disponíveis</div>';
@@ -34,9 +36,9 @@
     const f = (D.metadados.fontes || {})[chave] || {};
     const nomes = { cnes: "CNES (Ministério da Saúde)", siaps: "SIAPS — painéis públicos", relatorio_aps: "Relatório APS (Ministério da Saúde)", fns: "Fundo Nacional de Saúde — consulta detalhada" };
     let s = `Fonte: ${nomes[chave]}${extra ? " · " + extra : ""} · coletado em ${dataBR(f.coletado_em)}`;
-    if (f.status === "cache") s += " (cópia salva — a API não respondeu nesta atualização)";
-    if (f.status === "anterior") s += " (último dado válido — a fonte não respondeu nesta atualização)";
-    if (f.status === "parcial") s += " · algumas consultas falharam";
+    if (f.status === "cache") s = s.replace(/ · coletado em .*$/, ` · base do CNES consultada em ${dataBR(f.coletado_em)}`);
+    if (f.status === "anterior") s += " (última atualização disponível)";
+    if (f.status === "parcial") s += " · parte das consultas será refeita na próxima atualização";
     return s;
   }
 
@@ -56,8 +58,9 @@
 
   // ---------- carga
   async function iniciar() {
-    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-    Chart.defaults.color = "#5b6576";
+    Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+    Chart.defaults.color = "#475569";
+    Chart.defaults.borderColor = "#E2E8F0";
     let indice = { municipios: [] };
     try { indice = await (await fetch("dados/index.json", { cache: "no-cache" })).json(); } catch (e) { /* sem índice */ }
     const params = new URLSearchParams(location.search);
@@ -76,6 +79,10 @@
       return erro(`Não foi possível carregar os dados do município ${esc(ibge)}.`);
     }
     montarCabecalho();
+    document.querySelectorAll('a[href^="glossario.html"]').forEach((el) => {
+      const [base, ancora] = el.getAttribute("href").split("#");
+      el.href = `${base}?ibge=${D.municipio.ibge6}${ancora ? "#" + ancora : ""}`;
+    });
     tela1(); tela2(); tela3(); tela5();
     ligarAbas();
     const aba = (location.hash || "").replace("#", "");
@@ -112,6 +119,12 @@
   const titulo = (s) => s ? s.charAt(0) + s.slice(1).toLowerCase() : "—";
   const nomeProprio = (s) => !s ? "—" : s.toLowerCase().replace(/(^|[\s\-\/(])(\S)/g, (a, p, l) => p + l.toUpperCase())
     .replace(/ (De|Da|Do|Das|Dos|E|Em) /g, (a) => a.toLowerCase());
+  const nomeCurto = (l) => {
+    const n = nomeProprio(l.unidade);
+    if (l.nivel === "ESTADO") return D.municipio.uf || n;
+    if (l.nivel === "REGIAO") return n;
+    return n.length > 16 ? n.slice(0, 15) + "…" : n;
+  };
   const lastAps = () => { const a = D.cobertura?.aps || []; return a.length ? a[a.length - 1] : null; };
 
   // ---------- Tela 1
@@ -144,8 +157,15 @@
       const linhas = ordem.map((n) => x.linhas.find((l) => l.nivel === n)).filter(Boolean);
       grafico("g-comparativo", {
         type: "bar",
-        data: { labels: linhas.map((l) => `${NIVEL_ROTULO[l.nivel]} — ${nomeProprio(l.unidade)}: ${pct(l.percentual)}`), datasets: [{ data: linhas.map((l) => l.percentual), backgroundColor: linhas.map((l) => l.nivel === "MUNICIPIO" ? "#1f5f9e" : "#a9bdd3"), borderRadius: 4 }] },
-        options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => pct(c.raw) } } }, scales: { x: { beginAtZero: true, ticks: { callback: (v) => v + "%" } } } },
+        data: {
+          labels: linhas.map((l) => estreito()
+            ? [nomeCurto(l), pct(l.percentual)]
+            : `${NIVEL_ROTULO[l.nivel]} — ${nomeProprio(l.unidade)}: ${pct(l.percentual)}`),
+          datasets: [{ data: linhas.map((l) => l.percentual), backgroundColor: linhas.map((l) => l.nivel === "MUNICIPIO" ? AZUL : AZUL_CLARO), borderRadius: 6, maxBarThickness: 34 }],
+        },
+        options: { indexAxis: "y", maintainAspectRatio: false, layout: { padding: { left: 4, right: 8 } },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { title: (c) => `${NIVEL_ROTULO[linhas[c[0].dataIndex].nivel]} — ${nomeProprio(linhas[c[0].dataIndex].unidade)}`, label: (c) => pct(c.raw) } } },
+          scales: { x: { beginAtZero: true, ticks: { callback: (v) => v + "%" } }, y: { ticks: { font: { size: estreito() ? 11 : 12 }, autoSkip: false } } } },
       });
       $("#fonte-comparativo").textContent = fonteTxt("siaps", `monitoramento ${comp(x.competencia)} · % de equipes classificadas como Ótimo`);
     };
@@ -270,7 +290,7 @@
     const m = fns.manutencao_aps;
     $("#cartoes-fin").innerHTML = [
       { rot: `FNS — manutenção da APS em ${fin.ano}`, val: m ? brl(m.valor_liquido) : "—", det: m ? `${nf(m.quantidade_acoes)} ações · desconto ${brl(m.valor_desconto)}` : "sem dados disponíveis" },
-      { rot: "Fundo Municipal de Saúde", val: fns.entidade ? esc(nomeProprio(fns.entidade.nome)) : "—", det: fns.entidade ? `CNPJ ${fns.entidade.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}` : "" },
+      { rot: "Fundo Municipal de Saúde", val: fns.entidade ? esc(nomeProprio(fns.entidade.nome).replace(/\bSaude\b/g, "Saúde")) : "—", det: fns.entidade ? `CNPJ ${fns.entidade.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}` : "" },
       { rot: `Relatório APS — parcelas ${fin.ano}`, val: rel.total_ano != null ? brl(rel.total_ano) : "—", det: `${nf((rel.parcelas || []).length)} parcelas · fonte separada do FNS` },
     ].map((k) => `<div class="cartao"><div class="rot">${k.rot}</div><div class="val" style="font-size:1.25rem">${k.val}</div><div class="det">${k.det}</div></div>`).join("");
 
@@ -283,7 +303,7 @@
     if (pm.some((p) => p.valor_liquido != null)) {
       grafico("g-pagamentos", {
         type: "bar",
-        data: { labels: pm.map((p) => comp(p.mes)), datasets: [{ label: "Valor líquido", data: pm.map((p) => p.valor_liquido), backgroundColor: "#1f5f9e", borderRadius: 4 }] },
+        data: { labels: pm.map((p) => comp(p.mes)), datasets: [{ label: "Valor líquido", data: pm.map((p) => p.valor_liquido), backgroundColor: AZUL, borderRadius: 6 }] },
         options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => brl(x.raw) + ` · ${pm[x.dataIndex].quantidade_registros} registros` } } }, scales: { y: { ticks: { callback: (v) => "R$ " + nf(v / 1e6, 0) + " mi" } } } },
       });
     } else $("#caixa-g-pagamentos").innerHTML = SEM;
@@ -297,7 +317,7 @@
     if (parc.length) {
       grafico("g-parcelas", {
         type: "bar",
-        data: { labels: parc.map((p) => "Parcela " + comp(p.parcela)), datasets: [{ data: parc.map((p) => p.total), backgroundColor: "#7a93ad", borderRadius: 4 }] },
+        data: { labels: parc.map((p) => "Parcela " + comp(p.parcela)), datasets: [{ data: parc.map((p) => p.total), backgroundColor: AZUL_NOITE, borderRadius: 6 }] },
         options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => brl(x.raw) } } }, scales: { y: { ticks: { callback: (v) => "R$ " + nf(v / 1e6, 0) + " mi" } } } },
       });
     } else $("#g-parcelas").parentElement.innerHTML = SEM;
@@ -312,22 +332,46 @@
     $("#fonte-parcelas").textContent = fonteTxt("relatorio_aps", `financiamento por parcela ${fin.ano}`);
   }
 
+  // Unidade cuja vizinha mais próxima está muito longe (provável erro de coordenada no cadastro)
+  function outliers(lista) {
+    const fora = new Set();
+    if (lista.length < 4) return fora;
+    const r = Math.PI / 180;
+    const km = (a, b) => { const dl = (b.latitude - a.latitude) * r, dn = (b.longitude - a.longitude) * r;
+      const h = Math.sin(dl / 2) ** 2 + Math.cos(a.latitude * r) * Math.cos(b.latitude * r) * Math.sin(dn / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+    const vizinho = lista.map((u, i) => Math.min(...lista.map((v, k) => k === i ? Infinity : km(u, v))));
+    const ord = vizinho.slice().sort((a, b) => a - b), mediana = ord[ord.length >> 1];
+    const limite = Math.max(5, mediana * 5);
+    lista.forEach((u, i) => { if (vizinho[i] > limite) fora.add(u.cnes); });
+    return fora;
+  }
+
   // ---------- Tela 4
   function tela4() {
     const c = D.cnes || {};
     const us = c.unidades || [];
     $("#contagem-mapa").textContent = us.length ? `${nf(us.length)} centros de saúde${c.unidades_sem_coordenadas ? ` · ${nf(c.unidades_sem_coordenadas)} sem coordenadas (só na lista)` : ""}` : "";
     $("#fonte-mapa").textContent = fonteTxt("cnes", c.criterio ? `critério: ${c.criterio}` : "");
+    const comCoord = us.filter((u) => u.latitude != null && u.longitude != null);
+    const foraDoPadrao = outliers(comCoord);
+    $("#aviso-coord").innerHTML = foraDoPadrao.size
+      ? `<p class="aviso" style="margin-bottom:.7rem">${foraDoPadrao.size === 1 ? "1 unidade tem" : foraDoPadrao.size + " unidades têm"} coordenada no CNES muito distante de todas as outras unidades (marcador vermelho), o que indica provável erro de cadastro na fonte. O mapa abre enquadrando as demais; a unidade continua na lista, com o aviso “coordenada divergente no CNES”.</p>`
+      : "";
     if (!mapa && us.length) {
       mapa = L.map("mapa", { scrollWheelZoom: false });
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(mapa);
       camadaMapa = L.featureGroup().addTo(mapa);
-      us.filter((u) => u.latitude != null && u.longitude != null).forEach((u) => {
-        L.circleMarker([u.latitude, u.longitude], { radius: 6, color: "#1f5f9e", weight: 1, fillColor: "#1f5f9e", fillOpacity: .75 })
-          .bindPopup(`<strong>${esc(u.nome)}</strong><br>CNES ${esc(u.cnes)}<br>${esc(u.logradouro)}, ${esc(u.numero)} — ${esc(u.bairro)}<br><small>${esc(u.turno)}</small>`)
+      const limites = [];
+      comCoord.forEach((u) => {
+        const fora = foraDoPadrao.has(u.cnes);
+        const cor = fora ? "#B91C1C" : AZUL;
+        L.circleMarker([u.latitude, u.longitude], { radius: 7, color: "#FFFFFF", weight: 1.5, fillColor: cor, fillOpacity: .9 })
+          .bindPopup(`<strong>${esc(u.nome)}</strong><br>CNES ${esc(u.cnes)}<br>${esc(u.logradouro)}, ${esc(u.numero)} — ${esc(u.bairro)}<br><small>${esc(u.turno)}</small>${fora ? '<br><span class="alerta-coord">Coordenada divergente no CNES</span>' : ""}`)
           .addTo(camadaMapa);
+        if (!fora) limites.push([u.latitude, u.longitude]);
       });
-      if (camadaMapa.getLayers().length) mapa.fitBounds(camadaMapa.getBounds().pad(0.05));
+      if (limites.length === 1) mapa.setView(limites[0], 14);
+      else if (limites.length) mapa.fitBounds(L.latLngBounds(limites).pad(0.08));
     } else if (!us.length) $("#mapa").innerHTML = SEM;
     setTimeout(() => mapa && mapa.invalidateSize(), 50);
 
@@ -335,14 +379,16 @@
       const f = (filtro || "").toLowerCase();
       tabela("tab-unidades", ["Unidade", "CNES", "Endereço", "Bairro", "Turno"],
         us.filter((u) => !f || [u.nome, u.bairro, u.cnes].join(" ").toLowerCase().includes(f))
-          .map((u) => [esc(u.nome), esc(u.cnes), `${esc(u.logradouro)}, ${esc(u.numero)}${u.latitude == null ? " <small>(sem coordenada)</small>" : ""}`, esc(u.bairro), esc(u.turno)]));
+          .map((u) => [esc(u.nome), esc(u.cnes), `${esc(u.logradouro)}, ${esc(u.numero)}${u.latitude == null ? " <small>(sem coordenada)</small>" : ""}${foraDoPadrao.has(u.cnes) ? ' <span class="alerta-coord">· coordenada divergente no CNES</span>' : ""}`, esc(u.bairro), esc(u.turno)]));
     };
     $("#busca-unidade").oninput = (e) => lista(e.target.value);
     lista("");
 
-    const rk = (D.exemplos || {}).ranking_unidades || [];
-    tabela("tab-ranking", ["Unidade (fictícia)", "Equipe (fictícia)", "Indicador", "Classificação", "Pendências"],
-      rk.map((r) => [esc(r.nome), esc(r.equipe), esc(r.indicador), `<span class="etq ${esc(r.classificacao)}">${esc(r.classificacao)}</span>`, nf(r.pendencias)]), [4]);
+    const ordemClasse = { "Ótimo": 0, "Bom": 1, "Suficiente": 2, "Regular": 3 };
+    const rk = ((D.exemplos || {}).ranking_unidades || []).slice()
+      .sort((a, b) => (ordemClasse[a.classificacao] - ordemClasse[b.classificacao]) || (a.pendencias - b.pendencias) || a.nome.localeCompare(b.nome));
+    tabela("tab-ranking", ["#", "Unidade (fictícia)", "Equipe (fictícia)", "Indicador", "Classificação", "Pendências"],
+      rk.map((r, i) => [i + 1, esc(r.nome), esc(r.equipe), esc(r.indicador), `<span class="etq ${esc(r.classificacao)}">${esc(r.classificacao)}</span>`, nf(r.pendencias)]), [0, 5]);
   }
 
   // ---------- Tela 5
