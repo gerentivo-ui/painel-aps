@@ -1,0 +1,15 @@
+name: Sonda das APIs
+on:
+  workflow_dispatch:
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Testar acesso às fontes públicas
+        run: |
+          testar() { echo "== $1"; curl -s -o /tmp/r -w "HTTP %{http_code} | %{time_total}s | %{size_download} bytes\n" -m 120 -H "Accept: application/json" "$2" || echo "falhou (curl $?)"; head -c 200 /tmp/r; echo; }
+          testar CNES "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?codigo_municipio=310620&codigo_tipo_unidade=2&status=1&limit=20&offset=0"
+          testar SIAPS "https://apisiaps.saude.gov.br/api/public/filtros/competencias"
+          testar RELATORIO_APS "https://relatorioaps-prd.saude.gov.br/cobertura/aps?unidadeGeografica=MUNICIPIO&coUf=31&coMunicipio=310620&nuCompInicio=202609&nuCompFim=202609"
+          testar FNS "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades?page=1&count=50&ano=2026&tipoConsulta=2&estado=MG&municipio=310620"
