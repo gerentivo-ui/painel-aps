@@ -136,7 +136,9 @@
     const ref = D.cobertura?.competencia_referencia;
     const eap = a ? (a.eap30 || 0) + (a.eap20 || 0) : null;
     const cartoes = [
-      { rot: "Cobertura da APS", val: a ? pct(a.cobertura_pct, 2) : "—", det: `Relatório APS · ${comp(ref)}` },
+      { rot: "Cobertura da APS", val: a ? pct(a.cobertura_pct, 2) : "—", det: a && a.cobertura_pct > 100
+        ? `Acima de 100%: a capacidade das equipes (${nf(a.capacidade_equipe)} pessoas) supera a população (${nf(a.populacao)}) · ${comp(ref)}`
+        : `Relatório APS · ${comp(ref)}` },
       { rot: "Equipes de Saúde da Família", val: a ? nf(a.esf) : "—", det: a ? `eSF · mais ${nf(eap)} eAP · ${comp(ref)}` : "Relatório APS" },
       { rot: "Centros de saúde", val: c.total_centros_saude != null ? nf(c.total_centros_saude) : "—", det: "CNES · unidades básicas municipais ativas" },
       { rot: "Equipes cadastradas no SIAPS", val: s.total_equipes != null ? nf(s.total_equipes) : "—", det: s.equipes_por_tipo ? Object.entries(s.equipes_por_tipo).map(([k, v]) => `${k} ${nf(v)}`).join(" · ") : "SIAPS" },
