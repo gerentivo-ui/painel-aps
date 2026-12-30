@@ -151,6 +151,11 @@ def comp_aaaamm(v):
     return s[:6]
 
 
+def sem_acento(v):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(v or "").upper().strip()) if unicodedata.category(c) != "Mn")
+
+
 def nova_fonte():
     return {"status": "pendente", "coletado_em": None, "urls": [], "avisos": []}
 
@@ -527,9 +532,11 @@ def coletar_fns(ibge6, uf, ano, fonte):
         for a in acoes:
             bp = a.get("blocoPacto") or {}
             ga = a.get("grupoAcao") or {}
-            if str(bp.get("id")) == "11" and str(ga.get("id")) == "18":
+            # grupo pelo nome: o id do grupo "ATENÇÃO PRIMÁRIA" muda conforme o bloco (12 na manutenção, 18 na estruturação)
+            aps = sem_acento(ga.get("nome")) == "ATENCAO PRIMARIA"
+            if str(bp.get("id")) == "11" and aps:
                 estrut += dec(a.get("valorLiquido")) or Decimal("0")
-            if str(bp.get("id")) == "10" and str(ga.get("id")) == "18":
+            if str(bp.get("id")) == "10" and aps:
                 vl = dec(a.get("valorLiquido")) or Decimal("0")
                 soma += vl
                 sel.append({"id": a.get("id"), "descricao": a.get("descricao"),
@@ -577,7 +584,7 @@ def coletar_fns(ibge6, uf, ano, fonte):
             soma_mes = Decimal("0")
             n = 0
             for r in regs:
-                if str(r.get("codigoBloco")) == "10" and str(r.get("nomeComponente", "")).upper() == "ATENÇÃO PRIMÁRIA":
+                if str(r.get("codigoBloco")) == "10" and sem_acento(r.get("nomeComponente")) == "ATENCAO PRIMARIA":
                     am = (str(r.get("anoPagamento")), str(r.get("mesPagamento")))
                     if am[0] and am[0] != str(ano):
                         continue
