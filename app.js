@@ -279,9 +279,9 @@
   function prioridades() {
     const s = D.siaps || {};
     const linhas = ((s.distribuicao_mensal || {})[s.competencia_mensal] || []).filter((l) => l.total);
-    const ord = linhas.map((l) => ({ ind: l.indicador, p: ((l.valores[2] || 0) + (l.valores[3] || 0)) * 100 / l.total, reg: (l.valores[3] || 0) * 100 / l.total }))
-      .sort((a, b) => b.p - a.p);
-    $("#lista-prioridades").innerHTML = ord.length ? ord.map((x) => `<li><strong>${esc(x.ind)}</strong> — ${pct(x.p)} das equipes em Regular + Suficiente (${pct(x.reg)} em Regular)<span class="barra" style="width:${Math.round(x.p * 1.6)}px"></span></li>`).join("") : `<li>${SEM}</li>`;
+    const ord = linhas.map((l) => ({ ind: l.indicador, p: ((l.valores[2] || 0) + (l.valores[3] || 0)) * 100 / l.total, reg: (l.valores[3] || 0) * 100 / l.total, suf: (l.valores[2] || 0) * 100 / l.total }))
+      .sort((a, b) => (b.reg - a.reg) || (b.suf - a.suf));
+    $("#lista-prioridades").innerHTML = ord.length ? ord.map((x) => `<li><strong>${esc(x.ind)}</strong> — ${pct(x.reg)} das equipes em Regular · ${pct(x.suf)} em Suficiente<span class="barra" style="width:${Math.max(2, Math.round(x.reg * 1.6))}px"></span></li>`).join("") : `<li>${SEM}</li>`;
   }
 
   // ---------- Tela 3
