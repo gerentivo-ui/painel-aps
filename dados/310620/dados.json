@@ -9,7 +9,7 @@
   "regiao": "SUDESTE"
  },
  "metadados": {
-  "gerado_em": "2026-12-31T08:52:11-03:00",
+  "gerado_em": "2026-12-31T09:06:45-03:00",
   "fontes": {
    "cnes": {
     "status": "cache",
@@ -22,8 +22,8 @@
     ]
    },
    "siaps": {
-    "status": "ok",
-    "coletado_em": "2026-12-31T08:44:20-03:00",
+    "status": "parcial",
+    "coletado_em": "2026-12-31T08:55:41-03:00",
     "urls": [
      "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
      "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
@@ -33,11 +33,13 @@
      "https://apisiaps.saude.gov.br/api/public/paineis-analiticos/equipes-otimas (POST)",
      "https://apisiaps.saude.gov.br/api/public/componente/indicador-quadrimestre/filtro (POST, UF MG, 2026Q2)"
     ],
-    "avisos": []
+    "avisos": [
+     "estabelecimentos: ReadTimeout: HTTPSConnectionPool(host='apisiaps.saude.gov.br', port=443): Read timed out. (read timeout=150) em https://apisiaps.saude.gov.br/api/public/filtros/estabelecimentos"
+    ]
    },
    "relatorio_aps": {
     "status": "ok",
-    "coletado_em": "2026-12-31T08:51:49-03:00",
+    "coletado_em": "2026-12-31T09:06:33-03:00",
     "urls": [
      "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
      "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
@@ -48,7 +50,7 @@
    },
    "fns": {
     "status": "ok",
-    "coletado_em": "2026-12-31T08:52:03-03:00",
+    "coletado_em": "2026-12-31T09:06:40-03:00",
     "urls": [
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",
@@ -2566,7 +2568,16 @@
    "cobertura": 2334,
    "cobertura_pct": 55.55
   },
-  "saude_bucal_referencia": null
+  "saude_bucal_referencia": {
+   "competencia": "202609",
+   "esb40h": 284,
+   "esb30h": 0,
+   "esb20h": 2,
+   "esb_total": 286,
+   "cobertura_sf_pct": 41.28,
+   "cobertura_aps_pct": 41.35,
+   "populacao": 2415872
+  }
  },
  "siaps": {
   "total_equipes": 1066,
@@ -2577,7 +2588,7 @@
    "eCR": 10,
    "eAPP": 7
   },
-  "total_estabelecimentos": 156,
+  "total_estabelecimentos": null,
   "classificacoes": [
    "Ótimo",
    "Bom",
