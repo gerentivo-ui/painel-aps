@@ -730,6 +730,14 @@ def processar(ibge_in, ano, args):
                  {"entidade": None, "manutencao_aps": None, "acoes": [], "pagamentos_mensais": []})
     log(f"   {fontes['fns']['status']}: manutenção APS={fns['manutencao_aps'] and fns['manutencao_aps']['valor_liquido']}")
 
+    # Consulta parcial do SIAPS: campo que falhou nesta execução fica com o último valor válido
+    if anterior and fontes["siaps"]["status"] == "parcial":
+        ant_s = anterior.get("siaps") or {}
+        for campo in ("total_equipes", "equipes_por_tipo", "total_estabelecimentos"):
+            if siaps.get(campo) is None and ant_s.get(campo) is not None:
+                siaps[campo] = ant_s[campo]
+                fontes["siaps"]["avisos"].append(f"{campo}: mantido o valor da coleta anterior ({anterior['metadados'].get('gerado_em')}).")
+
     # Fonte que falhou: manter o último dado válido com a data original
     if anterior:
         ant_f = (anterior.get("metadados") or {}).get("fontes") or {}
