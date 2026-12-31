@@ -9,7 +9,7 @@
   "regiao": "SUDESTE"
  },
  "metadados": {
-  "gerado_em": "2026-12-30T14:54:05-03:00",
+  "gerado_em": "2026-12-31T08:52:44-03:00",
   "fontes": {
    "cnes": {
     "status": "cache",
@@ -23,7 +23,7 @@
    },
    "siaps": {
     "status": "ok",
-    "coletado_em": "2026-12-30T14:50:59-03:00",
+    "coletado_em": "2026-12-31T08:52:17-03:00",
     "urls": [
      "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
      "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
@@ -37,7 +37,7 @@
    },
    "relatorio_aps": {
     "status": "ok",
-    "coletado_em": "2026-12-30T14:53:48-03:00",
+    "coletado_em": "2026-12-31T08:52:29-03:00",
     "urls": [
      "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
      "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
@@ -48,7 +48,7 @@
    },
    "fns": {
     "status": "ok",
-    "coletado_em": "2026-12-30T14:54:02-03:00",
+    "coletado_em": "2026-12-31T08:52:40-03:00",
     "urls": [
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",
@@ -58,16 +58,6 @@
    }
   },
   "descartes": [
-   {
-    "fonte": "relatorio_aps",
-    "conjunto": "cobertura_aps",
-    "competencia": "202610",
-    "motivo": "Inconsistência identificada na fonte",
-    "valores_descartados": {
-     "cobertura_pct": 312.39,
-     "esf": 8
-    }
-   },
    {
     "fonte": "relatorio_aps",
     "conjunto": "saude_bucal",
@@ -147,7 +137,7 @@
   ]
  },
  "cobertura": {
-  "competencia_referencia": "202609",
+  "competencia_referencia": "202610",
   "aps": [
    {
     "competencia": "202501",
@@ -411,6 +401,19 @@
    },
    {
     "competencia": "202609",
+    "populacao": 8963,
+    "cobertura_pct": 156.19,
+    "esf": 4,
+    "eap30": 0,
+    "eap20": 0,
+    "esfr": 0,
+    "ecr": 0,
+    "eapp20": 0,
+    "eapp30": 0,
+    "capacidade_equipe": 14000
+   },
+   {
+    "competencia": "202610",
     "populacao": 8963,
     "cobertura_pct": 156.19,
     "esf": 4,
@@ -721,12 +724,6 @@
     "cobertura_pct": 89.81
    },
    {
-    "competencia": "202602",
-    "ativos": 14,
-    "cobertura": 14,
-    "cobertura_pct": 89.81
-   },
-   {
     "competencia": "202603",
     "ativos": 15,
     "cobertura": 15,
@@ -776,21 +773,12 @@
    }
   ],
   "acs_referencia": {
-   "competencia": "202609",
+   "competencia": "202610",
    "ativos": 16,
    "cobertura": 16,
    "cobertura_pct": 100
   },
-  "saude_bucal_referencia": {
-   "competencia": "202609",
-   "esb40h": 4,
-   "esb30h": 0,
-   "esb20h": 0,
-   "esb_total": 4,
-   "cobertura_sf_pct": 100,
-   "cobertura_aps_pct": 100,
-   "populacao": 8963
-  }
+  "saude_bucal_referencia": null
  },
  "siaps": {
   "total_equipes": 9,
@@ -4682,7 +4670,7 @@
     }
    ],
    "fonte_total": "tipoRelatorio=AGRUPADO, soma de agrupamentos[].total",
-   "data_referencia": "30/12/2026"
+   "data_referencia": "31/12/2026"
   }
  },
  "exemplos": {
