@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossário — Painel APS | Gerentivo</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 <div class="marca-barra">
@@ -44,8 +44,9 @@
   </nav>
 
   <section class="bloco" id="ler">
-    <h2>Como ler os números (exemplo de Belo Horizonte, dez/2026)</h2>
+    <h2>Como ler os números (dados coletados em dez/2026)</h2>
     <p class="nota">As fontes contam coisas diferentes, em datas diferentes. Por isso o mesmo município aparece com números de equipes que não batem entre si, e isso é esperado.</p>
+    <h3>Capital: Belo Horizonte/MG</h3>
     <div class="tabela-rolagem">
     <table>
       <thead><tr><th>Número</th><th>O que é</th><th>Fonte</th></tr></thead>
@@ -53,9 +54,21 @@
         <tr><td class="n">1.066</td><td>Todas as equipes cadastradas no SIAPS, de todos os tipos (eSF, eSB, eMulti, eCR, eAPP…).</td><td>SIAPS</td></tr>
         <tr><td class="n">648</td><td>Dessas, as equipes de Saúde da Família (eSF) cadastradas.</td><td>SIAPS</td></tr>
         <tr><td class="n">639</td><td>Equipes eSF e eAP avaliadas nos indicadores de qualidade no mês (out/2026). Nem toda equipe cadastrada entra na avaliação de um mês.</td><td>SIAPS — monitoramento</td></tr>
-        <tr><td class="n">637</td><td>Equipes eSF usadas no cálculo da cobertura da APS na competência set/2026.</td><td>Relatório APS</td></tr>
+        <tr><td class="n">638</td><td>Equipes eSF usadas no cálculo da cobertura da APS na competência out/2026 (637 em set/2026).</td><td>Relatório APS</td></tr>
         <tr><td class="n">154</td><td>Centros de saúde (unidades básicas) municipais ativos e que atendem pelo SUS.</td><td>CNES</td></tr>
         <tr><td class="n">156</td><td>Estabelecimentos associados às equipes no SIAPS. O SIAPS usa critério próprio, diferente do filtro do CNES usado no painel.</td><td>SIAPS</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Município pequeno: Lontra/MG (8.963 habitantes)</h3>
+    <div class="tabela-rolagem">
+    <table>
+      <thead><tr><th>Número</th><th>O que é</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td class="n">9</td><td>Equipes cadastradas no SIAPS: 4 eSF, 4 eSB e 1 eMulti.</td><td>SIAPS</td></tr>
+        <tr><td class="n">4</td><td>Equipes eSF avaliadas em cada um dos 7 indicadores. Com poucas equipes, cada uma pesa 25% no gráfico.</td><td>SIAPS — monitoramento</td></tr>
+        <tr><td class="n">156,19%</td><td>Cobertura da APS: 4 eSF × 3.500 = 14.000 pessoas de capacidade para 8.963 habitantes. Passa de 100% porque a fonte não limita o valor.</td><td>Relatório APS</td></tr>
+        <tr><td class="n">5</td><td>Unidades básicas municipais ativas, incluindo as de zona rural.</td><td>CNES</td></tr>
       </tbody>
     </table>
     </div>
@@ -81,13 +94,13 @@
       ["sus", "SUS", "Sistema Único de Saúde", "Sistema público de saúde do Brasil, financiado pela União, estados e municípios. A APS é responsabilidade principal do município, com cofinanciamento federal.", ""],
       ["saps", "SAPS", "Secretaria de Atenção Primária à Saúde", "Área do Ministério da Saúde responsável pela APS. Publica as notas técnicas, os painéis do SIAPS e o Relatório APS.", ""],
       ["esus", "e-SUS APS", "Estratégia e-SUS Atenção Primária", "Conjunto de sistemas do Ministério da Saúde para registrar o que acontece na APS. Inclui o PEC (prontuário eletrônico) e as fichas de coleta simplificada. Os dados registrados seguem para o SIAPS.", ""],
-      ["pec", "PEC", "Prontuário Eletrônico do Cidadão", "Prontuário eletrônico gratuito do e-SUS APS, instalado pelo município (banco de dados PostgreSQL). Guarda os atendimentos de cada paciente. É dele que saem, num contrato real, as listas nominais de busca ativa e o desempenho por unidade e equipe.", "Telas 4 e 5 (blocos de exemplo)"],
+      ["pec", "PEC", "Prontuário Eletrônico do Cidadão", "Prontuário eletrônico gratuito do e-SUS APS, instalado ou hospedado para o município (banco de dados PostgreSQL). Guarda os atendimentos de cada paciente. É dele que saem, num contrato real, as listas nominais de busca ativa e o desempenho por unidade e equipe.", "Telas 4 e 5 (blocos de exemplo)"],
       ["siaps", "SIAPS", "Sistema de Informação para a Atenção Primária à Saúde", "Base nacional que recebe os dados da APS de todos os municípios. Substituiu o antigo SISAB. Os painéis públicos do SIAPS mostram as equipes e a classificação delas nos indicadores.", "Telas 1 e 2"],
       ["sisab", "SISAB", "Sistema de Informação em Saúde para a Atenção Básica", "Sistema nacional anterior ao SIAPS. Ainda aparece em documentos e relatórios antigos.", ""],
       ["cnes", "CNES", "Cadastro Nacional de Estabelecimentos de Saúde", "Cadastro oficial de todas as unidades de saúde do país, com endereço, coordenadas, tipo de unidade e horário. O painel usa as unidades do tipo 2 (Centro de Saúde/Unidade Básica), ativas, da esfera municipal e com atendimento SUS. Os dados são preenchidos pelo próprio município, por isso podem ter erros, como coordenadas trocadas.", "Telas 1 e 4"],
       ["ibge", "Código IBGE", "Código do município no IBGE", "Número que identifica cada município. Tem 7 dígitos (o último é dígito verificador); os sistemas da saúde costumam usar só os 6 primeiros. Belo Horizonte: 310620 / 3106200.", "Endereço do painel (?ibge=)"],
       ["fns", "FNS", "Fundo Nacional de Saúde", "Órgão do Ministério da Saúde que faz os repasses federais para estados e municípios. A consulta pública do FNS mostra cada repasse, por bloco, grupo e ação.", "Telas 1 e 3"],
-      ["fms", "FMS", "Fundo Municipal de Saúde", "Conta do município, com CNPJ próprio, que recebe os repasses do FNS e de onde saem os gastos com saúde.", "Tela 3"],
+      ["fms", "FMS", "Fundo Municipal de Saúde", "Unidade do município, com CNPJ próprio, que recebe e gere os recursos da saúde, inclusive os repasses do FNS.", "Tela 3"],
       ["fundo-a-fundo", "Fundo a fundo", "Transferência fundo a fundo", "Repasse direto do FNS para o fundo municipal ou estadual, sem convênio. É a forma usada para o custeio da APS.", "Tela 3"],
       ["relatorio-aps", "Relatório APS", "Relatório público da Atenção Primária", "Sistema público do Ministério da Saúde com cobertura da APS, número de equipes, agentes comunitários e financiamento por parcela, por município.", "Telas 1 e 3"],
       ["egestor", "e-Gestor", "Portal do gestor da APS", "Portal de acesso restrito do Ministério da Saúde para gestores municipais. Tem informações que não estão nos painéis públicos.", ""],
@@ -97,18 +110,18 @@
       ["equipes", "Equipe", "Equipe de saúde", "Grupo de profissionais cadastrado no CNES e responsável por uma população. O tipo da equipe define o que ela faz e como é financiada.", "Telas 1 e 2"],
       ["esf", "eSF", "Equipe de Saúde da Família", "Equipe principal da APS, com médico, enfermeiro, técnico ou auxiliar de enfermagem e agentes comunitários de saúde, responsável pela população de um território.", "Telas 1 e 2"],
       ["eap", "eAP", "Equipe de Atenção Primária", "Equipe menor que a eSF, com médico e enfermeiro, nas modalidades de 20 ou 30 horas semanais.", "Telas 1 e 2"],
-      ["esb", "eSB", "Equipe de Saúde Bucal", "Cirurgião-dentista com técnico ou auxiliar de saúde bucal. O painel separa as equipes por carga horária (40h, 30h e 20h).", "Tela 1"],
+      ["esb", "eSB", "Equipe de Saúde Bucal", "Cirurgião-dentista com auxiliar de saúde bucal (modalidade I) ou com técnico e auxiliar de saúde bucal (modalidade II). O painel separa as equipes por carga horária (40h, 30h e 20h).", "Tela 1"],
       ["emulti", "eMulti", "Equipe Multiprofissional na APS", "Equipe com outros profissionais (como fisioterapeuta, nutricionista, psicólogo e assistente social) que apoia as equipes de Saúde da Família. Substituiu o antigo NASF.", "Tela 1"],
       ["ecr", "eCR", "Equipe de Consultório na Rua", "Equipe que atende a população em situação de rua.", "Tela 1"],
       ["eapp", "eAPP", "Equipe de Atenção Primária Prisional", "Equipe que atende pessoas privadas de liberdade, dentro das unidades prisionais.", "Tela 1"],
       ["esfr", "eSFR", "Equipe de Saúde da Família Ribeirinha", "Equipe de Saúde da Família para populações ribeirinhas, principalmente na região amazônica.", ""],
-      ["acs", "ACS", "Agente Comunitário de Saúde", "Profissional que mora no território, cadastra as famílias e faz visitas domiciliares. Cada ACS cuida de uma microárea. A cobertura de ACS é a parcela da população acompanhada por agentes.", "Telas 1 e 5"],
+      ["acs", "ACS", "Agente Comunitário de Saúde", "Profissional que mora na área onde atua (requisito da Lei 11.350/2006), cadastra as famílias e faz visitas domiciliares. Cada ACS cuida de uma microárea. A cobertura de ACS é a parcela da população acompanhada por agentes.", "Telas 1 e 5"],
       ["ubs", "UBS / Centro de Saúde", "Unidade Básica de Saúde", "Local onde as equipes da APS atendem. Em Belo Horizonte, as unidades se chamam Centros de Saúde.", "Tela 4"],
       ["microarea", "Microárea", "Microárea do território", "Parte do território de uma equipe sob responsabilidade de um agente comunitário de saúde.", "Tela 5"],
     ]},
     { id: "g-indicadores", titulo: "Indicadores e classificações", itens: [
-      ["cobertura", "Cobertura da APS", "Percentual da população coberta", "Calculada pelo Ministério da Saúde a partir da capacidade de atendimento das equipes dividida pela população do município. Em Belo Horizonte, set/2026: 2.232.734 ÷ 2.415.872 = 92,4%. A fonte não limita o valor a 100%: em municípios pequenos, a capacidade das equipes pode ser maior que a população (em Lontra/MG, set/2026: 14.000 ÷ 8.963 = 156,2%). Já um salto brusco de um mês para o outro, como o dobro de equipes de repente, indica erro na fonte.", "Tela 1"],
-      ["cobertura-bucal", "Cobertura de saúde bucal", "Percentual da população coberta por equipes de saúde bucal", "Mesma lógica da cobertura da APS, considerando as equipes de saúde bucal. O painel usa a cobertura de saúde bucal na APS informada pelo Relatório APS.", "Tela 1"],
+      ["cobertura", "Cobertura da APS", "Cobertura Potencial Estimada da APS", "Calculada pelo Ministério da Saúde: (eSF × 3.500 + eAP 30h × 2.625 + eAP 20h × 1.750 + população cadastrada nas eCR, eSFR e eAPP) ÷ população estimada pelo IBGE. O numerador é a capacidade das equipes. Em Belo Horizonte, set/2026: 2.232.734 ÷ 2.415.872 = 92,4%. A fonte não limita o valor a 100%: em municípios pequenos, a capacidade das equipes pode ser maior que a população (em Lontra/MG, set/2026: 14.000 ÷ 8.963 = 156,2%). Já um salto brusco de um mês para o outro, como o dobro de equipes de repente, indica erro na fonte.", "Tela 1"],
+      ["cobertura-bucal", "Cobertura de saúde bucal", "Percentual da população coberta por equipes de saúde bucal", "Mesma lógica da cobertura da APS, considerando as equipes de saúde bucal (3.500 pessoas por eSB 40h, 2.625 por 30h e 1.750 por 20h). Diferente da cobertura da APS, a própria fonte limita este valor a 100%. O painel usa a cobertura de saúde bucal na APS informada pelo Relatório APS.", "Tela 1"],
       ["competencia", "Competência", "Mês de referência do dado", "Mês a que o número se refere, escrito como AAAAMM (ex.: 202609 = setembro de 2026). Não é o mês em que foi publicado: as fontes demoram algumas semanas para fechar cada mês.", "Todas as telas"],
       ["quadrimestre", "Quadrimestre", "Período de quatro meses", "A avaliação oficial das equipes é feita por quadrimestre: Q1 (janeiro a abril), Q2 (maio a agosto) e Q3 (setembro a dezembro). 2026Q2 = maio a agosto de 2026.", "Tela 2"],
       ["monitoramento", "Monitoramento mensal", "Acompanhamento mês a mês", "Prévia mensal da classificação das equipes publicada pelo SIAPS. Serve para acompanhar a tendência antes do fechamento do quadrimestre.", "Telas 1 e 2"],
@@ -122,16 +135,16 @@
     { id: "g-financiamento", titulo: "Financiamento", itens: [
       ["cofinanciamento", "Cofinanciamento federal da APS", "Portaria GM/MS nº 3.493/2024 e alterações", "Regras de como a União repassa recursos para a APS dos municípios. Combina, entre outros, um componente fixo, o componente de vínculo e acompanhamento territorial e o componente de qualidade. A portaria de 2024 já foi alterada por portarias posteriores (por exemplo, em 2025 e 2026).", "Tela 3"],
       ["pap", "PAP", "Piso da Atenção Primária à Saúde", "Nome do conjunto de recursos federais de custeio da APS transferidos aos municípios.", "Tela 3"],
-      ["parcela", "Parcela", "Repasse mensal", "Cada mês corresponde a uma parcela do financiamento (ex.: parcela 202601 = janeiro de 2026). O cálculo de cada parcela usa uma competência anterior do CNES, mostrada no Relatório APS.", "Tela 3"],
+      ["parcela", "Parcela", "Repasse mensal", "Cada mês corresponde a uma parcela do financiamento (ex.: parcela 202601 = janeiro de 2026). O cálculo de cada parcela usa a competência do CNES de cerca de dois meses antes (ex.: parcela de jan/2026 com CNES de nov/2025), mostrada no Relatório APS.", "Tela 3"],
       ["bloco", "Bloco de Manutenção × Estruturação", "Blocos de repasse do FNS", "Manutenção (custeio) paga o funcionamento do dia a dia, como equipes e programas. Estruturação (investimento) paga obras e equipamentos. O total de APS do painel usa só a manutenção; a estruturação aparece à parte.", "Tela 3"],
-      ["acao", "Ação", "Ação orçamentária do FNS", "Item específico de repasse dentro de um bloco e grupo, como \"Incentivo financeiro da APS — equipes de Saúde da Família\" ou \"Agentes comunitários de saúde\".", "Tela 3"],
+      ["acao", "Ação", "Item de repasse do FNS", "Item de repasse dentro de um bloco e de um grupo no FNS, como \"Incentivo financeiro da APS — equipes de Saúde da Família\" ou \"Agentes comunitários de saúde\".", "Tela 3"],
       ["liquido", "Valor líquido", "Valor total menos descontos", "Quanto efetivamente foi repassado depois de descontos e ajustes.", "Tela 3"],
       ["plano", "Plano orçamentário", "Subdivisão do financiamento no Relatório APS", "Detalha cada parcela por destino (por exemplo, equipes de Saúde da Família, saúde bucal, ACS), com valores de custeio e de implantação.", "Tela 3"],
     ]},
     { id: "g-painel", titulo: "Termos do painel", itens: [
       ["busca-ativa", "Busca ativa", "Procurar quem está com o cuidado em atraso", "Lista de pessoas que precisam de atendimento (gestante sem consulta, criança com vacina atrasada, hipertenso sem medir a pressão) para a equipe e o ACS irem atrás antes do fechamento do quadrimestre. Na demonstração, a lista é fictícia.", "Tela 5"],
       ["linha-cuidado", "Linha de cuidado", "Grupo de pessoas com cuidado parecido", "Agrupamento usado nas listas: gestantes, hipertensos, diabéticos e crianças.", "Tela 5"],
-      ["descarte", "Competência descartada", "Dado inconsistente na fonte", "Quando a fonte publica um número claramente errado (ex.: cobertura de 184,99% em out/2026 para Belo Horizonte), o painel não usa aquele mês e informa o descarte no rodapé.", "Rodapé"],
+      ["descarte", "Competência descartada", "Dado inconsistente na fonte", "Quando a fonte publica um número claramente errado, o painel não usa aquele mês e informa o descarte no rodapé. Exemplo: em out/2026 a saúde bucal veio com todas as equipes zeradas. O painel também descarta sozinho um mês em que o número de eSF quase dobra de repente (foi o que aconteceu com a cobertura de out/2026 antes de a fonte corrigi-la, em 30/12/2026).", "Rodapé"],
       ["coordenada", "Coordenada divergente", "Erro de localização no CNES", "Unidade cuja coordenada cadastrada fica muito longe de todas as outras. O painel mantém o dado como está na fonte, marca em vermelho e não usa esse ponto para enquadrar o mapa.", "Tela 4"],
       ["exemplo", "Dados de exemplo", "Dados fictícios", "Blocos com faixa amarela usam unidades (\"UBS A\"), equipes, ACS e pacientes inventados. Mostram o que o painel entrega quando há acesso ao PEC do município.", "Telas 4 e 5"],
     ]},

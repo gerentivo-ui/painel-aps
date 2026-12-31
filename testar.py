@@ -79,7 +79,10 @@ def main():
     confere("Relatório APS 202609 cobertura %", a.get("cobertura_pct"), 92.41, tol=0.005)
     confere("Relatório APS 202609 eSF", a.get("esf"), 637)
     confere("Relatório APS 202609 população", a.get("populacao"), 2415872)
-    confere("Relatório APS 202610 descartado", "202610" in aps, False)
+    a10 = aps.get("202610") or {}
+    confere("Relatório APS 202610 cobertura % (corrigida pela fonte em 30/12)", a10.get("cobertura_pct"), 92.43, tol=0.005)
+    confere("Relatório APS 202610 eSF", a10.get("esf"), 638)
+    confere("Saúde bucal 202610 descartada", "202610" in {x["competencia"] for x in cob.get("saude_bucal") or []}, False)
     sb = {x["competencia"]: x for x in cob.get("saude_bucal") or []}.get("202609") or {}
     confere("Saúde bucal 202609 total eSB", sb.get("esb_total"), 286)
     confere("Saúde bucal 202609 cobertura APS %", sb.get("cobertura_aps_pct"), 41.35, tol=0.005)

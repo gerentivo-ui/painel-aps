@@ -39,9 +39,10 @@ SIAPS = "https://apisiaps.saude.gov.br"
 RELAPS = "https://relatorioaps-prd.saude.gov.br"
 FNS = "https://consultafns.saude.gov.br/recursos/consulta-detalhada"
 
-# Competências descartadas por inconsistência na fonte (Relatório APS: cobertura APS e saúde bucal).
+# Competências descartadas por inconsistência na fonte, por conjunto do Relatório APS.
+# Cobertura APS 202610 foi corrigida pela fonte em 30/12/2026 (conferência da E-SUS); saúde bucal 202610 segue zerada.
 # Só remover depois de nova conferência da E-SUS.
-DESCARTES_RELAPS = ["202610"]
+DESCARTES_RELAPS = {"cobertura_aps": [], "saude_bucal": ["202610"]}
 
 UF_POR_CODIGO = {
     "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO",
@@ -405,7 +406,7 @@ def coletar_relatorio_aps(ibge6, co_uf, ano, comp_inicio, comp_fim, fonte):
         for r in http("GET", f"{RELAPS}/cobertura/aps", params=p) or []:
             c = comp_aaaamm(r.get("nuComp"))
             out["regiao"] = out["regiao"] or r.get("noRegiao")
-            if c in DESCARTES_RELAPS:
+            if c in DESCARTES_RELAPS["cobertura_aps"]:
                 descartes.append({"fonte": "relatorio_aps", "conjunto": "cobertura_aps", "competencia": c,
                                   "motivo": "Inconsistência identificada na fonte",
                                   "valores_descartados": {"cobertura_pct": num(r.get("qtCobertura")), "esf": num(r.get("qtEsf"))}})
@@ -415,6 +416,17 @@ def coletar_relatorio_aps(ibge6, co_uf, ano, comp_inicio, comp_fim, fonte):
                                "esfr": num(r.get("qtEsfr")), "ecr": num(r.get("qtEcr")), "eapp20": num(r.get("qtEapp20")),
                                "eapp30": num(r.get("qtEapp30")), "capacidade_equipe": num(r.get("qtCapacidadeEquipe"))})
         out["aps"].sort(key=lambda x: x["competencia"])
+        # Regra automática: número de eSF que quase dobra de um mês para o outro indica erro na fonte
+        limpos = []
+        for r in out["aps"]:
+            ant = limpos[-1] if limpos else None
+            if ant and ant["esf"] and r["esf"] is not None and r["esf"] >= 1.8 * ant["esf"] and r["esf"] - ant["esf"] >= 2:
+                descartes.append({"fonte": "relatorio_aps", "conjunto": "cobertura_aps", "competencia": r["competencia"],
+                                  "motivo": f"Variação brusca de eSF ({ant['esf']} para {r['esf']}) em relação a {ant['competencia']}",
+                                  "valores_descartados": {"cobertura_pct": r["cobertura_pct"], "esf": r["esf"]}})
+                continue
+            limpos.append(r)
+        out["aps"] = limpos
     except FonteErro as e:
         erros += 1
         fonte["avisos"].append(f"cobertura APS: {e}")
@@ -423,7 +435,7 @@ def coletar_relatorio_aps(ibge6, co_uf, ano, comp_inicio, comp_fim, fonte):
         fonte["urls"].append(f"{RELAPS}/cobertura/sb/v2")
         for r in http("GET", f"{RELAPS}/cobertura/sb/v2", params=p) or []:
             c = comp_aaaamm(r.get("nuCompetencia"))
-            if c in DESCARTES_RELAPS:
+            if c in DESCARTES_RELAPS["saude_bucal"]:
                 descartes.append({"fonte": "relatorio_aps", "conjunto": "saude_bucal", "competencia": c,
                                   "motivo": "Inconsistência identificada na fonte"})
                 continue
@@ -434,6 +446,16 @@ def coletar_relatorio_aps(ibge6, co_uf, ano, comp_inicio, comp_fim, fonte):
                                        "cobertura_aps_pct": num(r.get("pcCoberturaSbAps")),
                                        "populacao": num(r.get("qtPopulacao"))})
         out["saude_bucal"].sort(key=lambda x: x["competencia"])
+        # Regra automática: todas as eSB zeradas logo depois de um mês com equipes indica erro na fonte
+        limpos = []
+        for r in out["saude_bucal"]:
+            ant = limpos[-1] if limpos else None
+            if ant and ant["esb_total"] and r["esb_total"] == 0:
+                descartes.append({"fonte": "relatorio_aps", "conjunto": "saude_bucal", "competencia": r["competencia"],
+                                  "motivo": f"Equipes de saúde bucal zeradas (eram {ant['esb_total']} em {ant['competencia']})"})
+                continue
+            limpos.append(r)
+        out["saude_bucal"] = limpos
     except FonteErro as e:
         erros += 1
         fonte["avisos"].append(f"saúde bucal: {e}")
@@ -443,7 +465,8 @@ def coletar_relatorio_aps(ibge6, co_uf, ano, comp_inicio, comp_fim, fonte):
         for r in http("GET", f"{RELAPS}/cobertura/acs", params=p) or []:
             out["acs"].append({"competencia": comp_aaaamm(r.get("nuComp")), "ativos": num(r.get("qtAcsAtivoAb")),
                                "cobertura": num(r.get("qtAcsCoberturaAb")), "cobertura_pct": num(r.get("pcCoberturaAcsAb"))})
-        out["acs"].sort(key=lambda x: x["competencia"])
+        # a fonte pode repetir a mesma competência: fica a última linha de cada uma
+        out["acs"] = sorted({a["competencia"]: a for a in out["acs"]}.values(), key=lambda x: x["competencia"])
     except FonteErro as e:
         erros += 1
         fonte["avisos"].append(f"ACS: {e}")
