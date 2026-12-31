@@ -476,7 +476,9 @@ def coletar_relatorio_aps(ibge6, co_uf, ano, comp_inicio, comp_fim, fonte):
         ref = out["competencia_referencia"]
         # ACS alinhado à competência de referência da cobertura APS
         out["acs_referencia"] = next((a for a in out["acs"] if a["competencia"] == ref), None)
-        out["saude_bucal_referencia"] = next((s for s in out["saude_bucal"] if s["competencia"] == ref), None)
+        # saúde bucal: a competência mais recente válida até a referência (a da referência pode ter sido descartada)
+        validas = [s for s in out["saude_bucal"] if s["competencia"] <= ref]
+        out["saude_bucal_referencia"] = validas[-1] if validas else None
 
     # Financiamento por parcela
     fin = {"ano": ano, "total_ano": None, "parcelas": [], "fonte_total": "tipoRelatorio=AGRUPADO, soma de agrupamentos[].total"}

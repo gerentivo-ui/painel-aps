@@ -80,7 +80,8 @@ def main():
     confere("Relatório APS 202609 eSF", a.get("esf"), 637)
     confere("Relatório APS 202609 população", a.get("populacao"), 2415872)
     a10 = aps.get("202610") or {}
-    confere("Relatório APS 202610 cobertura % (corrigida pela fonte em 30/12)", a10.get("cobertura_pct"), 92.43, tol=0.005)
+    # a fonte corrigiu 202610 em 30/12 (92,43%) e voltou a ajustar em 31/12 (92,56%); conferir de novo se mudar
+    confere("Relatório APS 202610 cobertura %", a10.get("cobertura_pct"), 92.56, tol=0.005)
     confere("Relatório APS 202610 eSF", a10.get("esf"), 638)
     confere("Saúde bucal 202610 descartada", "202610" in {x["competencia"] for x in cob.get("saude_bucal") or []}, False)
     sb = {x["competencia"]: x for x in cob.get("saude_bucal") or []}.get("202609") or {}
