@@ -9,7 +9,7 @@
   "regiao": "SUDESTE"
  },
  "metadados": {
-  "gerado_em": "2026-12-31T09:06:45-03:00",
+  "gerado_em": "2026-12-31T09:21:12-03:00",
   "fontes": {
    "cnes": {
     "status": "cache",
@@ -23,7 +23,7 @@
    },
    "siaps": {
     "status": "parcial",
-    "coletado_em": "2026-12-31T08:55:41-03:00",
+    "coletado_em": "2026-12-31T09:12:37-03:00",
     "urls": [
      "https://apisiaps.saude.gov.br/api/public/filtros/competencias",
      "https://apisiaps.saude.gov.br/api/public/filtros/componentes",
@@ -39,7 +39,7 @@
    },
    "relatorio_aps": {
     "status": "ok",
-    "coletado_em": "2026-12-31T09:06:33-03:00",
+    "coletado_em": "2026-12-31T09:20:54-03:00",
     "urls": [
      "https://relatorioaps-prd.saude.gov.br/cobertura/aps",
      "https://relatorioaps-prd.saude.gov.br/cobertura/sb/v2",
@@ -50,7 +50,7 @@
    },
    "fns": {
     "status": "ok",
-    "coletado_em": "2026-12-31T09:06:40-03:00",
+    "coletado_em": "2026-12-31T09:21:08-03:00",
     "urls": [
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/entidades",
      "https://consultafns.saude.gov.br/recursos/consulta-detalhada/detalhe-acao",
